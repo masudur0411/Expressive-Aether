@@ -22,7 +22,6 @@ import androidx.core.content.ContextCompat
 import androidx.graphics.shapes.toPath
 import androidx.graphics.shapes.transformed
 import com.expressiveaether.app.MainActivity
-import com.expressiveaether.app.MainActivity
 import com.expressiveaether.app.util.LocaleUtils
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.encodeToString
