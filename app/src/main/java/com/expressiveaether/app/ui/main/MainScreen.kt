@@ -451,7 +451,7 @@ fun MainScreen(
                 }
 
                 val onSelectCityAction: (com.expressiveaether.app.data.City, Boolean) -> Unit = { city, fromSearch ->
-                    if (city.id == uiState.defaultCity.id || city.id == "current") {
+                    if (city.id == "current" || (uiState.isCurrentLocationResolved && city.id == uiState.defaultCity.id)) {
                         val fine = ContextCompat.checkSelfPermission(
                             context,
                             android.Manifest.permission.ACCESS_FINE_LOCATION
@@ -686,9 +686,10 @@ fun MainScreen(
                                             verticalArrangement = Arrangement.spacedBy(16.dp)
                                         ) {
                                             // 1. Tablet Wide Weather Header (City, FeelsLike/MinMax, Big Temp + Icon)
-                                            val isTabletCityDefault = weather.city.id == uiState.defaultCity.id ||
-                                                    (weather.city.latitude == uiState.defaultCity.latitude && weather.city.longitude == uiState.defaultCity.longitude) ||
-                                                    weather.city.id == "current"
+                                            val isTabletCityDefault = weather.city.id == "current" ||
+                                                    (uiState.isCurrentLocationResolved &&
+                                                        (weather.city.id == uiState.defaultCity.id ||
+                                                            (weather.city.latitude == uiState.defaultCity.latitude && weather.city.longitude == uiState.defaultCity.longitude)))
                                             val isTabletCitySaved = uiState.savedCities.any {
                                                 it.id == weather.city.id || (it.latitude == weather.city.latitude && it.longitude == weather.city.longitude)
                                             }
@@ -1412,6 +1413,7 @@ fun MainScreen(
                             ExpressiveFloatingToolbar(
                                 currentCity = uiState.selectedCity,
                                 defaultCity = uiState.defaultCity,
+                                defaultCityIsLocation = uiState.isCurrentLocationResolved,
                                 savedCities = uiState.savedCities,
                                 recentSearches = uiState.recentSearches,
                                 searchResults = uiState.searchResults,

@@ -21,6 +21,10 @@ import kotlinx.coroutines.Job
 data class WeatherUiState(
     val weatherData: WeatherData? = null,
     val defaultCity: City,
+    /** True when [defaultCity] is a real GPS-resolved location. False means it
+     *  is only the built-in fallback city (Pakur) and must not be presented or
+     *  treated as the user's current location. */
+    val isCurrentLocationResolved: Boolean = false,
     val selectedCity: City,
     val savedCities: List<City> = emptyList(),
     val recentSearches: List<City> = emptyList(),
@@ -81,6 +85,7 @@ class MainScreenViewModel(
     private val _uiState = MutableStateFlow(
         WeatherUiState(
             defaultCity = repository.getLastResolvedLocationCity() ?: repository.defaultCity,
+            isCurrentLocationResolved = repository.getLastResolvedLocationCity() != null,
             selectedCity = repository.getLastSelectedCity(),
             savedCities = emptyList(),
             recentSearches = repository.getRecentSearches(),
@@ -893,7 +898,8 @@ class MainScreenViewModel(
         val defaultCity = _uiState.value.defaultCity
 
         val isViewingCurrent = currentCity.id == "current" ||
-                (currentCity.latitude == defaultCity.latitude && currentCity.longitude == defaultCity.longitude)
+                (_uiState.value.isCurrentLocationResolved &&
+                    currentCity.latitude == defaultCity.latitude && currentCity.longitude == defaultCity.longitude)
 
         val distanceMeters = FloatArray(1).also {
             Location.distanceBetween(
@@ -908,13 +914,15 @@ class MainScreenViewModel(
 
         _uiState.update { current ->
             val viewingCurrent = current.selectedCity.id == "current" ||
-                (current.selectedCity.latitude == current.defaultCity.latitude &&
+                (current.isCurrentLocationResolved &&
+                    current.selectedCity.latitude == current.defaultCity.latitude &&
                     current.selectedCity.longitude == current.defaultCity.longitude)
             if (viewingCurrent) {
                 repository.setLastSelectedCity(city)
             }
             current.copy(
                 defaultCity = city,
+                isCurrentLocationResolved = true,
                 selectedCity = if (viewingCurrent) city else current.selectedCity
             )
         }
@@ -1018,7 +1026,8 @@ class MainScreenViewModel(
         val currentCity = _uiState.value.selectedCity
         val defaultCity = _uiState.value.defaultCity
         val isViewingCurrent = currentCity.id == "current" ||
-                (currentCity.latitude == defaultCity.latitude && currentCity.longitude == defaultCity.longitude)
+                (_uiState.value.isCurrentLocationResolved &&
+                    currentCity.latitude == defaultCity.latitude && currentCity.longitude == defaultCity.longitude)
 
         refreshJob?.cancel()
         if (staticNowcastOverride.value != null || _uiState.value.precipitationNowcastOverride != null) {
@@ -1051,6 +1060,7 @@ class MainScreenViewModel(
                                 }
                                 current.copy(
                                     defaultCity = resolved,
+                                    isCurrentLocationResolved = true,
                                     selectedCity = if (stillViewingCurrent) resolved else current.selectedCity
                                 )
                             }

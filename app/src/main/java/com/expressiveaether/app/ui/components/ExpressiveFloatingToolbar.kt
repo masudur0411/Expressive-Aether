@@ -176,6 +176,10 @@ fun Modifier.m3eBouncyClick(
 fun ExpressiveFloatingToolbar(
     currentCity: City,
     defaultCity: City,
+    /** False when [defaultCity] is only the built-in fallback city, not a real
+     *  GPS location — the pinned row then shows the plain city name instead of
+     *  claiming it is the user's current location. */
+    defaultCityIsLocation: Boolean = true,
     savedCities: List<City>,
     recentSearches: List<City> = emptyList(),
     searchResults: List<City>,
@@ -618,7 +622,9 @@ fun ExpressiveFloatingToolbar(
                                             modifier = Modifier.size(22.dp)
                                         )
                                         Column {
-                                            val currentLocLabel = if (defaultCity.name == "現在地") {
+                                            val currentLocLabel = if (!defaultCityIsLocation) {
+                                                defaultCity.localizedName(language)
+                                            } else if (defaultCity.name == "現在地") {
                                                 strings.currentLocation
                                             } else {
                                                 strings.currentLocationWithCity(defaultCity.localizedName(language))
