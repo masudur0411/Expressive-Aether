@@ -1,0 +1,105 @@
+// Optical rain-on-glass refraction shader for Android 13+ (AGSL).
+// Applied strictly to the weather atmosphere backdrop; UI cards and text are composed above.
+uniform shader scene;
+uniform float2 resolution;
+uniform float time;
+uniform float density;
+uniform float strength;
+
+float hash21(float2 p) {
+    return fract(sin(dot(p, float2(127.1, 311.7))) * 43758.5453123);
+}
+
+// Ephemeral fine condensation micro-droplets: softly form, glisten, and evaporate
+// (no static dust-like rings frozen on screen).
+float4 microDroplets(float2 p) {
+    float cell = 42.0;
+    float2 id = floor(p / cell);
+    float seed = hash21(id);
+    float seed2 = hash21(id + 13.7);
+    float lifecycle = 0.5 + 0.5 * sin(time * (0.28 + seed * 0.22) + seed2 * 6.2831);
+    float activeMask = smoothstep(0.32, 0.78, lifecycle) * step(seed, 0.24 + strength * 0.14);
+    float2 center = (id + 0.24 + float2(seed, seed2) * 0.52) * cell;
+    float radius = max(0.01, (1.1 + seed2 * 2.1) * (0.55 + 0.45 * lifecycle));
+    float2 q = (p - center) / float2(radius, radius * 1.18);
+    float d = length(q);
+    float mask = (1.0 - smoothstep(0.75, 1.06, d)) * activeMask;
+    return float4(q * mask, mask * 0.65, 0.0);
+}
+
+// Graceful stick-slip sliding raindrops with natural vertical gravity flow (no gyro lane tilt or visible vertical streaks).
+float4 slidingDrops(float2 p, float cellWidth, float cellHeight, float speed, float salt) {
+    float2 sp = p;
+    float lane = floor(sp.x / cellWidth);
+    float laneSeed = hash21(float2(lane, salt));
+    float laneSpeed = speed * (0.72 + laneSeed * 0.52);
+    // Monotonic stick-slip travel so drops surge and pause organically without moving upward.
+    float t = time * 1.15 + laneSeed * 6.2831;
+    float travel = laneSpeed * (time + 0.42 * (sin(t) - sin(laneSeed * 6.2831)));
+    float2 grid = float2(sp.x, sp.y - travel + laneSeed * cellHeight);
+    float2 id = floor(grid / float2(cellWidth, cellHeight));
+    float seed = hash21(id + salt);
+    float2 local = grid - (id + 0.5) * float2(cellWidth, cellHeight);
+    float wobble = sin(sp.y * 0.022 + laneSeed * 43.0) * 2.4
+        + sin(sp.y * 0.053 + laneSeed * 19.0) * 0.85;
+    float centerX = (seed - 0.5) * cellWidth * 0.46 + wobble;
+    float radius = 3.0 + seed * 3.0;
+    float2 q = float2((local.x - centerX) / radius, local.y / (radius * 1.62));
+    // Teardrop profile: tapered upper neck, heavy gravity-pulled lower bulb.
+    q.x *= 1.0 + 0.24 * clamp(-q.y, 0.0, 1.0);
+    float d = length(q);
+    float enabled = step(seed, 0.48 + strength * 0.16);
+    float mask = (1.0 - smoothstep(0.84, 1.06, d)) * enabled;
+
+    return float4(q * mask, mask, 0.0);
+}
+
+half4 main(float2 fragCoord) {
+    float safeDensity = max(density, 0.01);
+    float2 safeRes = max(resolution, float2(1.0));
+    float2 p = fragCoord / safeDensity;
+
+    // Gently reduce droplet prominence directly behind the top-center hero temperature text.
+    float2 normPos = fragCoord / safeRes;
+    float heroDx = abs(normPos.x - 0.5) / 0.34;
+    float heroDy = abs(normPos.y - 0.23) / 0.16;
+    float heroCalm = mix(0.42, 1.0, smoothstep(0.45, 1.25, length(float2(heroDx, heroDy))));
+
+    float4 micro = microDroplets(p);
+    float4 primary = slidingDrops(p, 74.0, 310.0, 22.0 + strength * 12.0, 4.7);
+    float4 secondary = slidingDrops(p + float2(37.0, 145.0), 112.0, 410.0, 32.0 + strength * 16.0, 19.3);
+
+    float4 water = micro;
+    if (primary.z > water.z) water = primary;
+    if (secondary.z > water.z) water = secondary;
+    water.z *= heroCalm;
+    water.xy *= heroCalm;
+
+    float trail = max(primary.w, secondary.w) * heroCalm;
+    float wet = clamp(max(water.z, trail * 0.75), 0.0, 1.0);
+
+    // True optical lens refraction of the underlying rain atmosphere.
+    float2 normal = water.xy;
+    float2 offset = normal * safeDensity * (9.5 + 6.0 * water.z);
+    float2 uv = fragCoord + offset;
+
+    // Crisp wet clarity vs. very subtle atmospheric mist on unwet glass (zero muddy fog).
+    float blur = safeDensity * mix(1.15, 0.12, wet);
+    float2 lo = float2(0.5);
+    float2 hi = max(lo, safeRes - 0.5);
+    half4 centerSample = scene.eval(clamp(uv, lo, hi));
+    half3 color = centerSample.rgb * 0.44;
+    color += scene.eval(clamp(uv + float2(blur, blur), lo, hi)).rgb * 0.14;
+    color += scene.eval(clamp(uv + float2(-blur, blur), lo, hi)).rgb * 0.14;
+    color += scene.eval(clamp(uv + float2(blur, -blur), lo, hi)).rgb * 0.14;
+    color += scene.eval(clamp(uv - float2(blur, blur), lo, hi)).rgb * 0.14;
+
+    // Clean Fresnel rim and crisp top-left glint + lower-right internal caustic (no vertical streak trail).
+    float rim = smoothstep(0.62, 0.96, length(normal)) * water.z;
+    color *= half(1.0 - rim * 0.14);
+    float glint = pow(max(0.0, dot(normal, float2(-0.58, -0.81))), 10.0) * water.z;
+    float caustic = pow(max(0.0, dot(normal, float2(0.42, 0.90))), 12.0) * water.z;
+    color += half3(0.86, 0.95, 1.0) * half(glint * 0.88 + caustic * 0.44);
+
+    return half4(clamp(color, 0.0, 1.0), centerSample.a);
+}
