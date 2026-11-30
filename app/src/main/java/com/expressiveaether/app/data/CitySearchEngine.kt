@@ -779,6 +779,7 @@ object CitySearchEngine {
             AppLanguage.RUSSIAN -> "ru"
             AppLanguage.VIETNAMESE -> "vi"
             AppLanguage.JAPANESE -> "ja"
+            AppLanguage.HINDI -> "hi"
         }
 
         val jobs = queriesToTry.map { q ->
