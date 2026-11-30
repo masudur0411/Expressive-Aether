@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>Expressive Aether Radar</title>
+<link rel="stylesheet" href="leaflet/leaflet.css">
+<style>
+  html, body { margin:0; padding:0; height:100%; background:#0b2239; font-family: system-ui, sans-serif; }
+  #map { position:absolute; inset:0; }
+  .chip {
+    position:absolute; top:14px; left:12px; z-index:1000;
+    background:rgba(8,47,73,.85); color:#fff; backdrop-filter: blur(14px);
+    padding:10px 16px; border-radius:999px; font-size:15px; font-weight:600;
+    box-shadow:0 4px 18px rgba(0,0,0,.35); max-width:82%;
+    white-space:nowrap; overflow:hidden; text-overflow:ellipsis;
+  }
+  .chip small { font-weight:400; opacity:.75; }
+  #panel {
+    position:absolute; left:12px; right:12px; bottom:14px; z-index:1000;
+    background:rgba(8,47,73,.85); color:#fff; backdrop-filter: blur(14px);
+    border-radius:24px; padding:14px 18px 12px;
+    box-shadow:0 8px 28px rgba(0,0,0,.4);
+  }
+  #timeRow { display:flex; align-items:center; gap:14px; }
+  #playBtn {
+    width:52px; height:52px; border-radius:50%; border:none; flex:0 0 auto;
+    background:#38bdf8; color:#082f49; font-size:22px; cursor:pointer;
+    display:flex; align-items:center; justify-content:center;
+  }
+  #timeLabel { font-size:22px; font-weight:700; line-height:1.1; }
+  #frameKind { font-size:12px; opacity:.75; }
+  #slider { width:100%; margin:12px 0 4px; accent-color:#38bdf8; height:28px; }
+  #credit { font-size:10px; opacity:.6; text-align:right; }
+  #msg {
+    position:absolute; inset:0; z-index:2000; display:none;
+    align-items:center; justify-content:center; text-align:center;
+    color:#fff; background:rgba(8,30,50,.92); padding:32px; font-size:16px; line-height:1.5;
+  }
+  .leaflet-control-attribution { font-size:9px !important; }
+</style>
+</head>
+<body>
+<div id="map"></div>
+<div class="chip" id="titleChip">Radar</div>
+<div id="panel">
+  <div id="timeRow">
+    <button id="playBtn" aria-label="Play or pause">▶</button>
+    <div>
+      <div id="timeLabel">Loading radar…</div>
+      <div id="frameKind">RainViewer live rain radar</div>
+    </div>
+  </div>
+  <input type="range" id="slider" min="0" max="0" value="0" step="1">
+  <div id="credit">Radar: RainViewer · Map: © OpenStreetMap contributors</div>
+</div>
+<div id="msg"></div>
+
+<script src="leaflet/leaflet.js"></script>
+<script>
+(function () {
+  var q = new URLSearchParams(location.search);
+  var lat = parseFloat(q.get('lat')) || 24.6337;
+  var lon = parseFloat(q.get('lon')) || 87.8460;
+  var name = q.get('name') || 'Pakur';
+  document.getElementById('titleChip').innerHTML =
+    '🌧️ ' + name.replace(/</g, '&lt;') + ' <small>· Live Radar</small>';
+
+  var map = L.map('map', { zoomControl: true }).setView([lat, lon], 7);
+  L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+    maxZoom: 18,
+    attribution: '© OpenStreetMap contributors'
+  }).addTo(map);
+  L.circleMarker([lat, lon], {
+    radius: 7, color: '#075985', weight: 2, fillColor: '#38bdf8', fillOpacity: 0.9
+  }).addTo(map);
+
+  var slider = document.getElementById('slider');
+  var timeLabel = document.getElementById('timeLabel');
+  var frameKind = document.getElementById('frameKind');
+  var playBtn = document.getElementById('playBtn');
+  var layers = [], frames = [], pastCount = 0, current = -1, timer = null;
+
+  function fmtTime(epochSec) {
+    var d = new Date(epochSec * 1000);
+    var hh = d.getHours(), mm = d.getMinutes();
+    var ap = hh >= 12 ? 'PM' : 'AM'; hh = hh % 12; if (hh === 0) hh = 12;
+    return hh + ':' + (mm < 10 ? '0' : '') + mm + ' ' + ap;
+  }
+
+  function show(i) {
+    if (i < 0 || i >= layers.length) return;
+    if (current >= 0 && layers[current]) map.removeLayer(layers[current]);
+    current = i;
+    map.addLayer(layers[i]);
+    slider.value = i;
+    timeLabel.textContent = fmtTime(frames[i].time);
+    frameKind.textContent = i < pastCount ? 'Observed rain' : 'Forecast (nowcast)';
+  }
+
+  function stopPlay() {
+    if (timer) { clearInterval(timer); timer = null; playBtn.textContent = '▶'; }
+  }
+  function startPlay() {
+    stopPlay();
+    playBtn.textContent = '⏸';
+    timer = setInterval(function () { show((current + 1) % layers.length); }, 800);
+  }
+  playBtn.addEventListener('click', function () { timer ? stopPlay() : startPlay(); });
+  slider.addEventListener('input', function () { stopPlay(); show(parseInt(slider.value, 10)); });
+
+  fetch('https://api.rainviewer.com/public/weather-maps.json', { cache: 'no-store' })
+    .then(function (r) { return r.json(); })
+    .then(function (data) {
+      var host = data.host || 'https://tilecache.rainviewer.com';
+      var past = (data.radar && data.radar.past) || [];
+      var nowcast = (data.radar && data.radar.nowcast) || [];
+      frames = past.concat(nowcast);
+      pastCount = past.length;
+      if (!frames.length) throw new Error('no frames');
+      layers = frames.map(function (f) {
+        return L.tileLayer(host + f.path + '/256/{z}/{x}/{y}/2/1_1.png',
+          { opacity: 0.75, zIndex: 10, maxZoom: 18 });
+      });
+      slider.max = frames.length - 1;
+      show(pastCount - 1);
+    })
+    .catch(function () {
+      var m = document.getElementById('msg');
+      m.style.display = 'flex';
+      m.textContent = 'Radar data could not be loaded. Please check your internet connection and open the radar again.';
+    });
+})();
+</script>
+</body>
+</html>

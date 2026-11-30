@@ -136,6 +136,10 @@
             android:exported="false" />
 
         <activity
+            android:name=".ui.screens.AetherRadarActivity"
+            android:exported="false" />
+
+        <activity
             android:name=".ui.screens.BentoDetailActivity"
             android:exported="false" />
 

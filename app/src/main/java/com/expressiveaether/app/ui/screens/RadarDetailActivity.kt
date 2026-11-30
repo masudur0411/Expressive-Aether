@@ -116,6 +116,22 @@ class RadarDetailActivity : ComponentActivity() {
         val isAqiMapEnabled = repo.getAqiMapEnabled()
         val weatherCondition = if (hasHolder) RadarDataHolder.weatherCondition else repo.getMemoryCachedWeatherOrNull(fallbackCity)?.condition
 
+        // Expressive Aether: the Google Maps based radar stays blank without a
+        // Maps API key, and our builds ship without one. For the standard radar
+        // open (no explicit layer requested), use the keyless OSM + RainViewer
+        // radar instead. Explicit layers (Japan nowcast, wind, AQI) keep the
+        // original screen.
+        if (activeLayerIdState.value == null) {
+            val aetherRadarIntent = android.content.Intent(this, AetherRadarActivity::class.java).apply {
+                putExtra(AetherRadarActivity.EXTRA_LAT, latitudeState.value)
+                putExtra(AetherRadarActivity.EXTRA_LON, longitudeState.value)
+                putExtra(AetherRadarActivity.EXTRA_NAME, cityNameState.value)
+            }
+            startActivity(aetherRadarIntent)
+            finish()
+            return
+        }
+
         setContent {
             val isSystemDark = isSystemInDarkTheme()
             val isDark = ThemeMode.resolveIsDark(
