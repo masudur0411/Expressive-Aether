@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">El tiempo</string>
+    <string name="widget_name_compact">El tiempo (Compacto)</string>
+    <string name="widget_desc_compact">Tiempo actual, temperatura y máximas/mínimas en una tarjeta compacta.</string>
+    <string name="widget_name_medium">El tiempo y por horas (Mediano)</string>
+    <string name="widget_desc_medium">Condiciones actuales y pronóstico de las próximas 5 horas de un vistazo.</string>
+    <string name="widget_name_large">Panel meteorológico (Grande)</string>
+    <string name="widget_desc_large">Panel expresivo con el tiempo actual, pronóstico por horas y previsión de 7 días.</string>
+    <string name="widget_name_weekly">Pronóstico semanal (7 días)</string>
+    <string name="widget_desc_weekly">Widget dedicado de 7 días con iconos, rangos de temperatura y alertas activas.</string>
+    <string name="widget_name_shape">El tiempo (Material Shape)</string>
+    <string name="widget_desc_shape">Forma orgánica minimalista de Material 3 Expressive con temperatura actual e icono meteorológico.</string>
+    <string name="widget_name_radar">Radar de lluvia (Material You 4×2)</string>
+    <string name="widget_desc_radar">Mapa de radar de precipitaciones en vivo estilo Material You con temperatura actual y tendencia por horas.</string>
+    <string name="widget_config_title">Ajustes del widget</string>
+    <string name="widget_preview_city">Tokio</string>
+    <string name="widget_preview_sunny">Despejado</string>
+    <string name="widget_preview_now">Ahora</string>
+    <string name="widget_preview_radar_live">17:10 En vivo</string>
+    <string name="widget_preview_d0">Hoy</string>
+    <string name="widget_preview_d1">Mañana</string>
+    <string name="widget_preview_d2">Lun</string>
+    <string name="widget_preview_d3">Mar</string>
+    <string name="widget_preview_d4">Mié</string>
+    <string name="widget_preview_d5">Jue</string>
+    <string name="widget_preview_d6">Vie</string>
+    <string name="dream_name">Protector de clima</string>
+</resources>
