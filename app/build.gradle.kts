@@ -220,6 +220,9 @@ dependencies {
   // WorkManager (Persistent, doze-proof background scheduling)
   implementation(libs.androidx.work)
 
+  // Lottie (animated weather icons — Meteocons by Bas Milius, MIT)
+  implementation(libs.lottie.compose)
+
   // Jetpack WindowManager (Official Android Rear Display / WindowAreaController support)
   implementation(libs.androidx.window)
 

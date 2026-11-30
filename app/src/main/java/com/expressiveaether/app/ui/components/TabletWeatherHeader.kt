@@ -183,12 +183,9 @@ fun TabletWeatherHeader(
                 ),
                 lineHeight = 86.sp
             )
-            Icon(
-                painter = painterResource(
-                    WeatherIconHelper.getConditionDrawable(weather.condition, weather.isDay)
-                ),
-                contentDescription = conditionName,
-                tint = WeatherIconHelper.getConditionIconTint(weather.condition),
+            AnimatedWeatherIcon(
+                condition = weather.condition,
+                isDay = weather.isDay,
                 modifier = Modifier.size(72.dp)
             )
         }

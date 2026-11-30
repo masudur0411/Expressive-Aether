@@ -183,6 +183,21 @@ fun MorphingWeatherHeader(
         }
         val collapsedCityScale = 15f / cityFontSizeSp
 
+        // --- 1b. 天気アニメーション (Lottie / Meteocons) — hero text ke peeche,
+        // sirf expanded state me dikhta hai, scroll par fade ho jata hai ---
+        val artAlpha = (1f - progress * 2.2f).coerceIn(0f, 1f)
+        if (artAlpha > 0f) {
+            AnimatedWeatherIcon(
+                condition = weather.condition,
+                isDay = weather.isDay,
+                modifier = Modifier
+                    .align(Alignment.TopCenter)
+                    .padding(top = statusBarTopDp + 58.dp)
+                    .size(172.dp)
+                    .alpha(artAlpha)
+            )
+        }
+
         // --- 2. 幾何学的・無段階モーフィングレイアウト ---
         Layout(
             content = {
