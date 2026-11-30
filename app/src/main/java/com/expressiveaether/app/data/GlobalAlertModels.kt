@@ -13,7 +13,8 @@ enum class AlertSource(val displayName: String, val shortName: String) {
     GDACS("全球災害警報調整システム (国連/欧州委員会 GDACS)", "GDACS"),
     JMA("気象庁 (JMA)", "JMA"),
     WMO("世界気象機関 (WMO)", "WMO"),
-    METEOALARM("欧州気象警報ネットワーク (MeteoAlarm)", "MeteoAlarm")
+    METEOALARM("欧州気象警報ネットワーク (MeteoAlarm)", "MeteoAlarm"),
+    SACHET("インド気象・災害警報 (IMD / NDMA SACHET)", "SACHET")
 }
 
 /**
@@ -56,6 +57,7 @@ data class GlobalAlertItem(
             AlertSource.GDACS -> translateGdacsEvent(eventName, eventTypeCode, language)
             AlertSource.WMO -> translateWmoEvent(eventName, language)
             AlertSource.METEOALARM -> translateMeteoAlarmEvent(eventName, language)
+            AlertSource.SACHET -> eventName
             AlertSource.JMA -> eventName
         }
     }

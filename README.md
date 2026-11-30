@@ -43,16 +43,16 @@ Expressive Aether is under active development. The latest test build is produced
 
 ## South Asia Pack
 
-Coming soon — severe weather coverage for South Asia:
+Severe weather coverage for South Asia, rolling out step by step:
 
-- 🇮🇳 **India** — NDMA SACHET district-level alerts (IMD warnings)
-- 🌀 **Cyclones** — IMD RSMC New Delhi advisories for the North Indian Ocean
-- 🇧🇩 **Bangladesh** — BMD special bulletins and FFWC flood forecasts
-- 🇵🇰 **Pakistan** — PMD weather bulletins
+- 🇮🇳 **India** — NDMA SACHET district-level alerts (IMD warnings) ✅ **live**
+- 🌀 **Cyclones** — IMD RSMC New Delhi advisories for the North Indian Ocean (coming soon)
+- 🇧🇩 **Bangladesh** — BMD special bulletins and FFWC flood forecasts (coming soon)
+- 🇵🇰 **Pakistan** — PMD weather bulletins (coming soon)
 
 ## Data Sources
 
-Weather and alert data are fetched directly by your phone from public services, including Open-Meteo, JMA, NOAA/NWS, MeteoAlarm, WMO, GDACS and RainViewer.
+Weather and alert data are fetched directly by your phone from public services, including Open-Meteo, JMA, NOAA/NWS, MeteoAlarm, WMO, GDACS, RainViewer and — for India — NDMA SACHET (IMD).
 
 ## Privacy
 

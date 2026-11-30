@@ -617,6 +617,17 @@ class WeatherRepository(
         notifySettingsChanged()
     }
 
+    // Expressive Aether: NDMA SACHET (India) alerts are ON by default — they are
+    // India's primary severe-weather warning channel.
+    fun getSachetAlertsEnabled(): Boolean {
+        return getPrefBoolean("sachet_alerts_enabled", true)
+    }
+
+    fun setSachetAlertsEnabled(enabled: Boolean) {
+        putPrefBoolean("sachet_alerts_enabled", enabled)
+        notifySettingsChanged()
+    }
+
     fun getWmoAlertsEnabled(): Boolean {
         return getPrefBoolean("wmo_alerts_enabled", true)
     }
@@ -1087,11 +1098,13 @@ class WeatherRepository(
         val gdacsEnabled = getGdacsAlertsEnabled()
         val wmoEnabled = getWmoAlertsEnabled()
         val meteoEnabled = getMeteoAlarmAlertsEnabled()
+        val sachetEnabled = getSachetAlertsEnabled()
         val isWmoExcluded = WmoAlertRepository.isCityExcludedFromWmo(city, isWmoAlwaysEnabled())
         val filteredAlerts = weather.globalAlerts
             .filter { gdacsEnabled || it.source != AlertSource.GDACS }
             .filter { (wmoEnabled && !isWmoExcluded) || it.source != AlertSource.WMO }
             .filter { meteoEnabled || it.source != AlertSource.METEOALARM }
+            .filter { sachetEnabled || it.source != AlertSource.SACHET }
         return weather.copy(
             city = city,
             fetchedAtMillis = fetchedAtMillis,
@@ -1348,22 +1361,37 @@ class WeatherRepository(
             }
         } else null
 
+        // 5. Expressive Aether: NDMA SACHET (IMD / India) disaster alerts — India only
+        val sachetAlertsDeferred: kotlinx.coroutines.Deferred<List<GlobalAlertItem>>? =
+            if (getSachetAlertsEnabled() && SachetAlertRepository.isIndia(city)) async {
+                try {
+                    SachetAlertRepository.fetchAlertsForCity(city)
+                } catch (e: CancellationException) {
+                    throw e
+                } catch (e: Exception) {
+                    Log.w("WeatherRepository", "SACHET alert fetch failed: ${e.message}")
+                    emptyList()
+                }
+            } else null
+
         val (weatherJson, aqiJson) = Pair(weatherDeferred.await(), aqiDeferred.await())
         val nwsAlerts = nwsAlertsDeferred.await()
         val meteoAlarmAlerts = meteoAlarmAlertsDeferred?.await().orEmpty()
         val gdacsAlerts = gdacsAlertsDeferred?.await().orEmpty()
         val wmoAlerts = wmoAlertsDeferred?.await().orEmpty()
-        val combinedAlerts = (nwsAlerts + meteoAlarmAlerts + gdacsAlerts + wmoAlerts).distinctBy { it.id }
+        val sachetAlerts = sachetAlertsDeferred?.await().orEmpty()
+        val combinedAlerts = (nwsAlerts + meteoAlarmAlerts + gdacsAlerts + wmoAlerts + sachetAlerts).distinctBy { it.id }
 
         val parsed = parseWeatherData(city, weatherJson, aqiJson)
         val gdacsSource = if (getGdacsAlertsEnabled()) " ＆ GDACS" else ""
         val wmoSource = if (wmoAlerts.isNotEmpty() || shouldFetchWmo) " ＆ WMO" else ""
+        val sachetSource = if (sachetAlerts.isNotEmpty()) " ＆ SACHET (IMD/NDMA)" else ""
         val source = if (isUs) {
             "気象データ提供元: Open-Meteo ＆ NOAA/NWS ＆ RainViewer$gdacsSource$wmoSource"
         } else if (isMeteoAlarm) {
             "気象データ提供元: Open-Meteo ＆ MeteoAlarm ＆ RainViewer$gdacsSource$wmoSource"
         } else {
-            "気象データ提供元: Open-Meteo ＆ RainViewer$wmoSource$gdacsSource"
+            "気象データ提供元: Open-Meteo ＆ RainViewer$wmoSource$gdacsSource$sachetSource"
         }
         parsed.copy(
             dataSourceName = source,
