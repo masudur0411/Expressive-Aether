@@ -21,12 +21,14 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.unit.dp
 import com.expressiveaether.app.data.WeatherCondition
 import com.expressiveaether.app.data.WeatherData
 import com.expressiveaether.app.data.WeatherFxState
 import kotlin.math.cos
+import kotlin.math.roundToInt
 import kotlin.math.sin
 import kotlin.random.Random
 import kotlinx.coroutines.delay
@@ -45,6 +47,10 @@ import kotlinx.coroutines.delay
 fun WeatherFxHost(content: @Composable () -> Unit) {
     val weather by WeatherFxState.current.collectAsState()
     val density = LocalDensity.current
+    val context = LocalContext.current
+    // Effects adapt to the phone: strong devices get the full show,
+    // weaker ones automatically get a lighter version (see FxQuality).
+    val quality = remember { FxQualityDetector.detect(context.applicationContext) }
 
     val wind = weather?.windSpeedKmH ?: 0.0
     val gust = weather?.windGustsKmH ?: 0.0
@@ -58,7 +64,7 @@ fun WeatherFxHost(content: @Composable () -> Unit) {
 
     var shakeX by remember { mutableFloatStateOf(0f) }
     var shakeY by remember { mutableFloatStateOf(0f) }
-    LaunchedEffect(shakeAmpPx) {
+    LaunchedEffect(shakeAmpPx, quality) {
         if (shakeAmpPx <= 0f) {
             shakeX = 0f
             shakeY = 0f
@@ -67,9 +73,10 @@ fun WeatherFxHost(content: @Composable () -> Unit) {
         var last = 0L
         while (true) {
             withFrameMillis { frame ->
-                // Shake updates are capped at ~30 fps — enough for a gentle
-                // wobble, and much cheaper on low-end GPUs.
-                if (frame - last >= FX_FRAME_INTERVAL_MS) {
+                // Shake updates follow the device's FX tier (full rate on
+                // strong phones, ~30 fps on weak ones) — a gentle wobble
+                // does not need more.
+                if (quality.frameIntervalMs <= 0L || frame - last >= quality.frameIntervalMs) {
                     last = frame
                     val t = frame / 1000.0
                     shakeX = (sin(t * 7.3) * 0.6 + sin(t * 13.7) * 0.4).toFloat() * shakeAmpPx
@@ -93,22 +100,22 @@ fun WeatherFxHost(content: @Composable () -> Unit) {
     }
     Box(modifier = hostModifier) {
         content()
-        WeatherFxOverlay(weather = weather, modifier = Modifier.fillMaxSize())
+        WeatherFxOverlay(weather = weather, quality = quality, modifier = Modifier.fillMaxSize())
     }
 }
 
 @Composable
-fun WeatherFxOverlay(weather: WeatherData?, modifier: Modifier = Modifier) {
+fun WeatherFxOverlay(weather: WeatherData?, quality: FxQuality, modifier: Modifier = Modifier) {
     if (weather == null) return
     Box(modifier = modifier) {
         when (weather.condition) {
             WeatherCondition.THUNDERSTORM -> {
-                RainFx(intensity = 1.0f, modifier = Modifier.fillMaxSize())
+                RainFx(intensity = 1.0f, quality = quality, modifier = Modifier.fillMaxSize())
                 LightningFx(modifier = Modifier.fillMaxSize())
             }
-            WeatherCondition.HEAVY_RAIN -> RainFx(intensity = 0.95f, modifier = Modifier.fillMaxSize())
-            WeatherCondition.RAIN -> RainFx(intensity = 0.65f, modifier = Modifier.fillMaxSize())
-            WeatherCondition.SNOW -> SnowFx(modifier = Modifier.fillMaxSize())
+            WeatherCondition.HEAVY_RAIN -> RainFx(intensity = 0.95f, quality = quality, modifier = Modifier.fillMaxSize())
+            WeatherCondition.RAIN -> RainFx(intensity = 0.65f, quality = quality, modifier = Modifier.fillMaxSize())
+            WeatherCondition.SNOW -> SnowFx(quality = quality, modifier = Modifier.fillMaxSize())
             WeatherCondition.FOG -> FogFx(modifier = Modifier.fillMaxSize())
             else -> Unit
         }
@@ -118,30 +125,28 @@ fun WeatherFxOverlay(weather: WeatherData?, modifier: Modifier = Modifier) {
             weather.condition != WeatherCondition.HEAVY_RAIN &&
             weather.condition != WeatherCondition.THUNDERSTORM
         ) {
-            HeatFx(modifier = Modifier.fillMaxSize())
+            HeatFx(quality = quality, modifier = Modifier.fillMaxSize())
         }
         if (weather.feelsLikeC <= 0 || weather.currentTempC <= -2) {
-            FrostFx(modifier = Modifier.fillMaxSize())
+            FrostFx(quality = quality, modifier = Modifier.fillMaxSize())
         }
     }
 }
 
 // ---------------------------------------------------------------------------
-// Shared FX clock: every animated effect below is capped at ~30 fps.
-// The effects stay smooth to the eye, but on 60/90/120 Hz screens (and on
-// low-end devices) they cost a fraction of a full-refresh animation.
+// Shared FX clock: animated effects follow the device's quality tier —
+// full refresh rate on strong phones, ~45 fps in the middle, ~30 fps on
+// weak ones. Smooth to the eye at every tier, cheap where it matters.
 // ---------------------------------------------------------------------------
 
-private const val FX_FRAME_INTERVAL_MS = 33L
-
 @Composable
-private fun rememberFxFrameTime(): Long {
+private fun rememberFxFrameTime(intervalMs: Long): Long {
     var frameTime by remember { mutableLongStateOf(0L) }
-    LaunchedEffect(Unit) {
+    LaunchedEffect(intervalMs) {
         var last = 0L
         while (true) {
             withFrameMillis { ms ->
-                if (ms - last >= FX_FRAME_INTERVAL_MS) {
+                if (intervalMs <= 0L || ms - last >= intervalMs) {
                     last = ms
                     frameTime = ms
                 }
@@ -159,8 +164,8 @@ private class RainDrop(val x: Float, val speed: Float, val phase: Float, val len
 private class GlassDrop(val x: Float, val speed: Float, val phase: Float, val radius: Float)
 
 @Composable
-private fun RainFx(intensity: Float, modifier: Modifier = Modifier) {
-    val frameTime = rememberFxFrameTime()
+private fun RainFx(intensity: Float, quality: FxQuality, modifier: Modifier = Modifier) {
+    val frameTime = rememberFxFrameTime(quality.frameIntervalMs)
     val sheenBrush = remember {
         Brush.verticalGradient(
             colors = listOf(
@@ -170,9 +175,9 @@ private fun RainFx(intensity: Float, modifier: Modifier = Modifier) {
             )
         )
     }
-    val streaks = remember {
+    val streaks = remember(quality) {
         val rnd = Random(1234)
-        List(44) {
+        List((70 * quality.particleScale).roundToInt()) {
             RainDrop(
                 x = rnd.nextFloat(),
                 speed = rnd.nextFloat() * 0.5f + 0.75f,
@@ -181,9 +186,9 @@ private fun RainFx(intensity: Float, modifier: Modifier = Modifier) {
             )
         }
     }
-    val glassDrops = remember {
+    val glassDrops = remember(quality) {
         val rnd = Random(987)
-        List(12) {
+        List((22 * quality.particleScale).roundToInt()) {
             GlassDrop(
                 x = rnd.nextFloat(),
                 speed = rnd.nextFloat() * 0.02f + 0.008f,
@@ -269,11 +274,11 @@ private fun LightningFx(modifier: Modifier = Modifier) {
 private class SnowFlake(val x: Float, val speed: Float, val phase: Float, val radius: Float, val sway: Float)
 
 @Composable
-private fun SnowFx(modifier: Modifier = Modifier) {
-    val frameTime = rememberFxFrameTime()
-    val flakes = remember {
+private fun SnowFx(quality: FxQuality, modifier: Modifier = Modifier) {
+    val frameTime = rememberFxFrameTime(quality.frameIntervalMs)
+    val flakes = remember(quality) {
         val rnd = Random(555)
-        List(36) {
+        List((55 * quality.particleScale).roundToInt()) {
             SnowFlake(
                 x = rnd.nextFloat(),
                 speed = rnd.nextFloat() * 0.03f + 0.02f,
@@ -305,10 +310,10 @@ private fun SnowFx(modifier: Modifier = Modifier) {
 // ---------------------------------------------------------------------------
 
 @Composable
-private fun FrostFx(modifier: Modifier = Modifier) {
-    val sparkles = remember {
+private fun FrostFx(quality: FxQuality, modifier: Modifier = Modifier) {
+    val sparkles = remember(quality) {
         val rnd = Random(2024)
-        List(46) {
+        List((46 * quality.particleScale).roundToInt()) {
             Triple(rnd.nextFloat(), rnd.nextFloat(), rnd.nextFloat() * 1.1f + 0.7f)
         }
     }
@@ -377,15 +382,16 @@ private fun FrostFx(modifier: Modifier = Modifier) {
 // ---------------------------------------------------------------------------
 
 @Composable
-private fun HeatFx(modifier: Modifier = Modifier) {
-    val frameTime = rememberFxFrameTime()
-    val ribbonPaths = remember { List(4) { Path() } }
+private fun HeatFx(quality: FxQuality, modifier: Modifier = Modifier) {
+    val frameTime = rememberFxFrameTime(quality.frameIntervalMs)
+    val ribbonCount = (5 * quality.particleScale).roundToInt().coerceIn(3, 5)
+    val ribbonPaths = remember(quality) { List(ribbonCount) { Path() } }
     Box(modifier = modifier.background(Color(0xFFFF8A3D).copy(alpha = 0.05f)))
     Canvas(modifier = modifier) {
         val w = size.width
         val h = size.height
         val t = frameTime / 1000f
-        for (k in 0 until 4) {
+        for (k in 0 until ribbonCount) {
             val baseY = h - ((t * 26f + k * (h / 4.2f)) % (h * 1.15f))
             val path = ribbonPaths[k]
             path.reset()
