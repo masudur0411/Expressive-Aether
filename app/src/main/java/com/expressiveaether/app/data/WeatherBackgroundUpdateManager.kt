@@ -467,6 +467,16 @@ class WeatherBackgroundUpdateManager private constructor(private val context: Co
                 Log.w(TAG, "Kikikuru alert check error in background: ${e.message}")
             }
 
+            // 4b. SACHET (IMD/NDMA) alerts for India: notify on new severe alerts,
+            // even while the app is closed (runs inside this WorkManager cycle).
+            try {
+                SachetAlertNotifier.checkAndNotify(context, primaryCity)
+            } catch (e: CancellationException) {
+                throw e
+            } catch (e: Exception) {
+                Log.w(TAG, "SACHET alert check error in background: ${e.message}")
+            }
+
             // 5. 最終更新時刻・座標・ステータスを記録
             saveUpdateSuccess(primaryCity.name, currentGpsLocation?.latitude, currentGpsLocation?.longitude)
 
