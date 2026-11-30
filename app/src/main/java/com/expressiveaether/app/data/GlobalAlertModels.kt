@@ -405,7 +405,6 @@ data class GlobalAlertItem(
                 AppLanguage.RUSSIAN -> translationsRu
                 AppLanguage.VIETNAMESE -> translationsVi
                 AppLanguage.ENGLISH -> emptyMap()
-                AppLanguage.HINDI -> emptyMap()
             }
 
             return map[event] ?: run {
@@ -422,7 +421,6 @@ data class GlobalAlertItem(
                         AppLanguage.RUSSIAN -> "Предупреждение о торнадо"
                         AppLanguage.VIETNAMESE -> "Cảnh báo lốc xoáy"
                         AppLanguage.ENGLISH -> event
-                        AppLanguage.HINDI -> event
                     }
                     event.contains("Hurricane", ignoreCase = true) -> when (language) {
                         AppLanguage.JAPANESE -> "ハリケーン警報"
@@ -435,7 +433,6 @@ data class GlobalAlertItem(
                         AppLanguage.RUSSIAN -> "Предупреждение об урагане"
                         AppLanguage.VIETNAMESE -> "Cảnh báo bão lớn"
                         AppLanguage.ENGLISH -> event
-                        AppLanguage.HINDI -> event
                     }
                     event.contains("Thunderstorm", ignoreCase = true) -> when (language) {
                         AppLanguage.JAPANESE -> "激しい雷雨警報"
@@ -448,7 +445,6 @@ data class GlobalAlertItem(
                         AppLanguage.RUSSIAN -> "Предупреждение о сильной грозе"
                         AppLanguage.VIETNAMESE -> "Cảnh báo giông lốc nghiêm trọng"
                         AppLanguage.ENGLISH -> event
-                        AppLanguage.HINDI -> event
                     }
                     event.contains("Flash Flood", ignoreCase = true) -> when (language) {
                         AppLanguage.JAPANESE -> "鉄砲水警報"
@@ -461,7 +457,6 @@ data class GlobalAlertItem(
                         AppLanguage.RUSSIAN -> "Предупреждение о внезапном наводнении"
                         AppLanguage.VIETNAMESE -> "Cảnh báo lũ quét"
                         AppLanguage.ENGLISH -> event
-                        AppLanguage.HINDI -> event
                     }
                     event.contains("Flood", ignoreCase = true) -> when (language) {
                         AppLanguage.JAPANESE -> "洪水警報"
@@ -474,7 +469,6 @@ data class GlobalAlertItem(
                         AppLanguage.RUSSIAN -> "Предупреждение о наводнении"
                         AppLanguage.VIETNAMESE -> "Cảnh báo lũ lụt"
                         AppLanguage.ENGLISH -> event
-                        AppLanguage.HINDI -> event
                     }
                     event.contains("Winter", ignoreCase = true) -> when (language) {
                         AppLanguage.JAPANESE -> "暴風雪警報"
@@ -487,7 +481,6 @@ data class GlobalAlertItem(
                         AppLanguage.RUSSIAN -> "Предупреждение о зимнем шторме"
                         AppLanguage.VIETNAMESE -> "Cảnh báo bão tuyết mùa đông"
                         AppLanguage.ENGLISH -> event
-                        AppLanguage.HINDI -> event
                     }
                     event.contains("Heat", ignoreCase = true) -> when (language) {
                         AppLanguage.JAPANESE -> "猛暑・高温注意報"
@@ -500,7 +493,6 @@ data class GlobalAlertItem(
                         AppLanguage.RUSSIAN -> "Предупреждение о жаре"
                         AppLanguage.VIETNAMESE -> "Cảnh báo nắng nóng"
                         AppLanguage.ENGLISH -> event
-                        AppLanguage.HINDI -> event
                     }
                     event.contains("Wind", ignoreCase = true) -> when (language) {
                         AppLanguage.JAPANESE -> "強風注意報"
@@ -513,7 +505,6 @@ data class GlobalAlertItem(
                         AppLanguage.RUSSIAN -> "Предупреждение о ветре"
                         AppLanguage.VIETNAMESE -> "Cảnh báo gió mạnh"
                         AppLanguage.ENGLISH -> event
-                        AppLanguage.HINDI -> event
                     }
                     else -> event
                 }
@@ -627,7 +618,6 @@ data class GlobalAlertItem(
                 AppLanguage.RUSSIAN -> "Глобальное оповещение GDACS: $typeNameRu"
                 AppLanguage.VIETNAMESE -> "Cảnh báo toàn cầu GDACS: $typeNameVi"
                 AppLanguage.ENGLISH -> "GDACS Alert: $eventName"
-                AppLanguage.HINDI -> "GDACS Alert: $eventName"
             }
 
             return if (eventName.isNotBlank()) "$prefix ($eventName)" else prefix
@@ -822,7 +812,6 @@ data class GlobalAlertItem(
                     else -> "Cảnh báo WMO: $event"
                 }
                 AppLanguage.ENGLISH -> event
-                AppLanguage.HINDI -> event
             }
         }
 
@@ -980,7 +969,6 @@ data class GlobalAlertItem(
                     else -> "Cảnh báo MeteoAlarm: $event"
                 }
                 AppLanguage.ENGLISH -> event
-                AppLanguage.HINDI -> event
             }
         }
     }

@@ -206,7 +206,6 @@ enum class UsLayerCategory(
             OBSERVATION -> "실황 레이더 지도"
         }
         AppLanguage.ENGLISH -> displayNameEn
-        AppLanguage.HINDI -> displayNameEn
         AppLanguage.SIMPLIFIED_CHINESE -> when (this) {
             UNIFIED -> "综合时间线"
             HRRR_FORECAST -> "HRRR模拟预报"
@@ -260,7 +259,6 @@ enum class UsLayerCategory(
             OBSERVATION -> "미국 전역 NEXRAD/MRMS 다중 레이더 실황"
         }
         AppLanguage.ENGLISH -> descriptionEn
-        AppLanguage.HINDI -> descriptionEn
         AppLanguage.SIMPLIFIED_CHINESE -> when (this) {
             UNIFIED -> "实况、短临外推与HRRR预报的连续回放"
             HRRR_FORECAST -> "NOAA高分辨率数值预报模型18小时模拟"
@@ -503,7 +501,6 @@ enum class UsRadarLayerType(
             MRMS_QPE_1H -> "MRMS 1시간 누적 강수량 실황"
         }
         AppLanguage.ENGLISH -> displayNameEn
-        AppLanguage.HINDI -> displayNameEn
         AppLanguage.SIMPLIFIED_CHINESE -> when (this) {
             UNIFIED_ALL -> "综合时间线 (实况+外推+预报)"
             HRRR_COMPOSITE_REFL -> "HRRR 1km 模拟反射率预报"
@@ -621,7 +618,6 @@ enum class UsRadarLayerType(
             MRMS_QPE_1H -> "MRMS 1h 강수"
         }
         AppLanguage.ENGLISH -> shortNameEn
-        AppLanguage.HINDI -> shortNameEn
         AppLanguage.SIMPLIFIED_CHINESE -> when (this) {
             UNIFIED_ALL -> "综合时间线"
             HRRR_COMPOSITE_REFL -> "HRRR模拟"
@@ -739,7 +735,6 @@ enum class UsRadarLayerType(
             MRMS_QPE_1H -> "최근 1시간 다중 센서 레이더 추정 누적 강수량"
         }
         AppLanguage.ENGLISH -> descriptionEn
-        AppLanguage.HINDI -> descriptionEn
         AppLanguage.SIMPLIFIED_CHINESE -> when (this) {
             UNIFIED_ALL -> "过去2小时实况至18小时预报连续播放"
             HRRR_COMPOSITE_REFL -> "高分辨率数值预报模型地面反射率模拟"
@@ -924,15 +919,6 @@ data class DbzColorLevel(
             55 -> "Intense Downpour"
             else -> "Severe Storm / Hail"
         }
-        AppLanguage.HINDI -> when (dbzValue) {
-            5 -> "Faint / Drizzle"
-            15 -> "Light Rain"
-            25 -> "Moderate Rain"
-            35 -> "Heavy Rain"
-            45 -> "Very Heavy Rain"
-            55 -> "Intense Downpour"
-            else -> "Severe Storm / Hail"
-        }
         AppLanguage.SIMPLIFIED_CHINESE -> when (dbzValue) {
             5 -> "微弱/小雨"
             15 -> "小雨"
@@ -1010,15 +996,6 @@ data class DbzColorLevel(
             else -> "슈퍼셀·대형 우박·토네이도 위험이 높은 최대급 반사도 (60+ mm/h)"
         }
         AppLanguage.ENGLISH -> when (dbzValue) {
-            5 -> "Extremely light drizzle / sprinkling (0.1-0.5 mm/h)"
-            15 -> "Light rain requiring an umbrella (1-2 mm/h)"
-            25 -> "Steady rain, feet get wet (2-5 mm/h)"
-            35 -> "Pouring rain forming puddles (5-15 mm/h)"
-            45 -> "Heavy driving rain with thunder (15-30 mm/h)"
-            55 -> "Violent downpour, risk of localized flooding (30-60 mm/h)"
-            else -> "Maximum reflectivity; high risk of supercells & large hail (60+ mm/h)"
-        }
-        AppLanguage.HINDI -> when (dbzValue) {
             5 -> "Extremely light drizzle / sprinkling (0.1-0.5 mm/h)"
             15 -> "Light rain requiring an umbrella (1-2 mm/h)"
             25 -> "Steady rain, feet get wet (2-5 mm/h)"

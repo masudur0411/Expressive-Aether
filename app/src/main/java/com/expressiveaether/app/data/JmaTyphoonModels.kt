@@ -91,7 +91,6 @@ enum class JmaTyphoonIntensity(
         AppLanguage.JAPANESE -> jaName
         AppLanguage.KOREAN -> koName
         AppLanguage.ENGLISH -> enName
-        AppLanguage.HINDI -> enName
         AppLanguage.SIMPLIFIED_CHINESE -> zhCnName
         AppLanguage.TRADITIONAL_CHINESE -> zhTwName
         AppLanguage.SPANISH -> esName
@@ -178,7 +177,6 @@ enum class JmaTyphoonScale(
         AppLanguage.JAPANESE -> jaName
         AppLanguage.KOREAN -> koName
         AppLanguage.ENGLISH -> enName
-        AppLanguage.HINDI -> enName
         AppLanguage.SIMPLIFIED_CHINESE -> zhCnName
         AppLanguage.TRADITIONAL_CHINESE -> zhTwName
         AppLanguage.SPANISH -> esName
@@ -264,19 +262,6 @@ data class JmaTyphoonPoint(
                 }
             }
             AppLanguage.ENGLISH -> {
-                val base = when {
-                    categoryName.contains("温帯") -> "Extratropical Low"
-                    categoryName.contains("熱帯低気圧") -> "Tropical Depression"
-                    else -> "Typhoon"
-                }
-                when {
-                    hasScale && hasIntensity -> "${scale.enName} & ${intensity.enName} $base"
-                    hasScale -> "${scale.enName} $base"
-                    hasIntensity -> "${intensity.enName} $base"
-                    else -> base
-                }
-            }
-            AppLanguage.HINDI -> {
                 val base = when {
                     categoryName.contains("温帯") -> "Extratropical Low"
                     categoryName.contains("熱帯低気圧") -> "Tropical Depression"
@@ -491,7 +476,6 @@ data class JmaTyphoonItem(
             AppLanguage.JAPANESE -> "$formattedNumber ($nameJp)"
             AppLanguage.KOREAN -> if (num != null) "제${num}호 태풍 ($nameEn)" else "태풍 $formattedNumber ($nameEn)"
             AppLanguage.ENGLISH -> if (num != null) "Typhoon No.$num ($nameEn)" else "Typhoon $formattedNumber ($nameEn)"
-            AppLanguage.HINDI -> if (num != null) "Typhoon No.$num ($nameEn)" else "Typhoon $formattedNumber ($nameEn)"
             AppLanguage.SIMPLIFIED_CHINESE -> if (num != null) "第${num}号台风 ($nameEn)" else "$formattedNumber ($nameEn)"
             AppLanguage.TRADITIONAL_CHINESE -> if (num != null) "第${num}號颱風 ($nameEn)" else "$formattedNumber ($nameEn)"
             AppLanguage.SPANISH -> if (num != null) "Tifón n.º $num ($nameEn)" else "Tifón $formattedNumber ($nameEn)"
@@ -508,7 +492,6 @@ data class JmaTyphoonItem(
             AppLanguage.JAPANESE -> "$formattedNumber $nameJp"
             AppLanguage.KOREAN -> if (num != null) "제${num}호 $nameEn" else "$formattedNumber $nameEn"
             AppLanguage.ENGLISH -> if (num != null) "No.$num $nameEn" else "$formattedNumber $nameEn"
-            AppLanguage.HINDI -> if (num != null) "No.$num $nameEn" else "$formattedNumber $nameEn"
             AppLanguage.SIMPLIFIED_CHINESE -> if (num != null) "第${num}号 $nameEn" else "$formattedNumber $nameEn"
             AppLanguage.TRADITIONAL_CHINESE -> if (num != null) "第${num}號 $nameEn" else "$formattedNumber $nameEn"
             AppLanguage.SPANISH -> if (num != null) "N.º $num $nameEn" else "$formattedNumber $nameEn"

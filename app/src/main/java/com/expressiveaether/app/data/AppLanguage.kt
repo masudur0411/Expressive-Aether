@@ -12,8 +12,7 @@ enum class AppLanguage(val code: String, val displayName: String) {
     FRENCH("fr", "Français"),
     PORTUGUESE("pt", "Português"),
     RUSSIAN("ru", "Русский"),
-    VIETNAMESE("vi", "Tiếng Việt"),
-    HINDI("hi", "हिन्दी");
+    VIETNAMESE("vi", "Tiếng Việt");
 
     val strings: AppStrings
         get() = when (this) {
@@ -27,7 +26,6 @@ enum class AppLanguage(val code: String, val displayName: String) {
             PORTUGUESE -> PortugueseStrings
             RUSSIAN -> RussianStrings
             VIETNAMESE -> VietnameseStrings
-            HINDI -> HindiStrings
         }
 
     val locale: java.util.Locale
@@ -42,7 +40,6 @@ enum class AppLanguage(val code: String, val displayName: String) {
             PORTUGUESE -> java.util.Locale.forLanguageTag("pt-BR")
             RUSSIAN -> java.util.Locale.forLanguageTag("ru-RU")
             VIETNAMESE -> java.util.Locale.forLanguageTag("vi-VN")
-            HINDI -> java.util.Locale.forLanguageTag("hi-IN")
         }
 
     val composeLocale: androidx.compose.ui.text.intl.Locale
@@ -71,8 +68,7 @@ enum class AppLanguage(val code: String, val displayName: String) {
                 (code.startsWith("fr", ignoreCase = true) && it == FRENCH) ||
                 (code.startsWith("pt", ignoreCase = true) && it == PORTUGUESE) ||
                 (code.startsWith("ru", ignoreCase = true) && it == RUSSIAN) ||
-                (code.startsWith("vi", ignoreCase = true) && it == VIETNAMESE) ||
-                (code.startsWith("hi", ignoreCase = true) && it == HINDI)
+                (code.startsWith("vi", ignoreCase = true) && it == VIETNAMESE)
             } ?: JAPANESE
         }
     }
@@ -817,261 +813,6 @@ val EnglishStrings = AppStrings(
     loadingLocation = "Locating your position...",
     errorOccurred = "An error occurred",
     retry = "Retry"
-)
-
-val HindiStrings = AppStrings(
-    appName = "Expressive Aether",
-    selectLocation = "स्थान चुनें",
-    currentLocation = "वर्तमान स्थान",
-    currentLocationWithCity = { city -> "वर्तमान स्थान ($city)" },
-    savedLocations = "सहेजे गए स्थान",
-    addLocation = "स्थान जोड़ें",
-    currentlyViewing = "अभी देख रहे हैं",
-    noSavedLocations = "कोई सहेजा गया स्थान नहीं",
-    recentSearches = "हाल की खोजें",
-    searchCityPlaceholder = "शहर खोजें...",
-    searchingCities = "शहर खोजे जा रहे हैं...",
-    noCitiesFound = "कोई शहर नहीं मिला",
-    close = "बंद करें",
-    cancel = "रद्द करें",
-    removeSaved = "हटाएँ",
-    selected = "चुना गया",
-
-    feelsLike = { temp -> "महसूस होता है $temp°" },
-    high = { temp -> "उच्च: $temp°" },
-    low = { temp -> "न्यून: $temp°" },
-    updated = { time -> "अपडेट: $time" },
-    justNow = "अभी-अभी",
-    minutesAgo = { mins -> "${mins} मिनट पहले" },
-    hoursAgo = { hours -> "${hours} घंटे पहले" },
-    daysAgo = { days -> "${days} दिन पहले" },
-    cachedDataBadge = { relative -> "कैश: $relative" },
-    weatherDataSource = "मौसम डेटा: Open-Meteo",
-    lastUpdatedRelative = { time, relative -> "अपडेट: $time ($relative)" },
-    cachedDataRelative = { time, relative -> "कैश: $time ($relative)" },
-    pullToRefreshHint = "रीफ़्रेश करने के लिए टैप करें",
-    hourlyForecast = "घंटेवार पूर्वानुमान",
-    tapForDetails = "विवरण के लिए टैप करें",
-    now = "अभी",
-    sevenDayForecast = "7-दिन का पूर्वानुमान",
-    today = "आज",
-    tomorrow = "कल",
-
-    wind = "हवा",
-    uvIndex = "UV सूचकांक",
-    airQuality = "वायु गुणवत्ता",
-    humidity = "नमी",
-    sun = "सूरज",
-    moonPhase = "चंद्र कला",
-    pressure = "दबाव",
-    visibility = "दृश्यता",
-    precipitation = "वर्षा",
-    dailyPrecipitationSum = "दैनिक वर्षा",
-    todayTotalPrecip = "24 घंटे कुल",
-    feelsLikeCard = "महसूस होता है",
-
-    windGusts = { gusts -> String.format(java.util.Locale.US, "झोंके: %.1f m/s", gusts) },
-    uvDailyMax = { max -> "दैनिक अधिकतम UV $max" },
-    uvAdvice = "सनस्क्रीन लगाने की सलाह दी जाती है",
-    uvLevelLow = "कम",
-    uvLevelModerate = "मध्यम",
-    uvLevelHigh = "अधिक",
-    uvLevelVeryHigh = "बहुत अधिक",
-    uvLevelExtreme = "अत्यधिक",
-
-    aqiLevelGood = "अच्छी",
-    aqiLevelModerate = "मध्यम",
-    aqiLevelSensitive = "संवेदनशील",
-    aqiLevelUnhealthy = "अस्वास्थ्यकर",
-    aqiLevelHazardous = "खतरनाक",
-
-    humidityDry = "शुष्क",
-    humidityComfortable = "आरामदायक",
-    humidityHumid = "नम",
-    dewPoint = { dp -> "ओस बिंदु $dp°C" },
-
-    sunrise = "सूर्योदय",
-    sunset = "सूर्यास्त",
-    daylightDuration = { duration -> "दिन की रोशनी $duration" },
-
-    pressureLow = "कम",
-    pressureNormal = "सामान्य",
-    pressureHigh = "अधिक",
-
-    visibilityClear = "साफ़",
-    visibilityGood = "अच्छी",
-    visibilityMisty = "धुंधली",
-    visibilityFoggy = "कोहरा",
-    visibilityExcellent = "बिल्कुल साफ़ दृश्य",
-    visibilityModerate = "अच्छी दृश्यता",
-    visibilityPoor = "कम दृश्यता",
-
-    maxPrecipChance = { prob -> "अधिकतम संभावना $prob%" },
-    noPrecipitation = "कोई वर्षा नहीं",
-    rainPrecip = "बारिश",
-    snowPrecip = "बर्फ़",
-
-    tempDiff = { diff -> if (diff >= 0) "+$diff° तापमान से" else "$diff° तापमान से" },
-    tempSame = "तापमान के बराबर",
-    feelsHot = "गर्म",
-    feelsWarm = "हल्की गर्मी",
-    feelsComfortable = "आरामदायक",
-    feelsCool = "ठंडक",
-    feelsCold = "ठंडा",
-    feelsChilly = "ठिठुरन भरा",
-
-    windDetailsTitle = "हवा का विवरण",
-    windSpeedAndDirection = "गति और दिशा",
-    windDirectionLabel = "दिशा",
-    windSpeedLabel = "औसत हवा",
-    windGustsLabel = "अधिकतम झोंके",
-    windGustsMultiplier = { mult -> "औसत गति का %.1fx".format(mult) },
-    hourlyWindTitle = "24-घंटे का हवा पूर्वानुमान",
-    dailyWindTitle = "7-दिन का हवा पूर्वानुमान",
-    beaufortScaleTitle = "ब्यूफ़ोर्ट हवा पैमाना",
-    beaufortScaleLevel = { lvl -> "स्तर $lvl" },
-    lifeInsightsTitle = "जीवन और गतिविधि सुझाव",
-    laundryTitle = "कपड़े धोना",
-    umbrellaTitle = "छाता",
-    cyclingTitle = "साइकिलिंग",
-    outdoorTitle = "बाहर और खिड़कियाँ",
-    peakWindNotice = { time, spd -> "$time के आसपास %.1f m/s तक के तेज़ झोंके".format(spd) },
-    dominantWind = "प्रमुख हवा",
-    maxWind = "अधिकतम हवा",
-    maxGusts = "अधिकतम झोंके",
-
-    todayWeatherTitle = "आज के मौसम का विवरण",
-    todayOverview = "आज की स्थिति और नज़रिया",
-    interactive24hChartTitle = "समयरेखा",
-    interactive24hChartSubtitle = "विवरण देखने के लिए चार्ट पर उंगली घुमाएँ",
-    touchScrubberGuide = "घंटेवार मान के लिए समयरेखा पर टैप या खींचें",
-    precipitationAndProbability = "वर्षा और संभावना",
-    daypartsTitle = "दिन के हिस्सों का विवरण",
-    morningTitle = "सुबह (6:00 - 12:00)",
-    afternoonTitle = "दोपहर (12:00 - 18:00)",
-    eveningTitle = "शाम (18:00 - 24:00)",
-    overnightTitle = "रात (0:00 - 6:00)",
-    lifestyleAdvisorTitle = "जीवन सूचकांक",
-    clothingTitle = "कपड़ों का सूचकांक",
-    clothingTip = { temp ->
-        when {
-            temp >= 26 -> "आधी बाँह के कपड़े पहनें। हल्के, हवादार कपड़े पहनें"
-            temp >= 20 -> "पूरी बाँह की कमीज़ या हल्का ऊपरी कपड़ा ठीक रहेगा। एक परत साथ रखें"
-            temp >= 15 -> "स्वेटर, कार्डिगन या हल्की जैकेट पहनने की सलाह है"
-            temp >= 10 -> "आराम के लिए जैकेट या ट्रेंच कोट ज़रूरी है"
-            else -> "मोटा कोट, स्कार्फ़ और गर्म परतें ज़रूर पहनें"
-        }
-    },
-    umbrellaAdviceTitle = "छाते का सूचकांक",
-    umbrellaTip = { prob, mm ->
-        when {
-            prob >= 60 || mm >= 2.0 -> "आज मज़बूत छाता या रेन-गीयर ज़रूरी है"
-            prob >= 30 || mm > 0.0 -> "बैग में छोटा तह होने वाला छाता रखें"
-            else -> "आज छाते की ज़रूरत नहीं। हल्के होकर निकलें"
-        }
-    },
-    laundryAdviceTitle = "कपड़े धोने का सूचकांक",
-    laundryTip = { humidity, rainProb ->
-        when {
-            rainProb >= 40 -> "बारिश के ख़तरे के कारण कपड़े अंदर सुखाने की सलाह है"
-            humidity <= 50 -> "तेज़ सूखेगा! भारी कपड़ों के लिए बेहतरीन मौसम"
-            humidity <= 70 -> "बाहर सुखाना ठीक है। दोपहर के अचानक बादलों से सावधान रहें"
-            else -> "नमी ज़्यादा है। अंदर सुखाएँ या ड्रायर का उपयोग करें"
-        }
-    },
-    uvAdviceTitle = "UV सूचकांक",
-    uvTip = { uv ->
-        when {
-            uv >= 8 -> "UV बहुत अधिक! सनस्क्रीन, धूप का चश्मा और टोपी ज़रूरी है"
-            uv >= 6 -> "तेज़ UV किरणें। दोपहर में छाँव खोजें और सनस्क्रीन लगाएँ"
-            uv >= 3 -> "मध्यम धूप। लंबे समय बाहर रहें तो UV सुरक्षा अपनाएँ"
-            else -> "UV कम है। कोई ख़ास सावधानी ज़रूरी नहीं"
-        }
-    },
-    ventilationAdviceTitle = "आराम और हवा का आना-जाना",
-    ventilationTip = { humidity, aqi ->
-        when {
-            aqi > 100 -> "वायु गुणवत्ता चेतावनी। खिड़कियाँ थोड़ी देर ही खोलें"
-            humidity in 40..60 -> "ताज़ा और साफ़ हवा! कमरे में हवा करने का बेहतरीन समय"
-            humidity > 70 -> "बाहर की हवा उमस भरी है। हवा करने के बाद डीह्यूमिडिफ़ायर/AC चलाएँ"
-            else -> "हवा कुछ शुष्क है। घर के अंदर ह्यूमिडिफ़ायर का उपयोग सोचें"
-        }
-    },
-    detailedMetricsTitle = "विवरण",
-    dewPointLabel = "ओस बिंदु",
-    sunScheduleTitle = "सूरज का कार्यक्रम",
-    sunRemaining = { remain -> "सूर्यास्त में $remain बाकी" },
-    daylightLabel = "दिन की रोशनी",
-
-    settingsTitle = "सेटिंग",
-    settingsSubtitle = "पसंद और सिस्टम कॉन्फ़िगरेशन",
-    tempUnitTitle = "तापमान इकाई",
-    tempUnitSubtitle = { symbol, isC -> "अभी: $symbol (${if (isC) "सेल्सियस" else "फ़ारेनहाइट"})" },
-    windSpeedUnitTitle = "हवा की गति इकाई",
-    windSpeedUnitSubtitle = { unit -> "अभी: $unit" },
-    windSpeedMatchLanguage = "भाषा के अनुसार",
-    refreshTitle = "मौसम डेटा रीफ़्रेश करें",
-    refreshSubtitle = { isRef -> if (isRef) "ताज़ा डेटा लिया जा रहा है..." else "मौजूदा अवलोकन और पूर्वानुमान सिंक करें" },
-    resetLocationTitle = "वर्तमान स्थान पर वापस",
-    resetLocationSubtitle = "GPS स्थान या डिफ़ॉल्ट शहर का उपयोग करें",
-    languageTitle = "भाषा",
-    languageSubtitle = "प्रदर्शन भाषा बदलें",
-    changeLanguageTitle = "भाषा बदलें",
-    currentLanguageSection = "वर्तमान भाषा",
-    availableLanguagesSection = "उपलब्ध भाषाएँ",
-    weatherThemeTitle = "मौसम-अनुकूल थीम",
-    weatherThemeSubtitle = { enabled -> if (enabled) "ऐप की थीम मौजूदा मौसम के अनुसार बदलती है" else "डिफ़ॉल्ट सिस्टम थीम रंगों का उपयोग हो रहा है" },
-    themePresetTitle = "थीम रंग और प्रीसेट",
-    themePresetSubtitle = { name, isAdaptive -> if (isAdaptive) "मौसम के अनुसार ढल रहा है ($name)" else "$name पर स्थिर" },
-    themePresetDialogTitle = "थीम रंग चुनें",
-    themePresetDialogSubtitle = "कोई प्रीसेट रंग स्थिर करने के लिए चुनें, या मौसम-अनुकूल रंग चालू करें",
-    appearanceTitle = "दिखावट",
-    appearanceSubtitle = "थीम रंग सेटिंग",
-    generalSettingsTitle = "सामान्य सेटिंग",
-    generalSettingsSubtitle = "भाषा और इकाई पसंद (तापमान और हवा)",
-    dataSourcesTitle = "डेटा स्रोत",
-    dataSourcesSubtitle = "मौसम पूर्वानुमान डेटा प्रदाता और भविष्य के स्रोत विकल्प",
-    dataSourcesSectionTitle = "मौसम डेटा प्रदाता",
-    dataAndSyncTitle = "मौसम डेटा और सिंक",
-    aboutTitle = "ऐप जानकारी",
-    syncNowTitle = "मौसम डेटा सिंक करें",
-    syncNowSubtitle = "ताज़ा अवलोकन और पूर्वानुमान लाएँ",
-    clearCacheConfirmMessage = "कैश किया गया मौसम डेटा मिट जाएगा। अगले रीफ़्रेश पर ताज़ा डेटा लिया जाएगा।",
-    dataSourcesOpenMeteoDesc = "जापान मौसम विज्ञान एजेंसी (JMA) और Open-Meteo\nघरेलू मौसम सीधे JMA के आधिकारिक डेटा से लिया जाता है (पूरे देश के AMeDAS अवलोकन केंद्र, आधिकारिक क्षेत्रीय पूर्वानुमान और सारांश)। विदेशी स्थानों के लिए Open-Meteo वैश्विक API का उपयोग होता है।",
-    dataSourcesFutureNotice = "घरेलू मौसम डेटा अपने आप आधिकारिक JMA स्रोतों से लिया जाता है, और वैश्विक स्थान Open-Meteo से चलते हैं।",
-    sourceActiveBadge = "सक्रिय",
-    sourceComingSoonBadge = "जल्द आ रहा है",
-    sourceJmaTitle = "जापान मौसम विज्ञान एजेंसी (JMA)",
-    sourceJmaDesc = "जापानी क्षेत्रीय उच्च-रिज़ॉल्यूशन रडार और मेसोस्केल संख्यात्मक पूर्वानुमान मॉडल (MSM)।",
-    sourceEcmwfTitle = "ECMWF एकीकृत पूर्वानुमान प्रणाली",
-    sourceEcmwfDesc = "विश्व-अग्रणी वैश्विक मध्यम-अवधि संख्यात्मक मौसम पूर्वानुमान मॉडल।",
-    sourceNoaaTitle = "NOAA GFS (वैश्विक पूर्वानुमान प्रणाली)",
-    sourceNoaaDesc = "अमेरिकी राष्ट्रीय मौसम सेवा का वैश्विक परिचालन मौसम मॉडल।",
-    appVersionTitle = "संस्करण",
-    appVersionValue = "1.0 (Expressive Edition)",
-    debugSettingsTitle = "डीबग सेटिंग",
-    debugSettingsSubtitle = "वातावरण एनिमेशन पूर्वावलोकन और कैश उपकरण",
-    debugSimulationTitle = "वातावरण सिमुलेशन",
-    debugSimulationSubtitle = "पृष्ठभूमि एनिमेशन, बादल, बारिश, गरज, बर्फ़ और कोहरा आज़माएँ",
-    backgroundPreviewTitle = "वातावरण सिमुलेशन",
-    backgroundPreviewSubtitle = "पृष्ठभूमि एनिमेशन, बादल, बारिश, गरज, बर्फ़ और कोहरा आज़माएँ",
-    debugResetPreview = "असली मौसम पर वापस",
-    clearCacheTitle = "ऐप कैश साफ़ करें",
-    clearCacheSubtitle = "कैश किया मौसम डेटा और स्थानीय डेटाबेस साफ़ करें",
-    clearCacheSuccess = "कैश सफलतापूर्वक साफ़ हो गया",
-    forceRefreshTitle = "ज़बरदस्ती फिर से सिंक करें",
-    forceRefreshSubtitle = "रिमोट सर्वर से सीधे सबसे नया डेटा लाएँ",
-    systemDiagnosticsTitle = "सिस्टम निदान",
-    tabAll = "सभी",
-    tabAppearance = "दिखावट",
-    tabGeneral = "सामान्य",
-    tabSources = "स्रोत",
-    tabDebug = "डीबग",
-
-    loadingWeather = "मौसम डेटा लाया जा रहा है...",
-    loadingLocation = "आपका स्थान खोजा जा रहा है...",
-    errorOccurred = "एक त्रुटि हुई",
-    retry = "फिर कोशिश करें"
 )
 
 val SimplifiedChineseStrings = AppStrings(
@@ -3207,25 +2948,6 @@ fun getLocalizedWindDirection(direction: String, language: AppLanguage): String 
             "北北西" -> "NNW"
             else -> direction
         }
-        AppLanguage.HINDI -> when (direction) {
-            "北" -> "N"
-            "北北東" -> "NNE"
-            "北東" -> "NE"
-            "東北東" -> "ENE"
-            "東" -> "E"
-            "東南東" -> "ESE"
-            "南東" -> "SE"
-            "南南東" -> "SSE"
-            "南" -> "S"
-            "南南西" -> "SSW"
-            "南西" -> "SW"
-            "西南西" -> "WSW"
-            "西" -> "W"
-            "西北西" -> "WNW"
-            "北西" -> "NW"
-            "北北西" -> "NNW"
-            else -> direction
-        }
         AppLanguage.SPANISH, AppLanguage.FRENCH, AppLanguage.PORTUGUESE -> when (direction) {
             "北" -> "N"
             "北北東" -> "NNE"
@@ -3382,18 +3104,6 @@ fun getLocalizedDayLabel(dayLabel: String, language: AppLanguage): String {
             "SUN" -> "Sun"
             else -> dayLabel
         }
-        AppLanguage.HINDI -> when (dayKey) {
-            "TODAY" -> "Today"
-            "TOMORROW" -> "Tomorrow"
-            "MON" -> "Mon"
-            "TUE" -> "Tue"
-            "WED" -> "Wed"
-            "THU" -> "Thu"
-            "FRI" -> "Fri"
-            "SAT" -> "Sat"
-            "SUN" -> "Sun"
-            else -> dayLabel
-        }
         AppLanguage.SPANISH -> when (dayKey) {
             "TODAY" -> "Hoy"
             "TOMORROW" -> "Mañana"
@@ -3469,7 +3179,6 @@ fun getLocalizedTimeLabel(timeLabel: String, language: AppLanguage): String {
             AppLanguage.SIMPLIFIED_CHINESE -> "现在"
             AppLanguage.TRADITIONAL_CHINESE -> "現在"
             AppLanguage.ENGLISH -> "Now"
-            AppLanguage.HINDI -> "Now"
             AppLanguage.SPANISH -> "Ahora"
             AppLanguage.FRENCH -> "Maintenant"
             AppLanguage.PORTUGUESE -> "Agora"
@@ -3515,7 +3224,6 @@ fun WeatherCondition.getLocalizedLabel(language: AppLanguage): String {
             WeatherCondition.FOG -> "霧"
         }
         AppLanguage.ENGLISH -> englishLabel
-        AppLanguage.HINDI -> englishLabel
         AppLanguage.SPANISH -> when (this) {
             WeatherCondition.CLEAR -> "Despejado"
             WeatherCondition.FEW_CLOUDS -> "Parcialmente nublado"
@@ -3603,16 +3311,6 @@ fun WeatherCondition.getLocalizedTagline(language: AppLanguage): String {
             WeatherCondition.FOG -> "能見度較低，注意交通安全"
         }
         AppLanguage.ENGLISH -> when (this) {
-            WeatherCondition.CLEAR -> "Clear skies and pleasant sunshine throughout the day"
-            WeatherCondition.FEW_CLOUDS -> "Gentle rays of sunlight filtering through soft clouds"
-            WeatherCondition.CLOUDY -> "Overcast skies with calm and mild weather ahead"
-            WeatherCondition.RAIN -> "Gentle rain is falling across the area. Don't forget your umbrella"
-            WeatherCondition.HEAVY_RAIN -> "Heavy rain is falling. Watch your step and travel safely"
-            WeatherCondition.THUNDERSTORM -> "Unstable atmosphere. Watch out for sudden lightning and gusts"
-            WeatherCondition.SNOW -> "Snow is falling gently. Bundle up and stay warm"
-            WeatherCondition.FOG -> "Misty conditions with reduced visibility. Drive carefully"
-        }
-        AppLanguage.HINDI -> when (this) {
             WeatherCondition.CLEAR -> "Clear skies and pleasant sunshine throughout the day"
             WeatherCondition.FEW_CLOUDS -> "Gentle rays of sunlight filtering through soft clouds"
             WeatherCondition.CLOUDY -> "Overcast skies with calm and mild weather ahead"
@@ -4498,7 +4196,6 @@ fun City.localizedName(language: AppLanguage): String {
         AppLanguage.SIMPLIFIED_CHINESE -> ChineseCityDictionary.translateToSimplified(name, nameEn)
         AppLanguage.TRADITIONAL_CHINESE -> ChineseCityDictionary.translateToTraditional(name, nameEn)
         AppLanguage.ENGLISH -> if (nameEn.isNotBlank()) nameEn else name
-        AppLanguage.HINDI -> if (nameEn.isNotBlank()) nameEn else name
         AppLanguage.SPANISH -> EuropeanCityDictionary.translateToSpanish(name, nameEn)
         AppLanguage.FRENCH -> EuropeanCityDictionary.translateToFrench(name, nameEn)
         AppLanguage.PORTUGUESE -> EuropeanCityDictionary.translateToPortuguese(name, nameEn)
@@ -4512,7 +4209,6 @@ fun AppLanguage.getDisplayNameIn(language: AppLanguage): String = when (this) {
         AppLanguage.JAPANESE -> "日本語"
         AppLanguage.KOREAN -> "일본어"
         AppLanguage.ENGLISH -> "Japanese"
-        AppLanguage.HINDI -> "Japanese"
         AppLanguage.SIMPLIFIED_CHINESE -> "日语"
         AppLanguage.TRADITIONAL_CHINESE -> "日語"
         AppLanguage.SPANISH -> "Japonés"
@@ -4525,7 +4221,6 @@ fun AppLanguage.getDisplayNameIn(language: AppLanguage): String = when (this) {
         AppLanguage.JAPANESE -> "韓国語"
         AppLanguage.KOREAN -> "한국어"
         AppLanguage.ENGLISH -> "Korean"
-        AppLanguage.HINDI -> "Korean"
         AppLanguage.SIMPLIFIED_CHINESE -> "韩语"
         AppLanguage.TRADITIONAL_CHINESE -> "韓語"
         AppLanguage.SPANISH -> "Coreano"
@@ -4538,7 +4233,6 @@ fun AppLanguage.getDisplayNameIn(language: AppLanguage): String = when (this) {
         AppLanguage.JAPANESE -> "English"
         AppLanguage.KOREAN -> "영어 (English)"
         AppLanguage.ENGLISH -> "English"
-        AppLanguage.HINDI -> "English"
         AppLanguage.SIMPLIFIED_CHINESE -> "英语 (English)"
         AppLanguage.TRADITIONAL_CHINESE -> "英語 (English)"
         AppLanguage.SPANISH -> "Inglés"
@@ -4547,24 +4241,10 @@ fun AppLanguage.getDisplayNameIn(language: AppLanguage): String = when (this) {
         AppLanguage.RUSSIAN -> "Английский"
         AppLanguage.VIETNAMESE -> "Tiếng Anh"
     }
-    AppLanguage.HINDI -> when (language) {
-        AppLanguage.JAPANESE -> "ヒンディー語"
-        AppLanguage.KOREAN -> "힌디어"
-        AppLanguage.ENGLISH -> "Hindi"
-        AppLanguage.HINDI -> "हिन्दी"
-        AppLanguage.SIMPLIFIED_CHINESE -> "印地语"
-        AppLanguage.TRADITIONAL_CHINESE -> "印地語"
-        AppLanguage.SPANISH -> "Hindi"
-        AppLanguage.FRENCH -> "Hindi"
-        AppLanguage.PORTUGUESE -> "Hindi"
-        AppLanguage.RUSSIAN -> "Хинди"
-        AppLanguage.VIETNAMESE -> "Tiếng Hindi"
-    }
     AppLanguage.SIMPLIFIED_CHINESE -> when (language) {
         AppLanguage.JAPANESE -> "中国語 (簡体字)"
         AppLanguage.KOREAN -> "중국어 (간체)"
         AppLanguage.ENGLISH -> "Chinese (Simplified)"
-        AppLanguage.HINDI -> "Chinese (Simplified)"
         AppLanguage.SIMPLIFIED_CHINESE -> "简体中文"
         AppLanguage.TRADITIONAL_CHINESE -> "簡體中文"
         AppLanguage.SPANISH -> "Chino (simplificado)"
@@ -4577,7 +4257,6 @@ fun AppLanguage.getDisplayNameIn(language: AppLanguage): String = when (this) {
         AppLanguage.JAPANESE -> "中国語 (繁体字)"
         AppLanguage.KOREAN -> "중국어 (번체)"
         AppLanguage.ENGLISH -> "Chinese (Traditional)"
-        AppLanguage.HINDI -> "Chinese (Traditional)"
         AppLanguage.SIMPLIFIED_CHINESE -> "繁体中文"
         AppLanguage.TRADITIONAL_CHINESE -> "繁體中文"
         AppLanguage.SPANISH -> "Chino (tradicional)"
@@ -4590,7 +4269,6 @@ fun AppLanguage.getDisplayNameIn(language: AppLanguage): String = when (this) {
         AppLanguage.JAPANESE -> "スペイン語"
         AppLanguage.KOREAN -> "스페인어"
         AppLanguage.ENGLISH -> "Spanish"
-        AppLanguage.HINDI -> "Spanish"
         AppLanguage.SIMPLIFIED_CHINESE -> "西班牙语"
         AppLanguage.TRADITIONAL_CHINESE -> "西班牙語"
         AppLanguage.SPANISH -> "Español"
@@ -4603,7 +4281,6 @@ fun AppLanguage.getDisplayNameIn(language: AppLanguage): String = when (this) {
         AppLanguage.JAPANESE -> "フランス語"
         AppLanguage.KOREAN -> "프랑스어"
         AppLanguage.ENGLISH -> "French"
-        AppLanguage.HINDI -> "French"
         AppLanguage.SIMPLIFIED_CHINESE -> "法语"
         AppLanguage.TRADITIONAL_CHINESE -> "法語"
         AppLanguage.SPANISH -> "Francés"
@@ -4616,7 +4293,6 @@ fun AppLanguage.getDisplayNameIn(language: AppLanguage): String = when (this) {
         AppLanguage.JAPANESE -> "ポルトガル語"
         AppLanguage.KOREAN -> "포르투갈어"
         AppLanguage.ENGLISH -> "Portuguese"
-        AppLanguage.HINDI -> "Portuguese"
         AppLanguage.SIMPLIFIED_CHINESE -> "葡萄牙语"
         AppLanguage.TRADITIONAL_CHINESE -> "葡萄牙語"
         AppLanguage.SPANISH -> "Portugués"
@@ -4629,7 +4305,6 @@ fun AppLanguage.getDisplayNameIn(language: AppLanguage): String = when (this) {
         AppLanguage.JAPANESE -> "ロシア語"
         AppLanguage.KOREAN -> "러시아어"
         AppLanguage.ENGLISH -> "Russian"
-        AppLanguage.HINDI -> "Russian"
         AppLanguage.SIMPLIFIED_CHINESE -> "俄语"
         AppLanguage.TRADITIONAL_CHINESE -> "俄語"
         AppLanguage.SPANISH -> "Ruso"
@@ -4642,7 +4317,6 @@ fun AppLanguage.getDisplayNameIn(language: AppLanguage): String = when (this) {
         AppLanguage.JAPANESE -> "ベトナム語"
         AppLanguage.KOREAN -> "베트남어"
         AppLanguage.ENGLISH -> "Vietnamese"
-        AppLanguage.HINDI -> "Vietnamese"
         AppLanguage.SIMPLIFIED_CHINESE -> "越南语"
         AppLanguage.TRADITIONAL_CHINESE -> "越南語"
         AppLanguage.SPANISH -> "Vietnamita"

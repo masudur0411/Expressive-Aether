@@ -1454,7 +1454,6 @@ class WeatherRepository(
                 AppLanguage.PORTUGUESE -> "default"
                 AppLanguage.RUSSIAN -> "default"
                 AppLanguage.VIETNAMESE -> "default"
-                AppLanguage.HINDI -> "default"
             }
             val photonResults = PhotonGeocodingService.search(
                 query = trimmed,

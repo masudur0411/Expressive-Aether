@@ -39,7 +39,6 @@ object CitySearchEngine {
         fun toCity(language: AppLanguage): City {
             val localizedCountry = when (language) {
                 AppLanguage.ENGLISH -> countryEn
-                AppLanguage.HINDI -> countryEn
                 AppLanguage.KOREAN -> countryKo ?: localizeCountryToKorean(countryJa, countryEn)
                 AppLanguage.SPANISH -> localizeCountryToSpanish(countryJa, countryEn)
                 AppLanguage.FRENCH -> localizeCountryToFrench(countryJa, countryEn)
@@ -620,7 +619,6 @@ object CitySearchEngine {
             AppLanguage.SIMPLIFIED_CHINESE -> Locale.SIMPLIFIED_CHINESE
             AppLanguage.TRADITIONAL_CHINESE -> Locale.TRADITIONAL_CHINESE
             AppLanguage.ENGLISH -> Locale.US
-            AppLanguage.HINDI -> Locale.US
             AppLanguage.SPANISH -> Locale("es", "ES")
             AppLanguage.FRENCH -> Locale.FRANCE
             AppLanguage.PORTUGUESE -> Locale("pt", "BR")
@@ -654,7 +652,6 @@ object CitySearchEngine {
                         val defaultCountry = when (language) {
                             AppLanguage.KOREAN -> "대한민국"
                             AppLanguage.ENGLISH -> "Unknown"
-                            AppLanguage.HINDI -> "Unknown"
                             AppLanguage.SIMPLIFIED_CHINESE -> "未知地区"
                             AppLanguage.TRADITIONAL_CHINESE -> "未知地區"
                             AppLanguage.SPANISH -> "Desconocido"
@@ -743,7 +740,6 @@ object CitySearchEngine {
     private fun resolveName(addr: Address, language: AppLanguage): String {
         val fallback = when (language) {
             AppLanguage.ENGLISH -> "Unknown"
-            AppLanguage.HINDI -> "Unknown"
             AppLanguage.KOREAN -> "알 수 없는 지역"
             AppLanguage.SIMPLIFIED_CHINESE -> "未知地区"
             AppLanguage.TRADITIONAL_CHINESE -> "未知地區"
@@ -783,7 +779,6 @@ object CitySearchEngine {
             AppLanguage.RUSSIAN -> "ru"
             AppLanguage.VIETNAMESE -> "vi"
             AppLanguage.JAPANESE -> "ja"
-            AppLanguage.HINDI -> "hi"
         }
 
         val jobs = queriesToTry.map { q ->

@@ -439,7 +439,6 @@ object JmaTyphoonRepository {
             AppLanguage.JAPANESE -> directionsJa[index]
             AppLanguage.KOREAN -> directionsKo[index]
             AppLanguage.ENGLISH -> directionsEn[index]
-            AppLanguage.HINDI -> directionsEn[index]
             AppLanguage.SIMPLIFIED_CHINESE -> directionsJa[index] // 漢字表記共通
             AppLanguage.TRADITIONAL_CHINESE -> directionsJa[index]
             AppLanguage.SPANISH,

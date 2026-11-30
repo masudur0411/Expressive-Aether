@@ -278,7 +278,6 @@ class CurrentLocationProvider(context: Context) {
             AppLanguage.SIMPLIFIED_CHINESE -> Locale.SIMPLIFIED_CHINESE
             AppLanguage.TRADITIONAL_CHINESE -> Locale.TRADITIONAL_CHINESE
             AppLanguage.ENGLISH -> Locale.US
-            AppLanguage.HINDI -> Locale.US
             AppLanguage.SPANISH -> Locale("es", "ES")
             AppLanguage.FRENCH -> Locale.FRANCE
             AppLanguage.PORTUGUESE -> Locale("pt", "BR")
@@ -291,7 +290,6 @@ class CurrentLocationProvider(context: Context) {
             AppLanguage.SIMPLIFIED_CHINESE -> "当前位置"
             AppLanguage.TRADITIONAL_CHINESE -> "目前位置"
             AppLanguage.ENGLISH -> "Current Location"
-            AppLanguage.HINDI -> "Current Location"
             AppLanguage.SPANISH -> "Ubicación actual"
             AppLanguage.FRENCH -> "Position actuelle"
             AppLanguage.PORTUGUESE -> "Localização atual"
@@ -306,7 +304,6 @@ class CurrentLocationProvider(context: Context) {
                 AppLanguage.JAPANESE, AppLanguage.SIMPLIFIED_CHINESE, AppLanguage.TRADITIONAL_CHINESE -> "日本"
                 AppLanguage.KOREAN -> "일본"
                 AppLanguage.ENGLISH -> "Japan"
-                AppLanguage.HINDI -> "Japan"
                 AppLanguage.SPANISH -> "Japón"
                 AppLanguage.FRENCH -> "Japon"
                 AppLanguage.PORTUGUESE -> "Japão"

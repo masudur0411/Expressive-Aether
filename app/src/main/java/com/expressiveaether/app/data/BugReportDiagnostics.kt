@@ -133,7 +133,6 @@ enum class FeatureRequestCategory(
         AppLanguage.SIMPLIFIED_CHINESE -> labelZhHans
         AppLanguage.TRADITIONAL_CHINESE -> labelZhHant
         AppLanguage.ENGLISH -> labelEn
-        AppLanguage.HINDI -> labelEn
         AppLanguage.SPANISH -> labelEs
         AppLanguage.FRENCH -> labelFr
         AppLanguage.PORTUGUESE -> labelPt
@@ -256,7 +255,6 @@ enum class BugReportCategory(
         AppLanguage.SIMPLIFIED_CHINESE -> labelZhHans
         AppLanguage.TRADITIONAL_CHINESE -> labelZhHant
         AppLanguage.ENGLISH -> labelEn
-        AppLanguage.HINDI -> labelEn
         AppLanguage.SPANISH -> labelEs
         AppLanguage.FRENCH -> labelFr
         AppLanguage.PORTUGUESE -> labelPt

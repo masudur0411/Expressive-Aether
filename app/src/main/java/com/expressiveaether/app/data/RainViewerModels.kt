@@ -143,15 +143,6 @@ data class RainViewerColorLevel(
             50 -> "Intense Downpour"
             else -> "Severe Thunderstorm"
         }
-        AppLanguage.HINDI -> when (dbzValue) {
-            15 -> "Faint / Drizzle"
-            20 -> "Light Rain"
-            25 -> "Moderate Rain"
-            35 -> "Heavy Rain"
-            45 -> "Very Heavy Rain"
-            50 -> "Intense Downpour"
-            else -> "Severe Thunderstorm"
-        }
         AppLanguage.SIMPLIFIED_CHINESE -> when (dbzValue) {
             15 -> "微弱/小雨"
             20 -> "小雨"
@@ -229,15 +220,6 @@ data class RainViewerColorLevel(
             else -> "낙뢰·돌풍·우박 위험이 있는 최대급 강수 강도 (60+ mm/h)"
         }
         AppLanguage.ENGLISH -> when (dbzValue) {
-            15 -> "Very faint rain or drizzle (0.1-1 mm/h)"
-            20 -> "Light rain requiring an umbrella (1-2 mm/h)"
-            25 -> "Steady rain, feet get wet (2-5 mm/h)"
-            35 -> "Rustling continuous rain (5-15 mm/h)"
-            45 -> "Pours like bucketing down (15-30 mm/h)"
-            50 -> "Violent downpour, risk of street flooding (30-60 mm/h)"
-            else -> "Maximum intensity with risk of severe storms & hail (60+ mm/h)"
-        }
-        AppLanguage.HINDI -> when (dbzValue) {
             15 -> "Very faint rain or drizzle (0.1-1 mm/h)"
             20 -> "Light rain requiring an umbrella (1-2 mm/h)"
             25 -> "Steady rain, feet get wet (2-5 mm/h)"
