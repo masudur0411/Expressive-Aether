@@ -254,7 +254,7 @@ data class WearWeatherSnapshot(
                     WearDailyItem("+3d", "12/01", WearConditionCode.RAIN, 12, 16, 80),
                     WearDailyItem("+4d", "12/02", WearConditionCode.CLEAR, 8, 17, 10)
                 ),
-                sourceLabel = "Expressive Weather",
+                sourceLabel = "Expressive Aether",
                 isFromPhone = true
             )
         }

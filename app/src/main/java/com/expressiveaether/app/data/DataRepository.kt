@@ -124,7 +124,7 @@ class WeatherRepository(
         }
     }
 
-    val defaultCity: City = City("tokyo", "東京", "Tokyo", "日本", 35.6895, 139.6917, isFavorite = true)
+    val defaultCity: City = City("pakur", "पाकुड़", "Pakur", "भारत", 24.6337, 87.8460, isFavorite = true)
 
     fun getLastSelectedCity(): City {
         val json = getPrefString("last_selected_city_json", null)

@@ -304,7 +304,7 @@ data class AppStrings(
 )
 
 val JapaneseStrings = AppStrings(
-    appName = "Expressive Weather",
+    appName = "Expressive Aether",
     selectLocation = "地名の選択",
     currentLocation = "現在地",
     currentLocationWithCity = { city -> "現在地 ($city)" },
@@ -560,7 +560,7 @@ val JapaneseStrings = AppStrings(
 )
 
 val EnglishStrings = AppStrings(
-    appName = "Expressive Weather",
+    appName = "Expressive Aether",
     selectLocation = "Select Location",
     currentLocation = "Current Location",
     currentLocationWithCity = { city -> "Current Location ($city)" },
@@ -816,7 +816,7 @@ val EnglishStrings = AppStrings(
 )
 
 val SimplifiedChineseStrings = AppStrings(
-    appName = "Expressive Weather",
+    appName = "Expressive Aether",
     selectLocation = "选择地点",
     currentLocation = "当前位置",
     currentLocationWithCity = { city -> "当前位置 ($city)" },
@@ -1072,7 +1072,7 @@ val SimplifiedChineseStrings = AppStrings(
 )
 
 val TraditionalChineseStrings = AppStrings(
-    appName = "Expressive Weather",
+    appName = "Expressive Aether",
     selectLocation = "選擇地點",
     currentLocation = "目前位置",
     currentLocationWithCity = { city -> "目前位置 ($city)" },
@@ -1328,7 +1328,7 @@ val TraditionalChineseStrings = AppStrings(
 )
 
 val KoreanStrings = AppStrings(
-    appName = "Expressive Weather",
+    appName = "Expressive Aether",
     selectLocation = "지역 선택",
     currentLocation = "현재 위치",
     currentLocationWithCity = { city -> "현재 위치 ($city)" },
@@ -1584,7 +1584,7 @@ val KoreanStrings = AppStrings(
 )
 
 val SpanishStrings = AppStrings(
-    appName = "Expressive Weather",
+    appName = "Expressive Aether",
     selectLocation = "Seleccionar ubicación",
     currentLocation = "Ubicación actual",
     currentLocationWithCity = { city -> "Ubicación actual ($city)" },
@@ -1840,7 +1840,7 @@ val SpanishStrings = AppStrings(
 )
 
 val FrenchStrings = AppStrings(
-    appName = "Expressive Weather",
+    appName = "Expressive Aether",
     selectLocation = "Choisir un lieu",
     currentLocation = "Position actuelle",
     currentLocationWithCity = { city -> "Position actuelle ($city)" },
@@ -2096,7 +2096,7 @@ val FrenchStrings = AppStrings(
 )
 
 val PortugueseStrings = AppStrings(
-    appName = "Expressive Weather",
+    appName = "Expressive Aether",
     selectLocation = "Selecionar local",
     currentLocation = "Localização atual",
     currentLocationWithCity = { city -> "Localização atual ($city)" },
@@ -2352,7 +2352,7 @@ val PortugueseStrings = AppStrings(
 )
 
 val RussianStrings = AppStrings(
-    appName = "Expressive Weather",
+    appName = "Expressive Aether",
     selectLocation = "Выбрать место",
     currentLocation = "Текущее местоположение",
     currentLocationWithCity = { city -> "Текущее местоположение ($city)" },
@@ -2608,7 +2608,7 @@ val RussianStrings = AppStrings(
 )
 
 val VietnameseStrings = AppStrings(
-    appName = "Expressive Weather",
+    appName = "Expressive Aether",
     selectLocation = "Chọn địa điểm",
     currentLocation = "Vị trí hiện tại",
     currentLocationWithCity = { city -> "Vị trí hiện tại ($city)" },

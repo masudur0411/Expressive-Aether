@@ -775,7 +775,7 @@ object AqiFieldRepository {
                 connectTimeout = 6_000
                 readTimeout = 8_000
                 setRequestProperty("Accept", "application/json")
-                setRequestProperty("User-Agent", "ExpressiveWeather-Android")
+                setRequestProperty("User-Agent", "ExpressiveAether-Android")
             }
             if (conn.responseCode !in 200..299) {
                 conn.disconnect()
@@ -995,7 +995,7 @@ object AqiFieldRepository {
                 connectTimeout = 8_000
                 readTimeout = 8_000
                 setRequestProperty("Accept", "application/json")
-                setRequestProperty("User-Agent", "ExpressiveWeather-Android")
+                setRequestProperty("User-Agent", "ExpressiveAether-Android")
             }
             if (conn.responseCode !in 200..299) {
                 conn.disconnect()
@@ -1061,7 +1061,7 @@ object AqiFieldRepository {
             readTimeout = readTimeoutMs
             setRequestProperty("Range", rangeHeader)
             setRequestProperty("Accept-Encoding", "identity")
-            setRequestProperty("User-Agent", "ExpressiveWeather-Android")
+            setRequestProperty("User-Agent", "ExpressiveAether-Android")
         }
         val code = conn.responseCode
         if (code != 206 && code != 200) {
@@ -1250,7 +1250,7 @@ object AqiFieldRepository {
                 connectTimeout = 10_000
                 readTimeout = 12_000
                 setRequestProperty("Accept", "application/json")
-                setRequestProperty("User-Agent", "ExpressiveWeather-Android")
+                setRequestProperty("User-Agent", "ExpressiveAether-Android")
             }
             if (conn.responseCode !in 200..299) {
                 conn.disconnect()

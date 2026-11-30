@@ -1101,7 +1101,7 @@ private fun FeedbackBottomSheet(
                     onClick = {
                         expressHaptics.play(ExpressiveHapticPattern.SOFT_TAP)
                         val text = buildCurrentPlainText()
-                        val label = if (isBugMode) "Expressive Weather Bug Report" else "Expressive Weather Feature Request"
+                        val label = if (isBugMode) "Expressive Aether Bug Report" else "Expressive Aether Feature Request"
                         val clipboard = context.getSystemService(Context.CLIPBOARD_SERVICE) as? ClipboardManager
                         clipboard?.setPrimaryClip(ClipData.newPlainText(label, text))
                         Toast.makeText(context, copiedToast, Toast.LENGTH_SHORT).show()
@@ -1126,9 +1126,9 @@ private fun FeedbackBottomSheet(
                         expressHaptics.play(ExpressiveHapticPattern.SOFT_TAP)
                         val text = buildCurrentPlainText()
                         val subject = if (isBugMode) {
-                            "[Expressive Weather] ${selectedBugCategory.issueTag}"
+                            "[Expressive Aether] ${selectedBugCategory.issueTag}"
                         } else {
-                            "[Expressive Weather Request] ${selectedFeatureCategory.issueTag}"
+                            "[Expressive Aether Request] ${selectedFeatureCategory.issueTag}"
                         }
                         try {
                             val shareIntent = Intent(Intent.ACTION_SEND).apply {

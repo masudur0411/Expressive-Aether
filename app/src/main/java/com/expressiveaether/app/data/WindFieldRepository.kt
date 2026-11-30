@@ -710,7 +710,7 @@ object WindFieldRepository {
                 connectTimeout = 10_000
                 readTimeout = 12_000
                 setRequestProperty("Accept", "application/json")
-                setRequestProperty("User-Agent", "ExpressiveWeather-Android")
+                setRequestProperty("User-Agent", "ExpressiveAether-Android")
             }
             val code = conn.responseCode
             if (code !in 200..299) {
@@ -815,7 +815,7 @@ object WindFieldRepository {
                 connectTimeout = 8_000
                 readTimeout = 8_000
                 setRequestProperty("Accept", "application/json")
-                setRequestProperty("User-Agent", "ExpressiveWeather-Android")
+                setRequestProperty("User-Agent", "ExpressiveAether-Android")
             }
             if (conn.responseCode !in 200..299) {
                 conn.disconnect()
@@ -881,7 +881,7 @@ object WindFieldRepository {
             readTimeout = readTimeoutMs
             setRequestProperty("Range", rangeHeader)
             setRequestProperty("Accept-Encoding", "identity")
-            setRequestProperty("User-Agent", "ExpressiveWeather-Android")
+            setRequestProperty("User-Agent", "ExpressiveAether-Android")
         }
         val code = conn.responseCode
         if (code != 206 && code != 200) {

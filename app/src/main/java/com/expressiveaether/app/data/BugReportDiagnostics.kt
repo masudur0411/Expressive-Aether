@@ -466,7 +466,7 @@ object BugReportBuilder {
         includeAppState: Boolean,
         includeRecentLogs: Boolean
     ): String = buildString {
-        appendLine("[Expressive Weather Bug Report]")
+        appendLine("[Expressive Aether Bug Report]")
         appendLine("Category: ${category.issueTag}")
         appendLine()
         appendLine("## What happened")
@@ -556,7 +556,7 @@ object BugReportBuilder {
         snapshot: BugReportSnapshot,
         includeAppInfo: Boolean
     ): String = buildString {
-        appendLine("[Expressive Weather Feature Request]")
+        appendLine("[Expressive Aether Feature Request]")
         appendLine("Category: ${category.issueTag}")
         appendLine()
         appendLine("## Proposed Solution")

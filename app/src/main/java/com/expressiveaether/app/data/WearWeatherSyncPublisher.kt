@@ -225,7 +225,7 @@ object WearWeatherSyncPublisher {
             },
             alertHeadline = alertHeadline,
             alertLevel = alertLevel,
-            sourceLabel = weatherData.dataSourceName.takeIf { it.isNotBlank() } ?: "Expressive Weather",
+            sourceLabel = weatherData.dataSourceName.takeIf { it.isNotBlank() } ?: "Expressive Aether",
             isFromPhone = true,
             syncedAtMillis = System.currentTimeMillis()
         )

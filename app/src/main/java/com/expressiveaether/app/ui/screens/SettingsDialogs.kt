@@ -1560,16 +1560,16 @@ fun OpenSourceLicenseDialog(
 
                 Text(
                     text = when (language) {
-                        AppLanguage.JAPANESE -> "Copyright © Expressive Weather Contributors\n\nExpressive Weather は Apache License 2.0 の下で公開されているオープンソースソフトウェアです。本ソフトウェアは「現状有姿（AS IS）」で提供され、明示・黙示を問わず一切の保証を行いません。"
-                        AppLanguage.KOREAN -> "Copyright © Expressive Weather Contributors\n\nExpressive Weather는 Apache License 2.0 라이선스로 공개된 오픈소스 소프트웨어입니다. 본 소프트웨어는 어떠한 명시적·묵시적 보증 없이 \"있는 그대로(AS IS)\" 제공됩니다."
-                        AppLanguage.SIMPLIFIED_CHINESE -> "Copyright © Expressive Weather Contributors\n\nExpressive Weather 基于 Apache License 2.0 开源协议发布。本软件按「原样（AS IS）」提供，不提供任何明示或暗示的担保。"
-                        AppLanguage.TRADITIONAL_CHINESE -> "Copyright © Expressive Weather Contributors\n\nExpressive Weather 依據 Apache License 2.0 開源授權條款發布。本軟體依「現況（AS IS）」提供，不提供任何明示或默示擔保。"
-                        AppLanguage.ENGLISH -> "Copyright © Expressive Weather Contributors\n\nExpressive Weather is open-source software licensed under the Apache License, Version 2.0. This software is provided \"AS IS\", WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND."
-                        AppLanguage.SPANISH -> "Copyright © Expressive Weather Contributors\n\nExpressive Weather es software de código abierto bajo la licencia Apache, versión 2.0. Este software se proporciona \"TAL CUAL\" (AS IS), SIN GARANTÍAS NI CONDICIONES DE NINGÚN TIPO."
-                        AppLanguage.FRENCH -> "Copyright © Expressive Weather Contributors\n\nExpressive Weather est un logiciel open source sous licence Apache, version 2.0. Ce logiciel est fourni « EN L'ÉTAT » (AS IS), SANS GARANTIE NI CONDITION D'AUCUNE SORTE."
-                        AppLanguage.PORTUGUESE -> "Copyright © Expressive Weather Contributors\n\nExpressive Weather é um software de código aberto licenciado sob a Licença Apache, versão 2.0. Este software é fornecido \"COMO ESTÁ\" (AS IS), SEM GARANTIAS OU CONDIÇÕES DE QUALQUER TIPO."
-                        AppLanguage.RUSSIAN -> "Copyright © Expressive Weather Contributors\n\nExpressive Weather — ПО с открытым исходным кодом под лицензией Apache License 2.0. Программа предоставляется «КАК ЕСТЬ» (AS IS), БЕЗ КАКИХ-ЛИБО ГАРАНТИЙ ИЛИ УСЛОВИЙ."
-                        AppLanguage.VIETNAMESE -> "Copyright © Expressive Weather Contributors\n\nExpressive Weather là phần mềm mã nguồn mở được phát hành theo giấy phép Apache License 2.0. Phần mềm này được cung cấp \"NGUYÊN TRẠNG\" (AS IS), KHÔNG ĐI KÈM BẤT KỲ BẢO ĐẢM HAY ĐIỀU KIỆN NÀO."
+                        AppLanguage.JAPANESE -> "Copyright © Expressive Aether Contributors\n\nExpressive Aether は Apache License 2.0 の下で公開されているオープンソースソフトウェアです。本ソフトウェアは「現状有姿（AS IS）」で提供され、明示・黙示を問わず一切の保証を行いません。"
+                        AppLanguage.KOREAN -> "Copyright © Expressive Aether Contributors\n\nExpressive Aether는 Apache License 2.0 라이선스로 공개된 오픈소스 소프트웨어입니다. 본 소프트웨어는 어떠한 명시적·묵시적 보증 없이 \"있는 그대로(AS IS)\" 제공됩니다."
+                        AppLanguage.SIMPLIFIED_CHINESE -> "Copyright © Expressive Aether Contributors\n\nExpressive Aether 基于 Apache License 2.0 开源协议发布。本软件按「原样（AS IS）」提供，不提供任何明示或暗示的担保。"
+                        AppLanguage.TRADITIONAL_CHINESE -> "Copyright © Expressive Aether Contributors\n\nExpressive Aether 依據 Apache License 2.0 開源授權條款發布。本軟體依「現況（AS IS）」提供，不提供任何明示或默示擔保。"
+                        AppLanguage.ENGLISH -> "Copyright © Expressive Aether Contributors\n\nExpressive Aether is open-source software licensed under the Apache License, Version 2.0. This software is provided \"AS IS\", WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND."
+                        AppLanguage.SPANISH -> "Copyright © Expressive Aether Contributors\n\nExpressive Aether es software de código abierto bajo la licencia Apache, versión 2.0. Este software se proporciona \"TAL CUAL\" (AS IS), SIN GARANTÍAS NI CONDICIONES DE NINGÚN TIPO."
+                        AppLanguage.FRENCH -> "Copyright © Expressive Aether Contributors\n\nExpressive Aether est un logiciel open source sous licence Apache, version 2.0. Ce logiciel est fourni « EN L'ÉTAT » (AS IS), SANS GARANTIE NI CONDITION D'AUCUNE SORTE."
+                        AppLanguage.PORTUGUESE -> "Copyright © Expressive Aether Contributors\n\nExpressive Aether é um software de código aberto licenciado sob a Licença Apache, versão 2.0. Este software é fornecido \"COMO ESTÁ\" (AS IS), SEM GARANTIAS OU CONDIÇÕES DE QUALQUER TIPO."
+                        AppLanguage.RUSSIAN -> "Copyright © Expressive Aether Contributors\n\nExpressive Aether — ПО с открытым исходным кодом под лицензией Apache License 2.0. Программа предоставляется «КАК ЕСТЬ» (AS IS), БЕЗ КАКИХ-ЛИБО ГАРАНТИЙ ИЛИ УСЛОВИЙ."
+                        AppLanguage.VIETNAMESE -> "Copyright © Expressive Aether Contributors\n\nExpressive Aether là phần mềm mã nguồn mở được phát hành theo giấy phép Apache License 2.0. Phần mềm này được cung cấp \"NGUYÊN TRẠNG\" (AS IS), KHÔNG ĐI KÈM BẤT KỲ BẢO ĐẢM HAY ĐIỀU KIỆN NÀO."
                     },
                     style = MaterialTheme.typography.bodyMedium,
                     color = colorScheme.onSurface,
@@ -1672,7 +1672,7 @@ fun OpenSourceLicenseDialog(
                     FilledTonalButton(
                         onClick = {
                             try {
-                                val intent = Intent(Intent.ACTION_VIEW, Uri.parse("https://buymeacoffee.com/nemynew"))
+                                val intent = Intent(Intent.ACTION_VIEW, Uri.parse("https://buymeacoffee.com"))
                                 context.startActivity(intent)
                             } catch (_: Exception) {
                             }
@@ -1786,16 +1786,16 @@ fun BackgroundLocationDisclosureDialog(
             ) {
                 Text(
                     text = when (language) {
-                        AppLanguage.JAPANESE -> "Expressive Weather は、アプリを閉じている間や使用していないときにも位置情報データを収集し、以下の機能を有効にします："
-                        AppLanguage.KOREAN -> "Expressive Weather는 앱이 닫혀 있거나 사용 중이지 않을 때도 위치 데이터를 수집하여 다음 기능을 제공합니다:"
-                        AppLanguage.SIMPLIFIED_CHINESE -> "Expressive Weather 会在应用关闭或未使用时收集位置数据，以支持以下功能："
-                        AppLanguage.TRADITIONAL_CHINESE -> "Expressive Weather 會在應用程式關閉或未使用時收集位置資料，以支援以下功能："
-                        AppLanguage.ENGLISH -> "Expressive Weather collects location data to enable the following features even when the app is closed or not in use:"
-                        AppLanguage.SPANISH -> "Expressive Weather recopila datos de ubicación para habilitar las siguientes funciones incluso cuando la app está cerrada o no está en uso:"
-                        AppLanguage.FRENCH -> "Expressive Weather collecte des données de localisation pour activer les fonctionnalités suivantes même lorsque l'application est fermée ou inutilisée :"
-                        AppLanguage.PORTUGUESE -> "O Expressive Weather coleta dados de localização para ativar os recursos a seguir mesmo quando o app está fechado ou fora de uso:"
-                        AppLanguage.RUSSIAN -> "Expressive Weather собирает данные о местоположении для работы следующих функций, даже когда приложение закрыто или не используется:"
-                        AppLanguage.VIETNAMESE -> "Expressive Weather thu thập dữ liệu vị trí ngay cả khi ứng dụng đã đóng hoặc không sử dụng để hỗ trợ các tính năng sau:"
+                        AppLanguage.JAPANESE -> "Expressive Aether は、アプリを閉じている間や使用していないときにも位置情報データを収集し、以下の機能を有効にします："
+                        AppLanguage.KOREAN -> "Expressive Aether는 앱이 닫혀 있거나 사용 중이지 않을 때도 위치 데이터를 수집하여 다음 기능을 제공합니다:"
+                        AppLanguage.SIMPLIFIED_CHINESE -> "Expressive Aether 会在应用关闭或未使用时收集位置数据，以支持以下功能："
+                        AppLanguage.TRADITIONAL_CHINESE -> "Expressive Aether 會在應用程式關閉或未使用時收集位置資料，以支援以下功能："
+                        AppLanguage.ENGLISH -> "Expressive Aether collects location data to enable the following features even when the app is closed or not in use:"
+                        AppLanguage.SPANISH -> "Expressive Aether recopila datos de ubicación para habilitar las siguientes funciones incluso cuando la app está cerrada o no está en uso:"
+                        AppLanguage.FRENCH -> "Expressive Aether collecte des données de localisation pour activer les fonctionnalités suivantes même lorsque l'application est fermée ou inutilisée :"
+                        AppLanguage.PORTUGUESE -> "O Expressive Aether coleta dados de localização para ativar os recursos a seguir mesmo quando o app está fechado ou fora de uso:"
+                        AppLanguage.RUSSIAN -> "Expressive Aether собирает данные о местоположении для работы следующих функций, даже когда приложение закрыто или не используется:"
+                        AppLanguage.VIETNAMESE -> "Expressive Aether thu thập dữ liệu vị trí ngay cả khi ứng dụng đã đóng hoặc không sử dụng để hỗ trợ các tính năng sau:"
                     },
                     style = MaterialTheme.typography.bodyMedium,
                     color = colorScheme.onSurface
@@ -1981,16 +1981,16 @@ fun PrivacyPolicyDialog(
             ) {
                 Text(
                     text = when (language) {
-                        AppLanguage.JAPANESE -> "Expressive Weather は開発者独自の収集サーバーを持たず、アカウント登録や広告トラッキングも行いません。"
-                        AppLanguage.KOREAN -> "Expressive Weather는 개발자 자체 수집 서버를 운영하지 않으며, 계정 가입이나 광고 추적도 하지 않습니다."
-                        AppLanguage.SIMPLIFIED_CHINESE -> "Expressive Weather 不运营开发者自建收集服务器，不要求账号注册，也不进行广告追踪。"
-                        AppLanguage.TRADITIONAL_CHINESE -> "Expressive Weather 不營運開發者自建收集伺服器，不要求帳號註冊，也不進行廣告追蹤。"
-                        AppLanguage.ENGLISH -> "Expressive Weather operates no developer-owned analytics or tracking servers, requires no account, and displays no ads."
-                        AppLanguage.SPANISH -> "Expressive Weather no opera servidores propios de análisis ni seguimiento, no requiere cuenta y no muestra anuncios."
-                        AppLanguage.FRENCH -> "Expressive Weather n'exploite aucun serveur d'analyse ou de suivi, ne nécessite aucun compte et n'affiche aucune publicité."
-                        AppLanguage.PORTUGUESE -> "O Expressive Weather não opera servidores próprios de análise ou rastreamento, não exige conta e não exibe anúncios."
-                        AppLanguage.RUSSIAN -> "Expressive Weather не использует собственные серверы аналитики и отслеживания, не требует учётной записи и не показывает рекламу."
-                        AppLanguage.VIETNAMESE -> "Expressive Weather không vận hành máy chủ thu thập hay theo dõi riêng của nhà phát triển, không yêu cầu tài khoản và không hiển thị quảng cáo."
+                        AppLanguage.JAPANESE -> "Expressive Aether は開発者独自の収集サーバーを持たず、アカウント登録や広告トラッキングも行いません。"
+                        AppLanguage.KOREAN -> "Expressive Aether는 개발자 자체 수집 서버를 운영하지 않으며, 계정 가입이나 광고 추적도 하지 않습니다."
+                        AppLanguage.SIMPLIFIED_CHINESE -> "Expressive Aether 不运营开发者自建收集服务器，不要求账号注册，也不进行广告追踪。"
+                        AppLanguage.TRADITIONAL_CHINESE -> "Expressive Aether 不營運開發者自建收集伺服器，不要求帳號註冊，也不進行廣告追蹤。"
+                        AppLanguage.ENGLISH -> "Expressive Aether operates no developer-owned analytics or tracking servers, requires no account, and displays no ads."
+                        AppLanguage.SPANISH -> "Expressive Aether no opera servidores propios de análisis ni seguimiento, no requiere cuenta y no muestra anuncios."
+                        AppLanguage.FRENCH -> "Expressive Aether n'exploite aucun serveur d'analyse ou de suivi, ne nécessite aucun compte et n'affiche aucune publicité."
+                        AppLanguage.PORTUGUESE -> "O Expressive Aether não opera servidores próprios de análise ou rastreamento, não exige conta e não exibe anúncios."
+                        AppLanguage.RUSSIAN -> "Expressive Aether не использует собственные серверы аналитики и отслеживания, не требует учётной записи и не показывает рекламу."
+                        AppLanguage.VIETNAMESE -> "Expressive Aether không vận hành máy chủ thu thập hay theo dõi riêng của nhà phát triển, không yêu cầu tài khoản và không hiển thị quảng cáo."
                     },
                     style = MaterialTheme.typography.bodyMedium,
                     color = colorScheme.onSurface

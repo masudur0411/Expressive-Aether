@@ -1568,7 +1568,7 @@ fun SettingsScreen(
                         ) {
                             Android15SettingsCard(
                                 title = strings.aboutTitle,
-                                subtitle = "Expressive Weather • Ver $versionName",
+                                subtitle = "Expressive Aether • Ver $versionName",
                                 leadingContent = {
                                     if (appIconBitmap != null) {
                                         Box(
@@ -1577,7 +1577,7 @@ fun SettingsScreen(
                                         ) {
                                             Image(
                                                 bitmap = appIconBitmap,
-                                                contentDescription = "Expressive Weather",
+                                                contentDescription = "Expressive Aether",
                                                 modifier = Modifier.size(40.dp)
                                             )
                                         }
@@ -4842,7 +4842,7 @@ private fun HomeItemsVisibilitySection(
 /**
  * 完全に別画面として表示される「アプリ情報」ページ
  * 余計なもの（パッケージ名やデザイン仕様など）は一切入れず、
- * アプリ名 (Expressive Weather)、ロゴ、バージョン名のみを表示
+ * アプリ名 (Expressive Aether)、ロゴ、バージョン名のみを表示
  */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -4964,7 +4964,7 @@ fun AppInfoScreen(
                 if (appIconBitmap != null) {
                     Image(
                         bitmap = appIconBitmap,
-                        contentDescription = "Expressive Weather",
+                        contentDescription = "Expressive Aether",
                         modifier = Modifier.size(96.dp)
                     )
                 } else {
@@ -4981,7 +4981,7 @@ fun AppInfoScreen(
 
             // 2. アプリ名
             Text(
-                text = "Expressive Weather",
+                text = "Expressive Aether",
                 style = MaterialTheme.typography.headlineMedium.copy(
                     fontWeight = FontWeight.Bold
                 ),
@@ -5197,16 +5197,16 @@ fun AppInfoScreen(
                             AppLanguage.VIETNAMESE -> "Ủng hộ nhà phát triển (Buy Me a Coffee)"
                         },
                         subtitle = when (language) {
-                            AppLanguage.JAPANESE -> "buymeacoffee.com/nemynew を開く"
-                            AppLanguage.SIMPLIFIED_CHINESE -> "前往 buymeacoffee.com/nemynew 请作者喝杯咖啡"
-                            AppLanguage.TRADITIONAL_CHINESE -> "前往 buymeacoffee.com/nemynew 請作者喝杯咖啡"
-                            AppLanguage.KOREAN -> "buymeacoffee.com/nemynew 열기"
-                            AppLanguage.ENGLISH -> "Open buymeacoffee.com/nemynew"
-                            AppLanguage.SPANISH -> "Abrir buymeacoffee.com/nemynew"
-                            AppLanguage.FRENCH -> "Ouvrir buymeacoffee.com/nemynew"
-                            AppLanguage.PORTUGUESE -> "Abrir buymeacoffee.com/nemynew"
-                            AppLanguage.RUSSIAN -> "Открыть buymeacoffee.com/nemynew"
-                            AppLanguage.VIETNAMESE -> "Mở buymeacoffee.com/nemynew"
+                            AppLanguage.JAPANESE -> "buymeacoffee.com を開く"
+                            AppLanguage.SIMPLIFIED_CHINESE -> "前往 buymeacoffee.com 请作者喝杯咖啡"
+                            AppLanguage.TRADITIONAL_CHINESE -> "前往 buymeacoffee.com 請作者喝杯咖啡"
+                            AppLanguage.KOREAN -> "buymeacoffee.com 열기"
+                            AppLanguage.ENGLISH -> "Open buymeacoffee.com"
+                            AppLanguage.SPANISH -> "Abrir buymeacoffee.com"
+                            AppLanguage.FRENCH -> "Ouvrir buymeacoffee.com"
+                            AppLanguage.PORTUGUESE -> "Abrir buymeacoffee.com"
+                            AppLanguage.RUSSIAN -> "Открыть buymeacoffee.com"
+                            AppLanguage.VIETNAMESE -> "Mở buymeacoffee.com"
                         },
                         icon = Icons.Rounded.LocalCafe,
                         iconBackgroundColor = colorScheme.secondaryContainer,
@@ -5224,7 +5224,7 @@ fun AppInfoScreen(
                             try {
                                 val intent = Intent(
                                     Intent.ACTION_VIEW,
-                                    Uri.parse("https://buymeacoffee.com/nemynew")
+                                    Uri.parse("https://buymeacoffee.com")
                                 )
                                 context.startActivity(intent)
                             } catch (_: Exception) {

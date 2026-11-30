@@ -24,8 +24,8 @@ class RadarDetailActivity : ComponentActivity() {
 
     private val activeLayerIdState = mutableStateOf<String?>(null)
     private val cityNameState = mutableStateOf("")
-    private val latitudeState = mutableStateOf(35.6895)
-    private val longitudeState = mutableStateOf(139.6917)
+    private val latitudeState = mutableStateOf(24.6337)
+    private val longitudeState = mutableStateOf(87.8460)
     private val countryState = mutableStateOf<String?>(null)
 
     private fun isValidCoordinate(lat: Double, lon: Double): Boolean =

@@ -348,7 +348,7 @@ object HyperOsRearDiagnostics {
         val powerKeeperIntent = Intent().apply {
             component = ComponentName(PKG_POWER_KEEPER, ACTIVITY_HIDDEN_APPS)
             putExtra("package_name", context.packageName)
-            putExtra("package_label", "Expressive Weather")
+            putExtra("package_label", "Expressive Aether")
         }
         if (tryStartActivity(context, powerKeeperIntent)) return true
 

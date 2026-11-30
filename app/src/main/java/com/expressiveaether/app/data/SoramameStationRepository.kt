@@ -198,7 +198,7 @@ object SoramameStationRepository {
                     connectTimeout = 6_000
                     readTimeout = 9_000
                     setRequestProperty("Accept", "application/json")
-                    setRequestProperty("User-Agent", "ExpressiveWeather-Android")
+                    setRequestProperty("User-Agent", "ExpressiveAether-Android")
                 }
                 if (conn.responseCode !in 200..299) {
                     conn.disconnect()
