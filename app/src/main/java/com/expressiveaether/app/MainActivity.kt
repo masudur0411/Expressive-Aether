@@ -145,6 +145,7 @@ class MainActivity : ComponentActivity() {
               )
             }
           } else {
+            com.expressiveaether.app.ui.components.WeatherFxHost {
             MainNavigation(
               widgetLaunchRequest = widgetLaunch,
               onWidgetLaunchHandled = { handledId ->
@@ -153,6 +154,7 @@ class MainActivity : ComponentActivity() {
                 }
               }
             )
+            }
           }
         }
       }

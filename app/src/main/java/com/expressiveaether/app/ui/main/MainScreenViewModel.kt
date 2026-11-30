@@ -141,6 +141,7 @@ class MainScreenViewModel(
                     repository.context?.let { ctx ->
                         com.expressiveaether.app.data.AmbientSoundManager.sync(ctx, weather)
                     }
+                    com.expressiveaether.app.data.WeatherFxState.update(weather)
                 }
             }
         }
