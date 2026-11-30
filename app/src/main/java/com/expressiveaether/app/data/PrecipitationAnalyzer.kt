@@ -1588,6 +1588,12 @@ object PrecipitationAnalyzer {
                 in 12..17 -> Pair("Rain expected tomorrow afternoon", "Tomorrow Afternoon")
                 else -> Pair("Umbrella needed tomorrow evening", "Tomorrow Evening")
             }
+            AppLanguage.HINDI -> when (hour) {
+                in 0..5 -> Pair("Rain expected late tonight or early tomorrow", "Early Tomorrow")
+                in 6..11 -> Pair("Rain expected tomorrow morning", "Tomorrow Morning")
+                in 12..17 -> Pair("Rain expected tomorrow afternoon", "Tomorrow Afternoon")
+                else -> Pair("Umbrella needed tomorrow evening", "Tomorrow Evening")
+            }
             AppLanguage.SIMPLIFIED_CHINESE -> when (hour) {
                 in 0..5 -> Pair("预计明天凌晨有雨", "明天凌晨")
                 in 6..11 -> Pair("预计明天早晨有雨", "明天早晨")

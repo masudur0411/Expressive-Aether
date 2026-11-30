@@ -311,6 +311,7 @@ object KikikuruNotificationManager {
             val language = LocaleUtils.getSavedLanguage(context.applicationContext)
             val name = when (language) {
                 AppLanguage.ENGLISH -> "Disaster Alert Live Updates"
+                AppLanguage.HINDI -> "Disaster Alert Live Updates"
                 AppLanguage.KOREAN -> "재난 경보 실시간 알림"
                 AppLanguage.SIMPLIFIED_CHINESE -> "灾害预警实时动态通知"
                 AppLanguage.TRADITIONAL_CHINESE -> "災害警報即時動態通知"
@@ -323,6 +324,7 @@ object KikikuruNotificationManager {
             }
             val descriptionText = when (language) {
                 AppLanguage.ENGLISH -> "Real-time ongoing alerts when Level 2+ weather or disaster warnings are active"
+                AppLanguage.HINDI -> "Real-time ongoing alerts when Level 2+ weather or disaster warnings are active"
                 AppLanguage.KOREAN -> "해당 지역에 경계 레벨 2 이상의 기상·재난 특보가 발표될 때 표시되는 실시간 알림"
                 AppLanguage.SIMPLIFIED_CHINESE -> "当所在地区发布2级以上气象或灾害预警时的实时常驻通知"
                 AppLanguage.TRADITIONAL_CHINESE -> "當所在地區發布2級以上氣象或災害警報時的即時常駐通知"
@@ -377,6 +379,7 @@ object KikikuruNotificationManager {
 
         val primaryDisaster = when (language) {
             AppLanguage.ENGLISH -> primaryDetail.disasterType.shortLabelEn
+            AppLanguage.HINDI -> primaryDetail.disasterType.shortLabelEn
             AppLanguage.KOREAN -> primaryDetail.disasterType.shortLabelKo
             AppLanguage.SIMPLIFIED_CHINESE -> primaryDetail.disasterType.shortLabelZhHans
             AppLanguage.TRADITIONAL_CHINESE -> primaryDetail.disasterType.shortLabelZhHant
@@ -389,6 +392,7 @@ object KikikuruNotificationManager {
         }
         val chipText = when (language) {
             AppLanguage.ENGLISH -> "$primaryDisaster Lv.$levelNum"
+            AppLanguage.HINDI -> "$primaryDisaster Lv.$levelNum"
             AppLanguage.KOREAN -> "$primaryDisaster 레벨 $levelNum"
             AppLanguage.SIMPLIFIED_CHINESE -> "$primaryDisaster ${levelNum}级"
             AppLanguage.TRADITIONAL_CHINESE -> "$primaryDisaster ${levelNum}級"
@@ -407,6 +411,7 @@ object KikikuruNotificationManager {
         val levelTitle = level.getTitle(language)
         val summaryText = when (language) {
             AppLanguage.ENGLISH -> "Alert Level $levelNum [$levelTitle] $evacBadge"
+            AppLanguage.HINDI -> "Alert Level $levelNum [$levelTitle] $evacBadge"
             AppLanguage.KOREAN -> "경계 레벨 $levelNum 【$levelTitle】 $evacBadge"
             AppLanguage.SIMPLIFIED_CHINESE -> "警戒级别 $levelNum 【$levelTitle】 $evacBadge"
             AppLanguage.TRADITIONAL_CHINESE -> "警戒級別 $levelNum 【$levelTitle】 $evacBadge"
@@ -422,6 +427,7 @@ object KikikuruNotificationManager {
             val labels = alertInfo.disasterFlags.activeTypes.joinToString("・") {
                 when (language) {
                     AppLanguage.ENGLISH -> it.labelEn
+                    AppLanguage.HINDI -> it.labelEn
                     AppLanguage.KOREAN -> it.labelKo
                     AppLanguage.SIMPLIFIED_CHINESE -> it.labelZhHans
                     AppLanguage.TRADITIONAL_CHINESE -> it.labelZhHant
@@ -435,6 +441,7 @@ object KikikuruNotificationManager {
             }
             when (language) {
                 AppLanguage.ENGLISH -> "[Hazards: $labels]"
+                AppLanguage.HINDI -> "[Hazards: $labels]"
                 AppLanguage.KOREAN -> "【경계 대상: $labels】"
                 AppLanguage.SIMPLIFIED_CHINESE -> "【警戒对象: $labels】"
                 AppLanguage.TRADITIONAL_CHINESE -> "【警戒對象: $labels】"
@@ -450,12 +457,13 @@ object KikikuruNotificationManager {
         val warningsText = if (alertInfo.activeWarnings.isNotEmpty()) {
             val separator = when (language) {
                 AppLanguage.JAPANESE, AppLanguage.SIMPLIFIED_CHINESE, AppLanguage.TRADITIONAL_CHINESE -> "、"
-                AppLanguage.ENGLISH, AppLanguage.KOREAN, AppLanguage.SPANISH, AppLanguage.FRENCH, AppLanguage.PORTUGUESE, AppLanguage.RUSSIAN, AppLanguage.VIETNAMESE -> ", "
+                AppLanguage.ENGLISH, AppLanguage.KOREAN, AppLanguage.SPANISH, AppLanguage.FRENCH, AppLanguage.PORTUGUESE, AppLanguage.RUSSIAN, AppLanguage.VIETNAMESE, AppLanguage.HINDI -> ", "
             }
             alertInfo.activeWarnings.joinToString(separator) {
                 JmaWarningMaster.getLocalizedWarningName(it.name, language)
             } + when (language) {
                 AppLanguage.ENGLISH -> " active"
+                AppLanguage.HINDI -> " active"
                 AppLanguage.KOREAN -> " 발효 중"
                 AppLanguage.SIMPLIFIED_CHINESE -> " 生效中"
                 AppLanguage.TRADITIONAL_CHINESE -> " 生效中"
@@ -469,6 +477,7 @@ object KikikuruNotificationManager {
         } else {
             when (language) {
                 AppLanguage.ENGLISH -> "Weather advisory active"
+                AppLanguage.HINDI -> "Weather advisory active"
                 AppLanguage.KOREAN -> "기상 주의보 발효 중"
                 AppLanguage.SIMPLIFIED_CHINESE -> "注意报生效中"
                 AppLanguage.TRADITIONAL_CHINESE -> "注意報生效中"
@@ -582,6 +591,7 @@ object KikikuruNotificationManager {
                 android.R.drawable.ic_menu_info_details,
                 when (language) {
                     AppLanguage.ENGLISH -> "Open App"
+                    AppLanguage.HINDI -> "Open App"
                     AppLanguage.KOREAN -> "앱 열기"
                     AppLanguage.SIMPLIFIED_CHINESE -> "打开应用"
                     AppLanguage.TRADITIONAL_CHINESE -> "開啟應用程式"
@@ -598,6 +608,7 @@ object KikikuruNotificationManager {
                 android.R.drawable.ic_menu_close_clear_cancel,
                 when (language) {
                     AppLanguage.ENGLISH -> "Dismiss"
+                    AppLanguage.HINDI -> "Dismiss"
                     AppLanguage.KOREAN -> "닫기"
                     AppLanguage.SIMPLIFIED_CHINESE -> "关闭"
                     AppLanguage.TRADITIONAL_CHINESE -> "關閉"
@@ -669,6 +680,7 @@ object KikikuruNotificationManager {
         val language = LocaleUtils.getSavedLanguage(context.applicationContext)
         val fgTitle = when (language) {
             AppLanguage.ENGLISH -> "Monitoring weather alerts"
+            AppLanguage.HINDI -> "Monitoring weather alerts"
             AppLanguage.KOREAN -> "기상 경계 정보 감시 중"
             AppLanguage.SIMPLIFIED_CHINESE -> "正在监测气象预警信息"
             AppLanguage.TRADITIONAL_CHINESE -> "正在監測氣象警報資訊"
@@ -681,6 +693,7 @@ object KikikuruNotificationManager {
         }
         val fgText = when (language) {
             AppLanguage.ENGLISH -> "Waiting for disaster risk updates"
+            AppLanguage.HINDI -> "Waiting for disaster risk updates"
             AppLanguage.KOREAN -> "재난 위험도 정보를 대기하고 있습니다"
             AppLanguage.SIMPLIFIED_CHINESE -> "正在等待灾害风险信息更新"
             AppLanguage.TRADITIONAL_CHINESE -> "正在等待災害風險資訊更新"

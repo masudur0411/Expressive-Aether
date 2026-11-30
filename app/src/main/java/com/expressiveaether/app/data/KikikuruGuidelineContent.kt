@@ -15,6 +15,7 @@ object KikikuruGuidelineContent {
         return when (level) {
             AlertLevel.LEVEL_5 -> when (language) {
                 AppLanguage.ENGLISH -> "Emergency Safety Assurance"
+                AppLanguage.HINDI -> "Emergency Safety Assurance"
                 AppLanguage.KOREAN -> "긴급 안전 확보 상당"
                 AppLanguage.SIMPLIFIED_CHINESE -> "紧急安全确保 相当"
                 AppLanguage.TRADITIONAL_CHINESE -> "緊急安全確保 相當"
@@ -27,6 +28,7 @@ object KikikuruGuidelineContent {
             }
             AlertLevel.LEVEL_4 -> when (language) {
                 AppLanguage.ENGLISH -> "Evacuation Order"
+                AppLanguage.HINDI -> "Evacuation Order"
                 AppLanguage.KOREAN -> "대피 지시 상당"
                 AppLanguage.SIMPLIFIED_CHINESE -> "避难指示 相当"
                 AppLanguage.TRADITIONAL_CHINESE -> "避難指示 相當"
@@ -39,6 +41,7 @@ object KikikuruGuidelineContent {
             }
             AlertLevel.LEVEL_3 -> when (language) {
                 AppLanguage.ENGLISH -> "Evacuate Elderly, etc."
+                AppLanguage.HINDI -> "Evacuate Elderly, etc."
                 AppLanguage.KOREAN -> "고령자 등 대피 상당"
                 AppLanguage.SIMPLIFIED_CHINESE -> "老年人等避难 相当"
                 AppLanguage.TRADITIONAL_CHINESE -> "老年人等避難 相當"
@@ -64,6 +67,7 @@ object KikikuruGuidelineContent {
             DisasterType.HEAVY_RAIN -> when (level) {
                 AlertLevel.LEVEL_5 -> when (language) {
                     AppLanguage.ENGLISH -> "(If outdoor evacuation is too dangerous) Life-threatening danger! Please immediately secure personal safety indoors!"
+                    AppLanguage.HINDI -> "(If outdoor evacuation is too dangerous) Life-threatening danger! Please immediately secure personal safety indoors!"
                     AppLanguage.KOREAN -> "(외부 대피가 오히려 위험한 경우) 생명이 위협받는 상황입니다. 즉시 실내 안전한 곳에서 신변 안전을 확보하세요."
                     AppLanguage.SIMPLIFIED_CHINESE -> "（若外出避难反而更危险）面临生命危险，请立即确保人身安全！"
                     AppLanguage.TRADITIONAL_CHINESE -> "（若外出避難反而更危險）面臨生命危險，請立即確保人身安全！"
@@ -76,6 +80,7 @@ object KikikuruGuidelineContent {
                 }
                 AlertLevel.LEVEL_4 -> when (language) {
                     AppLanguage.ENGLISH -> "Please check your surroundings and move to an upper floor safe from flooding at your own discretion."
+                    AppLanguage.HINDI -> "Please check your surroundings and move to an upper floor safe from flooding at your own discretion."
                     AppLanguage.KOREAN -> "주변 상황을 확인하고 자체 판단에 따라 실내의 침수 우려가 없는 위층으로 이동하세요."
                     AppLanguage.SIMPLIFIED_CHINESE -> "请确认周围情况，根据自身判断转移到室内未被浸水的高楼层避难。"
                     AppLanguage.TRADITIONAL_CHINESE -> "請確認周圍情況，根據自身判斷轉移到室內未被浸水的高樓層避難。"
@@ -88,6 +93,7 @@ object KikikuruGuidelineContent {
                 }
                 AlertLevel.LEVEL_3 -> when (language) {
                     AppLanguage.ENGLISH -> "Please take safety action as soon as preparations are ready. The elderly and vulnerable should take prompt safety action."
+                    AppLanguage.HINDI -> "Please take safety action as soon as preparations are ready. The elderly and vulnerable should take prompt safety action."
                     AppLanguage.KOREAN -> "안전 확보 준비가 되는 대로 서둘러 행동하세요. 고령자 및 거동이 불편한 분은 신속히 안전을 확보하세요."
                     AppLanguage.SIMPLIFIED_CHINESE -> "安全防护准备就绪后请尽早行动。老年人等弱势群体请迅速采取避难行动。"
                     AppLanguage.TRADITIONAL_CHINESE -> "安全防護準備就緒後請儘早行動。老年人等弱勢群體請迅速採取避難行動。"
@@ -100,6 +106,7 @@ object KikikuruGuidelineContent {
                 }
                 AlertLevel.LEVEL_2 -> when (language) {
                     AppLanguage.ENGLISH -> "Please watch weather updates and rainfall closely. Move up from basements and keep away from roadway underpasses."
+                    AppLanguage.HINDI -> "Please watch weather updates and rainfall closely. Move up from basements and keep away from roadway underpasses."
                     AppLanguage.KOREAN -> "향후 기상 정보와 주변 강우 상황에 주의하세요. 반지하·지하실에서는 지상으로 이동하고 지하차도에는 접근하지 마세요."
                     AppLanguage.SIMPLIFIED_CHINESE -> "请密切留意后续天气及雨势。住宅地下室人员请转移至地上，切勿靠近下沉路段隧道。"
                     AppLanguage.TRADITIONAL_CHINESE -> "請密切留意後續天氣及雨勢。住宅地下室人員請轉移至地上，切勿靠近下沉路段隧道。"
@@ -112,6 +119,7 @@ object KikikuruGuidelineContent {
                 }
                 else -> when (language) {
                     AppLanguage.ENGLISH -> "Please stay alert to future weather forecasts and local rainfall conditions."
+                    AppLanguage.HINDI -> "Please stay alert to future weather forecasts and local rainfall conditions."
                     AppLanguage.KOREAN -> "향후 기상 예보와 주변 강우 상황에 유의하세요."
                     AppLanguage.SIMPLIFIED_CHINESE -> "请留意后续气象预报及周边雨情变化。"
                     AppLanguage.TRADITIONAL_CHINESE -> "請留意後續氣象預報及周邊雨情變化。"
@@ -130,6 +138,7 @@ object KikikuruGuidelineContent {
             DisasterType.LANDSLIDE -> when (level) {
                 AlertLevel.LEVEL_5 -> when (language) {
                     AppLanguage.ENGLISH -> "Life-threatening landslide imminent, or very likely already occurring. Please secure your safety immediately!"
+                    AppLanguage.HINDI -> "Life-threatening landslide imminent, or very likely already occurring. Please secure your safety immediately!"
                     AppLanguage.KOREAN -> "생명을 위협하는 산사태가 임박했거나 이미 발생했을 가능성이 매우 높습니다. 즉시 신변 안전을 확보하세요."
                     AppLanguage.SIMPLIFIED_CHINESE -> "危及生命的滑坡灾害迫在眉睫或已经发生。请立即采取行动确保人身安全！"
                     AppLanguage.TRADITIONAL_CHINESE -> "危及生命的滑坡災害迫在眉睫或已經發生。請立即採取行動確保人身安全！"
@@ -142,6 +151,7 @@ object KikikuruGuidelineContent {
                 }
                 AlertLevel.LEVEL_4 -> when (language) {
                     AppLanguage.ENGLISH -> "Life-threatening landslide could strike at any moment. Please evacuate outside landslide hazard zones immediately."
+                    AppLanguage.HINDI -> "Life-threatening landslide could strike at any moment. Please evacuate outside landslide hazard zones immediately."
                     AppLanguage.KOREAN -> "생명을 위협하는 산사태가 언제 발생해도 이상하지 않은 상황입니다. 산사태 위험 구역 밖으로 즉시 대피하세요."
                     AppLanguage.SIMPLIFIED_CHINESE -> "危及生命的滑坡灾害随时可能发生。请立即撤离至土砂灾害警戒区域之外。"
                     AppLanguage.TRADITIONAL_CHINESE -> "危及生命的滑坡災害隨時可能發生。請立即撤離至土砂災害警戒區域之外。"
@@ -154,6 +164,7 @@ object KikikuruGuidelineContent {
                 }
                 AlertLevel.LEVEL_3 -> when (language) {
                     AppLanguage.ENGLISH -> "Landslide vigilance required. The elderly should evacuate outside hazard zones. Others should pause routine activities, prepare for evacuation, and make self-evacuation decisions."
+                    AppLanguage.HINDI -> "Landslide vigilance required. The elderly should evacuate outside hazard zones. Others should pause routine activities, prepare for evacuation, and make self-evacuation decisions."
                     AppLanguage.KOREAN -> "산사태 경계가 필요한 상황입니다. 고령자 등은 산사태 위험 구역 밖으로 대피하고, 그 외 주민도 외출을 자제하며 대피를 준비하세요."
                     AppLanguage.SIMPLIFIED_CHINESE -> "需对滑坡灾害保持警戒。老年人等请撤离警戒区；其他人请暂停外出、做好避难准备并自主判断避险。"
                     AppLanguage.TRADITIONAL_CHINESE -> "需對滑坡災害保持警戒。老年人等請撤離警戒區；其他人請暫停外出、做好避難準備並自主判斷避險。"
@@ -166,6 +177,7 @@ object KikikuruGuidelineContent {
                 }
                 AlertLevel.LEVEL_2 -> when (language) {
                     AppLanguage.ENGLISH -> "Landslide caution advised. Please check hazard maps for warning zones and evacuation routes. Monitor rainfall updates closely."
+                    AppLanguage.HINDI -> "Landslide caution advised. Please check hazard maps for warning zones and evacuation routes. Monitor rainfall updates closely."
                     AppLanguage.KOREAN -> "산사태 주의가 필요한 상황입니다. 재해 지도로 위험 구역과 대피 경로를 확인하고 향후 기상 정보와 강우 상황을 예의주시하세요."
                     AppLanguage.SIMPLIFIED_CHINESE -> "需注意防范滑坡灾害。请通过防灾地图确认滑坡警戒区及避难路线，留意天气与降雨变化。"
                     AppLanguage.TRADITIONAL_CHINESE -> "需注意防範滑坡災害。請透過防災地圖確認滑坡警戒區及避難路線，留意天氣與降雨變化。"
@@ -178,6 +190,7 @@ object KikikuruGuidelineContent {
                 }
                 else -> when (language) {
                     AppLanguage.ENGLISH -> "Please stay alert to future weather forecasts and rainfall on steep slopes."
+                    AppLanguage.HINDI -> "Please stay alert to future weather forecasts and rainfall on steep slopes."
                     AppLanguage.KOREAN -> "향후 기상 예보와 급경사지 강우 상황에 유의하세요."
                     AppLanguage.SIMPLIFIED_CHINESE -> "请留意后续天气及斜坡雨水汇集情况。"
                     AppLanguage.TRADITIONAL_CHINESE -> "請留意後續天氣及斜坡雨水匯集情況。"
@@ -196,6 +209,7 @@ object KikikuruGuidelineContent {
             DisasterType.INUNDATION -> when (level) {
                 AlertLevel.LEVEL_5 -> when (language) {
                     AppLanguage.ENGLISH -> "(If outdoor evacuation is too dangerous) Life-threatening danger! Please immediately secure personal safety indoors!"
+                    AppLanguage.HINDI -> "(If outdoor evacuation is too dangerous) Life-threatening danger! Please immediately secure personal safety indoors!"
                     AppLanguage.KOREAN -> "(외부 대피가 오히려 위험한 경우) 생명이 위협받는 상황입니다. 즉시 실내 안전한 곳에서 신변 안전을 확보하세요."
                     AppLanguage.SIMPLIFIED_CHINESE -> "（若外出避难反而更危险）面临生命危险，请立即确保人身安全！"
                     AppLanguage.TRADITIONAL_CHINESE -> "（若外出避難反而更危險）面臨生命危險，請立即確保人身安全！"
@@ -208,6 +222,7 @@ object KikikuruGuidelineContent {
                 }
                 AlertLevel.LEVEL_4 -> when (language) {
                     AppLanguage.ENGLISH -> "Please check your surroundings and move to an upper floor safe from flooding at your own discretion."
+                    AppLanguage.HINDI -> "Please check your surroundings and move to an upper floor safe from flooding at your own discretion."
                     AppLanguage.KOREAN -> "주변 상황을 확인하고 자체 판단에 따라 실내의 침수 우려가 없는 위층으로 이동하세요."
                     AppLanguage.SIMPLIFIED_CHINESE -> "请确认周围情况，根据自身判断转移到室内未被浸水的高楼层避险。"
                     AppLanguage.TRADITIONAL_CHINESE -> "請確認周圍情況，根據自身判斷轉移到室內未被浸水的高樓層避險。"
@@ -220,6 +235,7 @@ object KikikuruGuidelineContent {
                 }
                 AlertLevel.LEVEL_3 -> when (language) {
                     AppLanguage.ENGLISH -> "Please take safety action as soon as preparations are ready. The elderly should take prompt safety action."
+                    AppLanguage.HINDI -> "Please take safety action as soon as preparations are ready. The elderly should take prompt safety action."
                     AppLanguage.KOREAN -> "안전 확보 준비가 되는 대로 서둘러 행동하세요. 고령자 등은 신속히 안전 확보 조치를 취하세요."
                     AppLanguage.SIMPLIFIED_CHINESE -> "准备就绪后请尽早行动。老年人等弱势群体请迅速采取避险措施。"
                     AppLanguage.TRADITIONAL_CHINESE -> "準備就緒後請儘早行動。老年人等弱勢群體應迅速採取避險措施。"
@@ -232,6 +248,7 @@ object KikikuruGuidelineContent {
                 }
                 AlertLevel.LEVEL_2 -> when (language) {
                     AppLanguage.ENGLISH -> "Please watch weather updates and rainfall closely. Move up from basements and avoid roadway underpasses."
+                    AppLanguage.HINDI -> "Please watch weather updates and rainfall closely. Move up from basements and avoid roadway underpasses."
                     AppLanguage.KOREAN -> "향후 기상 정보와 주변 강우 상황에 주의하세요. 지하실에서는 지상으로 이동하고 지하차도에는 접근하지 마세요."
                     AppLanguage.SIMPLIFIED_CHINESE -> "请注意周围状况与雨情。住宅地下室人员请转移到地面，切忌靠近下沉隧道。"
                     AppLanguage.TRADITIONAL_CHINESE -> "請注意周圍狀況與雨情。住宅地下室人員請轉移到地面，切忌靠近下沉隧道。"
@@ -244,6 +261,7 @@ object KikikuruGuidelineContent {
                 }
                 else -> when (language) {
                     AppLanguage.ENGLISH -> "Please stay alert to upcoming rain and drainage in low-lying areas."
+                    AppLanguage.HINDI -> "Please stay alert to upcoming rain and drainage in low-lying areas."
                     AppLanguage.KOREAN -> "향후 강우 상황과 저지대 배수 상태에 유의하세요."
                     AppLanguage.SIMPLIFIED_CHINESE -> "请留意天气与低洼地势积水动向。"
                     AppLanguage.TRADITIONAL_CHINESE -> "請留意天氣與低窪地勢積水動向。"
@@ -262,6 +280,7 @@ object KikikuruGuidelineContent {
             DisasterType.FLOOD -> when (level) {
                 AlertLevel.LEVEL_5 -> when (language) {
                     AppLanguage.ENGLISH -> "Life-threatening danger! Please immediately secure safety in a sturdy building or higher ground away from floodwaters!"
+                    AppLanguage.HINDI -> "Life-threatening danger! Please immediately secure safety in a sturdy building or higher ground away from floodwaters!"
                     AppLanguage.KOREAN -> "생명이 위협받는 상황입니다. 즉시 침수가 미치지 않는 고지대나 튼튼한 건물 상층부로 긴급 대피하세요."
                     AppLanguage.SIMPLIFIED_CHINESE -> "生命受到重大威胁！请立即确保安全，迅速紧急撤离至坚固高楼或安全高处！"
                     AppLanguage.TRADITIONAL_CHINESE -> "生命受到重大威脅！請立即確保安全，迅速緊急撤離至堅固高樓或安全高處！"
@@ -274,6 +293,7 @@ object KikikuruGuidelineContent {
                 }
                 AlertLevel.LEVEL_4 -> when (language) {
                     AppLanguage.ENGLISH -> "Danger of major river overflow (exceeding 50-year return period). Please evacuate flood zones to safe shelters or high ground immediately."
+                    AppLanguage.HINDI -> "Danger of major river overflow (exceeding 50-year return period). Please evacuate flood zones to safe shelters or high ground immediately."
                     AppLanguage.KOREAN -> "하천 범람 위험이 매우 높습니다(50년 빈도 기준 초과). 범람 위험 구역에서 안전한 대피소나 고지대로 즉시 전원 대피하세요."
                     AppLanguage.SIMPLIFIED_CHINESE -> "河流外水泛滥重大浸水灾害风险极高（超50年一遇标准）。请立即撤离漫堤危险区至安全避难所。"
                     AppLanguage.TRADITIONAL_CHINESE -> "河流外水氾濫重大浸水災害風險極高（超50年一遇標準）。請立即撤離漫堤危險區至安全避難所。"
@@ -286,6 +306,7 @@ object KikikuruGuidelineContent {
                 }
                 AlertLevel.LEVEL_3 -> when (language) {
                     AppLanguage.ENGLISH -> "Serious flood risk (reaching 30-year return period). The elderly should evacuate dangerous river areas promptly. Others should prepare for evacuation."
+                    AppLanguage.HINDI -> "Serious flood risk (reaching 30-year return period). The elderly should evacuate dangerous river areas promptly. Others should prepare for evacuation."
                     AppLanguage.KOREAN -> "하천 수위가 상승하여 범람 우려가 있습니다(30년 빈도 기준 도달). 고령자 등은 위험 지역에서 신속히 대피하고, 일반 주민도 대피를 준비하세요."
                     AppLanguage.SIMPLIFIED_CHINESE -> "河流面临泛滥危险（达30年一遇标准）。老年人等请迅速远离河道避难，其他人请做好避难准备。"
                     AppLanguage.TRADITIONAL_CHINESE -> "河流面臨氾濫危險（達30年一遇標準）。老年人等請迅速遠離河道避難，其他人請做好避難準備。"
@@ -298,6 +319,7 @@ object KikikuruGuidelineContent {
                 }
                 AlertLevel.LEVEL_2 -> when (language) {
                     AppLanguage.ENGLISH -> "River advisory threshold reached. Please monitor water levels and rain closely. Never approach swollen rivers or drainage canals."
+                    AppLanguage.HINDI -> "River advisory threshold reached. Please monitor water levels and rain closely. Never approach swollen rivers or drainage canals."
                     AppLanguage.KOREAN -> "하천 수위와 향후 강우 상황에 주의하세요. 수위가 불어난 하천이나 배수로에는 절대 접근하지 마세요."
                     AppLanguage.SIMPLIFIED_CHINESE -> "达到河道泛滥注意报标准。请注意河流水位与雨势，绝对不要靠近暴涨的河流或水渠。"
                     AppLanguage.TRADITIONAL_CHINESE -> "達到河道氾濫注意報標準。請注意河流水位與雨勢，絕對不要靠近暴漲的河流或水渠。"
@@ -310,6 +332,7 @@ object KikikuruGuidelineContent {
                 }
                 else -> when (language) {
                     AppLanguage.ENGLISH -> "Normal river levels. Please stay alert to sudden water level changes from upstream rainfall."
+                    AppLanguage.HINDI -> "Normal river levels. Please stay alert to sudden water level changes from upstream rainfall."
                     AppLanguage.KOREAN -> "평상시 하천 수위입니다. 상류 강우에 따른 급격한 수위 변화에 유의하세요."
                     AppLanguage.SIMPLIFIED_CHINESE -> "河流水位正常。请留意上游降雨引发的水位急涨。"
                     AppLanguage.TRADITIONAL_CHINESE -> "河流水位正常。請留意上游降雨引發的水位急漲。"
@@ -326,6 +349,7 @@ object KikikuruGuidelineContent {
             DisasterType.STORM_WIND -> when (level) {
                 AlertLevel.LEVEL_5, AlertLevel.LEVEL_4 -> when (language) {
                     AppLanguage.ENGLISH -> "Violent storm winds expected. Please stay indoors away from windows and watch for flying debris."
+                    AppLanguage.HINDI -> "Violent storm winds expected. Please stay indoors away from windows and watch for flying debris."
                     AppLanguage.KOREAN -> "매우 강한 폭풍이 예상됩니다. 튼튼한 실내에 머물며 창문에서 떨어져 신변 안전을 확보하세요."
                     AppLanguage.SIMPLIFIED_CHINESE -> "预计将有猛烈暴风。请留在坚固室内远离窗户，确保人身安全。"
                     AppLanguage.TRADITIONAL_CHINESE -> "預計將有猛烈暴風。請留在堅固室內遠離窗戶，確保人身安全。"
@@ -338,6 +362,7 @@ object KikikuruGuidelineContent {
                 }
                 AlertLevel.LEVEL_3 -> when (language) {
                     AppLanguage.ENGLISH -> "Gale warning in effect. Please refrain from non-essential outdoor trips and secure loose items outside."
+                    AppLanguage.HINDI -> "Gale warning in effect. Please refrain from non-essential outdoor trips and secure loose items outside."
                     AppLanguage.KOREAN -> "강풍·폭풍에 경계가 필요합니다. 불필요한 외출을 삼가고 실외의 날아가기 쉬운 물건을 고정하세요."
                     AppLanguage.SIMPLIFIED_CHINESE -> "需对强风和暴风保持警戒。请减少不必要的外出，固定好室外易被吹飞的物品。"
                     AppLanguage.TRADITIONAL_CHINESE -> "需對強風和暴風保持警戒。請減少不必要的外出，固定好室外易被吹飛的物品。"
@@ -350,6 +375,7 @@ object KikikuruGuidelineContent {
                 }
                 else -> when (language) {
                     AppLanguage.ENGLISH -> "Notice strong wind conditions. Please watch for sudden gusts and flying debris."
+                    AppLanguage.HINDI -> "Notice strong wind conditions. Please watch for sudden gusts and flying debris."
                     AppLanguage.KOREAN -> "강풍에 주의하고 갑작스러운 돌풍과 낙하물에 유의하세요."
                     AppLanguage.SIMPLIFIED_CHINESE -> "请注意强风，留意突发阵风及高空坠物。"
                     AppLanguage.TRADITIONAL_CHINESE -> "請注意強風，留意突發陣風及高空墜物。"
@@ -375,6 +401,7 @@ object KikikuruGuidelineContent {
             DisasterType.HEAVY_RAIN -> when (level) {
                 AlertLevel.LEVEL_5 -> when (language) {
                     AppLanguage.ENGLISH -> "Severe inundation or flood disaster is imminent, or extremely likely already occurring."
+                    AppLanguage.HINDI -> "Severe inundation or flood disaster is imminent, or extremely likely already occurring."
                     AppLanguage.KOREAN -> "중대한 침수 또는 홍수 재해가 임박했거나 이미 발생했을 가능성이 매우 높은 상황."
                     AppLanguage.SIMPLIFIED_CHINESE -> "重大浸水害或洪水灾害迫近，或者极有可能已经发生。"
                     AppLanguage.TRADITIONAL_CHINESE -> "重大浸水害或洪水災害迫近，或者極有可能已經發生。"
@@ -387,6 +414,7 @@ object KikikuruGuidelineContent {
                 }
                 AlertLevel.LEVEL_4 -> when (language) {
                     AppLanguage.ENGLISH -> "Major disaster could occur at any moment due to flash flooding or river rise. Low-lying houses risk above-floor flooding."
+                    AppLanguage.HINDI -> "Major disaster could occur at any moment due to flash flooding or river rise. Low-lying houses risk above-floor flooding."
                     AppLanguage.KOREAN -> "단시간 집중호우로 인한 침수나 하천 수위 상승으로 중대한 재해가 언제든 발생할 수 있는 상황. 저지대 주택이 실내 바닥까지 침수될 우려."
                     AppLanguage.SIMPLIFIED_CHINESE -> "短时强降雨可能导致浸水或河流暴涨，重大灾害随时可能发生。低洼地区房屋面临漫过地面的积水风险。"
                     AppLanguage.TRADITIONAL_CHINESE -> "短時強降雨可能導致浸水或河流暴漲，重大災害隨時可能發生。低窪地區房屋面臨漫過地面的積水風險。"
@@ -399,6 +427,7 @@ object KikikuruGuidelineContent {
                 }
                 AlertLevel.LEVEL_3 -> when (language) {
                     AppLanguage.ENGLISH -> "Gutters, sewers, or rivers may overflow from short heavy rain, potentially causing major disasters."
+                    AppLanguage.HINDI -> "Gutters, sewers, or rivers may overflow from short heavy rain, potentially causing major disasters."
                     AppLanguage.KOREAN -> "단시간 집중호우로 배수로·하수구 또는 하천이 범람하여 중대한 재해가 발생할 우려."
                     AppLanguage.SIMPLIFIED_CHINESE -> "短时强降雨可能导致排水沟、下水管道或河流水位溢出，面临重大灾害风险。"
                     AppLanguage.TRADITIONAL_CHINESE -> "短時強降雨可能導致排水溝、下水管道或河流水位溢出，面臨重大災害風險。"
@@ -411,6 +440,7 @@ object KikikuruGuidelineContent {
                 }
                 AlertLevel.LEVEL_2 -> when (language) {
                     AppLanguage.ENGLISH -> "Gutters, sewers, or rivers may overflow from short heavy rain, causing localized road flooding."
+                    AppLanguage.HINDI -> "Gutters, sewers, or rivers may overflow from short heavy rain, causing localized road flooding."
                     AppLanguage.KOREAN -> "단시간 강한 비로 배수로나 하수구가 넘쳐 도로 일부가 침수될 우려."
                     AppLanguage.SIMPLIFIED_CHINESE -> "短时强降雨可能导致排水沟或下水溢水，道路面临淹水风险。"
                     AppLanguage.TRADITIONAL_CHINESE -> "短時強降雨可能導致排水溝或下水溢水，道路面臨淹水風險。"
@@ -423,6 +453,7 @@ object KikikuruGuidelineContent {
                 }
                 else -> when (language) {
                     AppLanguage.ENGLISH -> "Normal conditions. During rain, water accumulates in low-lying areas."
+                    AppLanguage.HINDI -> "Normal conditions. During rain, water accumulates in low-lying areas."
                     AppLanguage.KOREAN -> "평상시와 같은 상황. 비가 내릴 때는 주변보다 낮은 곳으로 빗물이 모임."
                     AppLanguage.SIMPLIFIED_CHINESE -> "平时状况。降雨时雨水易向低洼处汇聚。"
                     AppLanguage.TRADITIONAL_CHINESE -> "平時狀況。降雨時雨水易向低窪處彙聚。"
@@ -441,6 +472,7 @@ object KikikuruGuidelineContent {
             DisasterType.LANDSLIDE -> when (level) {
                 AlertLevel.LEVEL_5 -> when (language) {
                     AppLanguage.ENGLISH -> "Life-threatening landslide imminent, or very likely already occurring. Critical danger."
+                    AppLanguage.HINDI -> "Life-threatening landslide imminent, or very likely already occurring. Critical danger."
                     AppLanguage.KOREAN -> "생명을 위협하는 산사태가 임박했거나 이미 발생했을 가능성이 높은 극도로 위험한 상황."
                     AppLanguage.SIMPLIFIED_CHINESE -> "危及生命的土砂滑坡灾害迫在眉睫，极有可能已发生滑坡。极度危险。"
                     AppLanguage.TRADITIONAL_CHINESE -> "危及生命的土砂滑坡災害迫在眉睫，極有可能已發生滑坡。極度危險。"
@@ -453,6 +485,7 @@ object KikikuruGuidelineContent {
                 }
                 AlertLevel.LEVEL_4 -> when (language) {
                     AppLanguage.ENGLISH -> "Slope cracks or rising groundwater indicate a landslide could strike at any time."
+                    AppLanguage.HINDI -> "Slope cracks or rising groundwater indicate a landslide could strike at any time."
                     AppLanguage.KOREAN -> "사면 균열이나 지하수 용출 등 생명을 위협하는 산사태가 언제든 발생할 수 있는 매우 위험한 상황."
                     AppLanguage.SIMPLIFIED_CHINESE -> "斜坡开裂或异常涌水，山体滑坡随时可能发生，情况极其危险。"
                     AppLanguage.TRADITIONAL_CHINESE -> "斜坡開裂或異常湧水，山體滑坡隨時可能發生，情況極其危險。"
@@ -465,6 +498,7 @@ object KikikuruGuidelineContent {
                 }
                 AlertLevel.LEVEL_3 -> when (language) {
                     AppLanguage.ENGLISH -> "Prolonged or heavy rain has loosened ground. Heightened vigilance for landslides required."
+                    AppLanguage.HINDI -> "Prolonged or heavy rain has loosened ground. Heightened vigilance for landslides required."
                     AppLanguage.KOREAN -> "장시간 비나 강한 비로 지반이 약해져 산사태 경계가 필요한 상황."
                     AppLanguage.SIMPLIFIED_CHINESE -> "持续强降雨导致土壤松动，需高度警惕滑坡灾害。"
                     AppLanguage.TRADITIONAL_CHINESE -> "持續強降雨導致土壤鬆動，需高度警惕滑坡災害。"
@@ -477,6 +511,7 @@ object KikikuruGuidelineContent {
                 }
                 AlertLevel.LEVEL_2 -> when (language) {
                     AppLanguage.ENGLISH -> "Caution required for landslides due to rainfall. Hazard map verification recommended."
+                    AppLanguage.HINDI -> "Caution required for landslides due to rainfall. Hazard map verification recommended."
                     AppLanguage.KOREAN -> "강우로 인해 산사태 주의가 필요한 상황. 재해 지도 및 대피 경로 확인 필요."
                     AppLanguage.SIMPLIFIED_CHINESE -> "因降雨需对滑坡保持警惕的状态，建议查阅防灾地图。"
                     AppLanguage.TRADITIONAL_CHINESE -> "因降雨需對滑坡保持警惕的狀態，建議查閱防災地圖。"
@@ -489,6 +524,7 @@ object KikikuruGuidelineContent {
                 }
                 else -> when (language) {
                     AppLanguage.ENGLISH -> "Normal conditions. Confirm steep slope hazard maps."
+                    AppLanguage.HINDI -> "Normal conditions. Confirm steep slope hazard maps."
                     AppLanguage.KOREAN -> "평상시와 같은 상황. 급경사지 등 재해 위험 구역을 미리 확인."
                     AppLanguage.SIMPLIFIED_CHINESE -> "通常状况。确认陡坡等隐患区域地图。"
                     AppLanguage.TRADITIONAL_CHINESE -> "通常狀況。確認陡坡等隱患區域地圖。"
@@ -507,6 +543,7 @@ object KikikuruGuidelineContent {
             DisasterType.INUNDATION -> when (level) {
                 AlertLevel.LEVEL_5 -> when (language) {
                     AppLanguage.ENGLISH -> "Major inundation imminent. Extremely high probability inundation is already taking place."
+                    AppLanguage.HINDI -> "Major inundation imminent. Extremely high probability inundation is already taking place."
                     AppLanguage.KOREAN -> "중대한 침수 피해가 임박했으며 이미 침수가 발생했을 가능성이 매우 높은 상황."
                     AppLanguage.SIMPLIFIED_CHINESE -> "重大浸水灾害迫近，浸水极其可能已经发生。"
                     AppLanguage.TRADITIONAL_CHINESE -> "重大浸水災害迫近，浸水極其可能已經發生。"
@@ -519,6 +556,7 @@ object KikikuruGuidelineContent {
                 }
                 AlertLevel.LEVEL_4 -> when (language) {
                     AppLanguage.ENGLISH -> "Roads fully submerged with obscured gutters and manholes. Public transit disrupted. Low-lying homes risk above-floor flooding."
+                    AppLanguage.HINDI -> "Roads fully submerged with obscured gutters and manholes. Public transit disrupted. Low-lying homes risk above-floor flooding."
                     AppLanguage.KOREAN -> "도로가 전면 침수되어 배수로·맨홀 위치를 식별하기 어렵고 대중교통 운행에 차질이 생길 우려. 저지대 주택 실내 침수 위험."
                     AppLanguage.SIMPLIFIED_CHINESE -> "道路大面积积水淹没排水口。公共交通受阻。低洼地带房屋面临漫过地面的严重浸水危险。"
                     AppLanguage.TRADITIONAL_CHINESE -> "道路大面積積水淹沒排水口。公共交通受阻。低窪地帶房屋面臨漫過地面的嚴重浸水危險。"
@@ -531,6 +569,7 @@ object KikikuruGuidelineContent {
                 }
                 AlertLevel.LEVEL_3 -> when (language) {
                     AppLanguage.ENGLISH -> "Gutters and drains overflowing; street flooding imminent. Low-lying homes at risk of above-floor water."
+                    AppLanguage.HINDI -> "Gutters and drains overflowing; street flooding imminent. Low-lying homes at risk of above-floor water."
                     AppLanguage.KOREAN -> "배수로와 하수구가 넘쳐 도로가 언제든 침수될 수 있는 상황. 저지대 주택 침수 우려."
                     AppLanguage.SIMPLIFIED_CHINESE -> "排水沟与下水漫溢，道路随时可能积水，低洼住宅有进水风险。"
                     AppLanguage.TRADITIONAL_CHINESE -> "排水溝與下水漫溢，道路隨時可能積水，低窪住宅有進水風險。"
@@ -543,6 +582,7 @@ object KikikuruGuidelineContent {
                 }
                 AlertLevel.LEVEL_2 -> when (language) {
                     AppLanguage.ENGLISH -> "Low-lying areas risk gutter overflow and road puddles. Water may enter basements or underpasses. Homes risk below-floor flooding."
+                    AppLanguage.HINDI -> "Low-lying areas risk gutter overflow and road puddles. Water may enter basements or underpasses. Homes risk below-floor flooding."
                     AppLanguage.KOREAN -> "저지대 배수로가 넘쳐 도로에 물이 고이고 지하실이나 지하차도로 빗물이 유입될 우려."
                     AppLanguage.SIMPLIFIED_CHINESE -> "低洼处沟渠可能漫溢道路积水，地下室或立交下沉路段有倒灌进水风险，房屋有地面以下进水危险。"
                     AppLanguage.TRADITIONAL_CHINESE -> "低窪處溝渠可能漫溢道路積水，地下室或立交下沉路段有倒灌進水風險，房屋有地面以下進水危險。"
@@ -555,6 +595,7 @@ object KikikuruGuidelineContent {
                 }
                 else -> when (language) {
                     AppLanguage.ENGLISH -> "Normal conditions. Rainwater collects in lower areas."
+                    AppLanguage.HINDI -> "Normal conditions. Rainwater collects in lower areas."
                     AppLanguage.KOREAN -> "평상시와 같은 상황. 비가 오면 낮은 지대로 빗물이 모임."
                     AppLanguage.SIMPLIFIED_CHINESE -> "日常状态。降雨时雨水聚集于低洼处。"
                     AppLanguage.TRADITIONAL_CHINESE -> "日常狀態。降雨時雨水聚集於低窪處。"
@@ -573,6 +614,7 @@ object KikikuruGuidelineContent {
             DisasterType.FLOOD -> when (level) {
                 AlertLevel.LEVEL_5 -> when (language) {
                     AppLanguage.ENGLISH -> "Major flood (river breach/overflow) imminent or already occurring. Extremely critical danger."
+                    AppLanguage.HINDI -> "Major flood (river breach/overflow) imminent or already occurring. Extremely critical danger."
                     AppLanguage.KOREAN -> "중대한 홍수 재해(하천 범람·제방 붕괴)가 임박했거나 이미 발생한 극도로 위험한 상황."
                     AppLanguage.SIMPLIFIED_CHINESE -> "重大河川外水泛滥迫在眉睫，或决堤溃坝已经发生。极端危险。"
                     AppLanguage.TRADITIONAL_CHINESE -> "重大河川外水氾濫迫在眉睫，或決堤潰壩已經發生。極端危險。"
@@ -585,6 +627,7 @@ object KikikuruGuidelineContent {
                 }
                 AlertLevel.LEVEL_4 -> when (language) {
                     AppLanguage.ENGLISH -> "Extremely high risk of major flooding from river overflow (exceeding 50-year return period). Flood danger level reached."
+                    AppLanguage.HINDI -> "Extremely high risk of major flooding from river overflow (exceeding 50-year return period). Flood danger level reached."
                     AppLanguage.KOREAN -> "하천 범람으로 인한 중대한 침수 피해 위험이 매우 높은 상황(50년 빈도 기준 초과). 범람 위험 수위 도달 우려."
                     AppLanguage.SIMPLIFIED_CHINESE -> "河川外水泛滥引发重大浸水灾害风险极高（超50年一遇标准）。极可能已达泛滥危险水位。"
                     AppLanguage.TRADITIONAL_CHINESE -> "河川外水氾濫引發重大浸水災害風險極高（超50年一遇標準）。極可能已達氾濫危險水位。"
@@ -597,6 +640,7 @@ object KikikuruGuidelineContent {
                 }
                 AlertLevel.LEVEL_3 -> when (language) {
                     AppLanguage.ENGLISH -> "Risk of serious flooding from river/local drainage (reaching 30-year return period). Water level exceeds evacuation trigger."
+                    AppLanguage.HINDI -> "Risk of serious flooding from river/local drainage (reaching 30-year return period). Water level exceeds evacuation trigger."
                     AppLanguage.KOREAN -> "하천 수위 상승으로 중대한 침수 피해가 발생할 우려(30년 빈도 기준 도달). 대피 판단 수위 초과."
                     AppLanguage.SIMPLIFIED_CHINESE -> "河流水位上涨可能引发外水/内水泛滥（达30年一遇标准）。已超避难判断水位。"
                     AppLanguage.TRADITIONAL_CHINESE -> "河流水位上漲可能引發外水/內水氾濫（達30年一遇標準）。已超避難判斷水位。"
@@ -609,6 +653,7 @@ object KikikuruGuidelineContent {
                 }
                 AlertLevel.LEVEL_2 -> when (language) {
                     AppLanguage.ENGLISH -> "River advisory threshold reached (70-80% of warning threshold). Rising water level caution required."
+                    AppLanguage.HINDI -> "River advisory threshold reached (70-80% of warning threshold). Rising water level caution required."
                     AppLanguage.KOREAN -> "하천 범람 주의보 기준(경보 기준의 70~80%) 도달. 하천 수위 상승 주의 필요."
                     AppLanguage.SIMPLIFIED_CHINESE -> "达河道泛滥注意报标准（达警报标准70~80%），需注意河水上涨。"
                     AppLanguage.TRADITIONAL_CHINESE -> "達河道氾濫注意報標準（達警報標準70~80%），需注意河水上漲。"
@@ -621,6 +666,7 @@ object KikikuruGuidelineContent {
                 }
                 else -> when (language) {
                     AppLanguage.ENGLISH -> "Normal river levels. Be alert to upstream rain."
+                    AppLanguage.HINDI -> "Normal river levels. Be alert to upstream rain."
                     AppLanguage.KOREAN -> "평상시 하천 수위. 상류 강우에 따른 수위 상승에 유의."
                     AppLanguage.SIMPLIFIED_CHINESE -> "正常河流水位。留意上游汇水情况。"
                     AppLanguage.TRADITIONAL_CHINESE -> "正常河流水位。留意上游匯水情況。"
@@ -636,6 +682,7 @@ object KikikuruGuidelineContent {
             DisasterType.STORM_WIND -> when (level) {
                 AlertLevel.LEVEL_5, AlertLevel.LEVEL_4 -> when (language) {
                     AppLanguage.ENGLISH -> "Violent storm damage occurring. Roof tiles, trees, and power lines may blow down."
+                    AppLanguage.HINDI -> "Violent storm damage occurring. Roof tiles, trees, and power lines may blow down."
                     AppLanguage.KOREAN -> "매우 강한 폭풍으로 지붕재 비산, 가로수 전도, 전선 단선 등 중대한 피해 우려."
                     AppLanguage.SIMPLIFIED_CHINESE -> "严重暴风灾害发生，飞瓦断树、倒杆断线风险极高。"
                     AppLanguage.TRADITIONAL_CHINESE -> "嚴重暴風災害發生，飛瓦斷樹、倒桿斷線風險極高。"
@@ -648,6 +695,7 @@ object KikikuruGuidelineContent {
                 }
                 AlertLevel.LEVEL_3 -> when (language) {
                     AppLanguage.ENGLISH -> "Strong gale winds making walking difficult; small branches breaking."
+                    AppLanguage.HINDI -> "Strong gale winds making walking difficult; small branches breaking."
                     AppLanguage.KOREAN -> "바람을 맞고 걷기 어려울 정도의 강풍. 간판이나 시설물 낙하 주의."
                     AppLanguage.SIMPLIFIED_CHINESE -> "强风使行走困难，树枝折断，广告牌等有坠落风险。"
                     AppLanguage.TRADITIONAL_CHINESE -> "強風使行走困難，樹枝折斷，廣告牌等有墜落風險。"
@@ -660,6 +708,7 @@ object KikikuruGuidelineContent {
                 }
                 AlertLevel.LEVEL_2, AlertLevel.LEVEL_1 -> when (language) {
                     AppLanguage.ENGLISH -> "Moderate winds. Umbrella may turn inside out."
+                    AppLanguage.HINDI -> "Moderate winds. Umbrella may turn inside out."
                     AppLanguage.KOREAN -> "바람이 강해져 우산을 쓰기 어려워질 수 있습니다."
                     AppLanguage.SIMPLIFIED_CHINESE -> "风力增强，伞具易被吹翻。"
                     AppLanguage.TRADITIONAL_CHINESE -> "風力增強，傘具易被吹翻。"
@@ -672,6 +721,7 @@ object KikikuruGuidelineContent {
                 }
                 else -> when (language) {
                     AppLanguage.ENGLISH -> "Normal wind conditions. Monitor weather updates."
+                    AppLanguage.HINDI -> "Normal wind conditions. Monitor weather updates."
                     AppLanguage.KOREAN -> "평상시 수준의 바람입니다. 최신 기상 정보에 유의하세요."
                     AppLanguage.SIMPLIFIED_CHINESE -> "风力平稳，关注最新天气变化。"
                     AppLanguage.TRADITIONAL_CHINESE -> "風力平穩，留意最新天氣變化。"
@@ -693,6 +743,7 @@ object KikikuruGuidelineContent {
         return when (disasterType) {
             DisasterType.HEAVY_RAIN -> when (language) {
                 AppLanguage.ENGLISH -> "Check Heavy Rain Radar"
+                AppLanguage.HINDI -> "Check Heavy Rain Radar"
                 AppLanguage.KOREAN -> "강수·호우 위험도 지도 확인"
                 AppLanguage.SIMPLIFIED_CHINESE -> "查看大雨危险度雷达"
                 AppLanguage.TRADITIONAL_CHINESE -> "查看大雨危險度雷達"
@@ -705,6 +756,7 @@ object KikikuruGuidelineContent {
             }
             DisasterType.LANDSLIDE -> when (language) {
                 AppLanguage.ENGLISH -> "Check Landslide Map"
+                AppLanguage.HINDI -> "Check Landslide Map"
                 AppLanguage.KOREAN -> "산사태 위험도 지도 확인"
                 AppLanguage.SIMPLIFIED_CHINESE -> "查看土砂灾害分布图"
                 AppLanguage.TRADITIONAL_CHINESE -> "查看土砂災害分佈圖"
@@ -717,6 +769,7 @@ object KikikuruGuidelineContent {
             }
             DisasterType.INUNDATION -> when (language) {
                 AppLanguage.ENGLISH -> "Check Inundation Map"
+                AppLanguage.HINDI -> "Check Inundation Map"
                 AppLanguage.KOREAN -> "침수 위험도 지도 확인"
                 AppLanguage.SIMPLIFIED_CHINESE -> "查看浸水害分布图"
                 AppLanguage.TRADITIONAL_CHINESE -> "查看浸水害分佈圖"
@@ -729,6 +782,7 @@ object KikikuruGuidelineContent {
             }
             DisasterType.FLOOD -> when (language) {
                 AppLanguage.ENGLISH -> "Check Flood Map"
+                AppLanguage.HINDI -> "Check Flood Map"
                 AppLanguage.KOREAN -> "홍수 위험도 지도 확인"
                 AppLanguage.SIMPLIFIED_CHINESE -> "查看洪水灾害分布图"
                 AppLanguage.TRADITIONAL_CHINESE -> "查看洪水災害分佈圖"
@@ -741,6 +795,7 @@ object KikikuruGuidelineContent {
             }
             DisasterType.STORM_WIND -> when (language) {
                 AppLanguage.ENGLISH -> "Check Wind Radar"
+                AppLanguage.HINDI -> "Check Wind Radar"
                 AppLanguage.KOREAN -> "강풍·레이더 지도 확인"
                 AppLanguage.SIMPLIFIED_CHINESE -> "查看大风雷达"
                 AppLanguage.TRADITIONAL_CHINESE -> "查看大風雷達"

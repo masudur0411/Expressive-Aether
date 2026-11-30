@@ -3207,6 +3207,25 @@ fun getLocalizedWindDirection(direction: String, language: AppLanguage): String 
             "北北西" -> "NNW"
             else -> direction
         }
+        AppLanguage.HINDI -> when (direction) {
+            "北" -> "N"
+            "北北東" -> "NNE"
+            "北東" -> "NE"
+            "東北東" -> "ENE"
+            "東" -> "E"
+            "東南東" -> "ESE"
+            "南東" -> "SE"
+            "南南東" -> "SSE"
+            "南" -> "S"
+            "南南西" -> "SSW"
+            "南西" -> "SW"
+            "西南西" -> "WSW"
+            "西" -> "W"
+            "西北西" -> "WNW"
+            "北西" -> "NW"
+            "北北西" -> "NNW"
+            else -> direction
+        }
         AppLanguage.SPANISH, AppLanguage.FRENCH, AppLanguage.PORTUGUESE -> when (direction) {
             "北" -> "N"
             "北北東" -> "NNE"
@@ -3363,6 +3382,18 @@ fun getLocalizedDayLabel(dayLabel: String, language: AppLanguage): String {
             "SUN" -> "Sun"
             else -> dayLabel
         }
+        AppLanguage.HINDI -> when (dayKey) {
+            "TODAY" -> "Today"
+            "TOMORROW" -> "Tomorrow"
+            "MON" -> "Mon"
+            "TUE" -> "Tue"
+            "WED" -> "Wed"
+            "THU" -> "Thu"
+            "FRI" -> "Fri"
+            "SAT" -> "Sat"
+            "SUN" -> "Sun"
+            else -> dayLabel
+        }
         AppLanguage.SPANISH -> when (dayKey) {
             "TODAY" -> "Hoy"
             "TOMORROW" -> "Mañana"
@@ -3438,6 +3469,7 @@ fun getLocalizedTimeLabel(timeLabel: String, language: AppLanguage): String {
             AppLanguage.SIMPLIFIED_CHINESE -> "现在"
             AppLanguage.TRADITIONAL_CHINESE -> "現在"
             AppLanguage.ENGLISH -> "Now"
+            AppLanguage.HINDI -> "Now"
             AppLanguage.SPANISH -> "Ahora"
             AppLanguage.FRENCH -> "Maintenant"
             AppLanguage.PORTUGUESE -> "Agora"
@@ -3483,6 +3515,7 @@ fun WeatherCondition.getLocalizedLabel(language: AppLanguage): String {
             WeatherCondition.FOG -> "霧"
         }
         AppLanguage.ENGLISH -> englishLabel
+        AppLanguage.HINDI -> englishLabel
         AppLanguage.SPANISH -> when (this) {
             WeatherCondition.CLEAR -> "Despejado"
             WeatherCondition.FEW_CLOUDS -> "Parcialmente nublado"
@@ -3570,6 +3603,16 @@ fun WeatherCondition.getLocalizedTagline(language: AppLanguage): String {
             WeatherCondition.FOG -> "能見度較低，注意交通安全"
         }
         AppLanguage.ENGLISH -> when (this) {
+            WeatherCondition.CLEAR -> "Clear skies and pleasant sunshine throughout the day"
+            WeatherCondition.FEW_CLOUDS -> "Gentle rays of sunlight filtering through soft clouds"
+            WeatherCondition.CLOUDY -> "Overcast skies with calm and mild weather ahead"
+            WeatherCondition.RAIN -> "Gentle rain is falling across the area. Don't forget your umbrella"
+            WeatherCondition.HEAVY_RAIN -> "Heavy rain is falling. Watch your step and travel safely"
+            WeatherCondition.THUNDERSTORM -> "Unstable atmosphere. Watch out for sudden lightning and gusts"
+            WeatherCondition.SNOW -> "Snow is falling gently. Bundle up and stay warm"
+            WeatherCondition.FOG -> "Misty conditions with reduced visibility. Drive carefully"
+        }
+        AppLanguage.HINDI -> when (this) {
             WeatherCondition.CLEAR -> "Clear skies and pleasant sunshine throughout the day"
             WeatherCondition.FEW_CLOUDS -> "Gentle rays of sunlight filtering through soft clouds"
             WeatherCondition.CLOUDY -> "Overcast skies with calm and mild weather ahead"
@@ -4455,6 +4498,7 @@ fun City.localizedName(language: AppLanguage): String {
         AppLanguage.SIMPLIFIED_CHINESE -> ChineseCityDictionary.translateToSimplified(name, nameEn)
         AppLanguage.TRADITIONAL_CHINESE -> ChineseCityDictionary.translateToTraditional(name, nameEn)
         AppLanguage.ENGLISH -> if (nameEn.isNotBlank()) nameEn else name
+        AppLanguage.HINDI -> if (nameEn.isNotBlank()) nameEn else name
         AppLanguage.SPANISH -> EuropeanCityDictionary.translateToSpanish(name, nameEn)
         AppLanguage.FRENCH -> EuropeanCityDictionary.translateToFrench(name, nameEn)
         AppLanguage.PORTUGUESE -> EuropeanCityDictionary.translateToPortuguese(name, nameEn)
@@ -4468,6 +4512,7 @@ fun AppLanguage.getDisplayNameIn(language: AppLanguage): String = when (this) {
         AppLanguage.JAPANESE -> "日本語"
         AppLanguage.KOREAN -> "일본어"
         AppLanguage.ENGLISH -> "Japanese"
+        AppLanguage.HINDI -> "Japanese"
         AppLanguage.SIMPLIFIED_CHINESE -> "日语"
         AppLanguage.TRADITIONAL_CHINESE -> "日語"
         AppLanguage.SPANISH -> "Japonés"
@@ -4480,6 +4525,7 @@ fun AppLanguage.getDisplayNameIn(language: AppLanguage): String = when (this) {
         AppLanguage.JAPANESE -> "韓国語"
         AppLanguage.KOREAN -> "한국어"
         AppLanguage.ENGLISH -> "Korean"
+        AppLanguage.HINDI -> "Korean"
         AppLanguage.SIMPLIFIED_CHINESE -> "韩语"
         AppLanguage.TRADITIONAL_CHINESE -> "韓語"
         AppLanguage.SPANISH -> "Coreano"
@@ -4492,6 +4538,7 @@ fun AppLanguage.getDisplayNameIn(language: AppLanguage): String = when (this) {
         AppLanguage.JAPANESE -> "English"
         AppLanguage.KOREAN -> "영어 (English)"
         AppLanguage.ENGLISH -> "English"
+        AppLanguage.HINDI -> "English"
         AppLanguage.SIMPLIFIED_CHINESE -> "英语 (English)"
         AppLanguage.TRADITIONAL_CHINESE -> "英語 (English)"
         AppLanguage.SPANISH -> "Inglés"
@@ -4500,10 +4547,24 @@ fun AppLanguage.getDisplayNameIn(language: AppLanguage): String = when (this) {
         AppLanguage.RUSSIAN -> "Английский"
         AppLanguage.VIETNAMESE -> "Tiếng Anh"
     }
+    AppLanguage.HINDI -> when (language) {
+        AppLanguage.JAPANESE -> "ヒンディー語"
+        AppLanguage.KOREAN -> "힌디어"
+        AppLanguage.ENGLISH -> "Hindi"
+        AppLanguage.HINDI -> "हिन्दी"
+        AppLanguage.SIMPLIFIED_CHINESE -> "印地语"
+        AppLanguage.TRADITIONAL_CHINESE -> "印地語"
+        AppLanguage.SPANISH -> "Hindi"
+        AppLanguage.FRENCH -> "Hindi"
+        AppLanguage.PORTUGUESE -> "Hindi"
+        AppLanguage.RUSSIAN -> "Хинди"
+        AppLanguage.VIETNAMESE -> "Tiếng Hindi"
+    }
     AppLanguage.SIMPLIFIED_CHINESE -> when (language) {
         AppLanguage.JAPANESE -> "中国語 (簡体字)"
         AppLanguage.KOREAN -> "중국어 (간체)"
         AppLanguage.ENGLISH -> "Chinese (Simplified)"
+        AppLanguage.HINDI -> "Chinese (Simplified)"
         AppLanguage.SIMPLIFIED_CHINESE -> "简体中文"
         AppLanguage.TRADITIONAL_CHINESE -> "簡體中文"
         AppLanguage.SPANISH -> "Chino (simplificado)"
@@ -4516,6 +4577,7 @@ fun AppLanguage.getDisplayNameIn(language: AppLanguage): String = when (this) {
         AppLanguage.JAPANESE -> "中国語 (繁体字)"
         AppLanguage.KOREAN -> "중국어 (번체)"
         AppLanguage.ENGLISH -> "Chinese (Traditional)"
+        AppLanguage.HINDI -> "Chinese (Traditional)"
         AppLanguage.SIMPLIFIED_CHINESE -> "繁体中文"
         AppLanguage.TRADITIONAL_CHINESE -> "繁體中文"
         AppLanguage.SPANISH -> "Chino (tradicional)"
@@ -4528,6 +4590,7 @@ fun AppLanguage.getDisplayNameIn(language: AppLanguage): String = when (this) {
         AppLanguage.JAPANESE -> "スペイン語"
         AppLanguage.KOREAN -> "스페인어"
         AppLanguage.ENGLISH -> "Spanish"
+        AppLanguage.HINDI -> "Spanish"
         AppLanguage.SIMPLIFIED_CHINESE -> "西班牙语"
         AppLanguage.TRADITIONAL_CHINESE -> "西班牙語"
         AppLanguage.SPANISH -> "Español"
@@ -4540,6 +4603,7 @@ fun AppLanguage.getDisplayNameIn(language: AppLanguage): String = when (this) {
         AppLanguage.JAPANESE -> "フランス語"
         AppLanguage.KOREAN -> "프랑스어"
         AppLanguage.ENGLISH -> "French"
+        AppLanguage.HINDI -> "French"
         AppLanguage.SIMPLIFIED_CHINESE -> "法语"
         AppLanguage.TRADITIONAL_CHINESE -> "法語"
         AppLanguage.SPANISH -> "Francés"
@@ -4552,6 +4616,7 @@ fun AppLanguage.getDisplayNameIn(language: AppLanguage): String = when (this) {
         AppLanguage.JAPANESE -> "ポルトガル語"
         AppLanguage.KOREAN -> "포르투갈어"
         AppLanguage.ENGLISH -> "Portuguese"
+        AppLanguage.HINDI -> "Portuguese"
         AppLanguage.SIMPLIFIED_CHINESE -> "葡萄牙语"
         AppLanguage.TRADITIONAL_CHINESE -> "葡萄牙語"
         AppLanguage.SPANISH -> "Portugués"
@@ -4564,6 +4629,7 @@ fun AppLanguage.getDisplayNameIn(language: AppLanguage): String = when (this) {
         AppLanguage.JAPANESE -> "ロシア語"
         AppLanguage.KOREAN -> "러시아어"
         AppLanguage.ENGLISH -> "Russian"
+        AppLanguage.HINDI -> "Russian"
         AppLanguage.SIMPLIFIED_CHINESE -> "俄语"
         AppLanguage.TRADITIONAL_CHINESE -> "俄語"
         AppLanguage.SPANISH -> "Ruso"
@@ -4576,6 +4642,7 @@ fun AppLanguage.getDisplayNameIn(language: AppLanguage): String = when (this) {
         AppLanguage.JAPANESE -> "ベトナム語"
         AppLanguage.KOREAN -> "베트남어"
         AppLanguage.ENGLISH -> "Vietnamese"
+        AppLanguage.HINDI -> "Vietnamese"
         AppLanguage.SIMPLIFIED_CHINESE -> "越南语"
         AppLanguage.TRADITIONAL_CHINESE -> "越南語"
         AppLanguage.SPANISH -> "Vietnamita"

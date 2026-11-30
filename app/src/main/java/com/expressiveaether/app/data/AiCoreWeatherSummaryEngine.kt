@@ -454,6 +454,7 @@ object AiCoreWeatherSummaryEngine {
             AppLanguage.JAPANESE -> "Japanese"
             AppLanguage.KOREAN -> "Korean"
             AppLanguage.ENGLISH -> "English"
+            AppLanguage.HINDI -> "English"
             AppLanguage.SIMPLIFIED_CHINESE -> "Simplified Chinese"
             AppLanguage.TRADITIONAL_CHINESE -> "Traditional Chinese"
             AppLanguage.SPANISH -> "Spanish"
@@ -808,6 +809,25 @@ object AiCoreWeatherSummaryEngine {
                 }
                 if (extras.isEmpty()) "$base." else "$base, plus ${extras.joinToString(", ")}."
             }
+            AppLanguage.HINDI -> {
+                val base = when (band) {
+                    0 -> "Heavy coat or puffer jacket with scarf and gloves"
+                    1 -> "Warm winter coat layered over a sweater"
+                    2 -> "Light jacket or trench over a long-sleeve top"
+                    3 -> "Light cardigan or overshirt for easy layering"
+                    4 -> "Short sleeves or a breathable long-sleeve shirt"
+                    5 -> "Cool, breathable cotton or linen short sleeves"
+                    else -> "Ultra-light, moisture-wicking clothes and plenty of water"
+                }
+                val extras = buildList {
+                    if (isSnow) add("waterproof boots")
+                    if (needUmbrella) add("an umbrella & water-repellent layer")
+                    if (isWindy) add("a windbreaker")
+                    if (isHighUv) add("sunglasses & sunscreen")
+                    if (bigSwing && band in 2..4) add("an extra layer for cool mornings/evenings")
+                }
+                if (extras.isEmpty()) "$base." else "$base, plus ${extras.joinToString(", ")}."
+            }
         }
     }
 
@@ -963,6 +983,21 @@ object AiCoreWeatherSummaryEngine {
                 "$s1$s2"
             }
             AppLanguage.ENGLISH -> {
+                val s1 = "$city is currently $cond at $cur$unitSym (high $hi$unitSym, low $lo$unitSym)."
+                val s2 = when {
+                    isRainingNow -> " Rain is ongoing, so keep an umbrella and waterproof footwear handy."
+                    firstRainHour != null -> " Rain chances climb to $maxRainProb% around $firstRainHour, so packing a compact umbrella is a smart move."
+                    isRainSoon -> " Showers are approaching soon, so bring an umbrella if you head out."
+                    isWindy -> " Breezy winds ($windFormatted) are picking up, making a light windbreaker helpful."
+                    isHighUv -> " UV levels are elevated (UV ${weather.uvIndex}), so sunglasses and sunscreen are recommended."
+                    isHot -> " It feels warm out there—stay hydrated and wear breathable layers."
+                    isCold -> " Crisp, chilly air calls for a warm jacket when stepping outside."
+                    swingC >= 9 -> " Expect a wide temperature swing today, so dressing in easy layers works best."
+                    else -> " Conditions look calm and steady over the next several hours."
+                }
+                "$s1$s2"
+            }
+            AppLanguage.HINDI -> {
                 val s1 = "$city is currently $cond at $cur$unitSym (high $hi$unitSym, low $lo$unitSym)."
                 val s2 = when {
                     isRainingNow -> " Rain is ongoing, so keep an umbrella and waterproof footwear handy."

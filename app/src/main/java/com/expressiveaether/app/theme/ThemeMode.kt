@@ -131,6 +131,7 @@ enum class ThemeMode(
         AppLanguage.SIMPLIFIED_CHINESE -> zhHansName
         AppLanguage.TRADITIONAL_CHINESE -> zhHantName
         AppLanguage.ENGLISH -> enName
+        AppLanguage.HINDI -> enName
         AppLanguage.SPANISH -> esName
         AppLanguage.FRENCH -> frName
         AppLanguage.PORTUGUESE -> ptName
@@ -144,6 +145,7 @@ enum class ThemeMode(
         AppLanguage.SIMPLIFIED_CHINESE -> zhHansDesc
         AppLanguage.TRADITIONAL_CHINESE -> zhHantDesc
         AppLanguage.ENGLISH -> enDesc
+        AppLanguage.HINDI -> enDesc
         AppLanguage.SPANISH -> esDesc
         AppLanguage.FRENCH -> frDesc
         AppLanguage.PORTUGUESE -> ptDesc

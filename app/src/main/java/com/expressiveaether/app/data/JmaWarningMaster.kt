@@ -669,6 +669,7 @@ object JmaWarningMaster {
     fun getLocalizedWarningName(name: String, language: AppLanguage): String {
         return when (language) {
             AppLanguage.ENGLISH -> warningTranslationsEn[name] ?: name
+            AppLanguage.HINDI -> warningTranslationsEn[name] ?: name
             AppLanguage.KOREAN -> warningTranslationsKo[name] ?: name
             AppLanguage.SIMPLIFIED_CHINESE -> warningTranslationsZhHans[name] ?: name
             AppLanguage.TRADITIONAL_CHINESE -> warningTranslationsZhHant[name] ?: name
@@ -687,6 +688,21 @@ object JmaWarningMaster {
     fun getLocalizedPhenomenon(name: String, category: WarningCategory, language: AppLanguage, fallback: String): String {
         return when (language) {
             AppLanguage.ENGLISH -> when {
+                name.contains("特別") -> "Extremely hazardous conditions that occur once in decades. Severe disasters such as major landslides or massive flooding are imminent or already occurring."
+                name.contains("大雨") -> "Heavy rainfall may cause severe landslides, river flooding, and urban inundation in low-lying areas."
+                name.contains("洪水") -> "Significant rise in river levels and hazardous flood conditions are anticipated."
+                name.contains("暴風雪") -> "Severe blizzard conditions, whiteouts, and dangerous drifting snow causing serious traffic paralysis."
+                name.contains("暴風") -> "Violent winds capable of damaging buildings, knocking down trees, and causing power outages."
+                name.contains("大雪") -> "Heavy snowfall resulting in avalanche risk, road blockages, and traffic disruption."
+                name.contains("高潮") -> "Dangerous rise in sea levels causing extensive seawater flooding in coastal areas."
+                name.contains("波浪") -> "Extremely high and rough seas posing danger to coastal infrastructure and vessels."
+                name.contains("雷") -> "Sudden severe downpours, lightning strikes, hail, and gusty winds are expected."
+                name.contains("濃霧") -> "Dense fog drastically reducing visibility and disrupting travel."
+                name.contains("乾燥") -> "Very dry atmospheric conditions with heightened risk of spreading fires."
+                name.contains("なだれ") -> "Snowpack instability leading to high avalanche risk on steep slopes."
+                else -> "The Japan Meteorological Agency has issued $name. Please stay alert to rapidly changing weather."
+            }
+            AppLanguage.HINDI -> when {
                 name.contains("特別") -> "Extremely hazardous conditions that occur once in decades. Severe disasters such as major landslides or massive flooding are imminent or already occurring."
                 name.contains("大雨") -> "Heavy rainfall may cause severe landslides, river flooding, and urban inundation in low-lying areas."
                 name.contains("洪水") -> "Significant rise in river levels and hazardous flood conditions are anticipated."
@@ -838,6 +854,14 @@ object JmaWarningMaster {
                 name.contains("雷") -> "Seek shelter inside a sturdy building or automobile immediately if thunder is heard. Avoid trees and open areas."
                 else -> "Monitor the latest official municipal alerts and radar updates. Ensure personal safety and prepare necessary supplies."
             }
+            AppLanguage.HINDI -> when {
+                name.contains("特別") -> "Take immediate action to save your life. If moving outdoors is perilous, move to the 2nd floor or higher of a sturdy building away from mountain slopes."
+                name.contains("大雨") || name.contains("洪水") -> "Check local evacuation orders and flood hazard maps. Move to higher ground or a sturdy shelter early before roads submerge."
+                name.contains("暴風") || name.contains("暴風雪") -> "Avoid all non-essential trips. Stay indoors away from windows until the violent winds and blizzard subside."
+                name.contains("波浪") || name.contains("高潮") -> "Stay completely away from coastlines, sea walls, and harbor areas. Evacuate immediately if residing in low-lying coastal zones."
+                name.contains("雷") -> "Seek shelter inside a sturdy building or automobile immediately if thunder is heard. Avoid trees and open areas."
+                else -> "Monitor the latest official municipal alerts and radar updates. Ensure personal safety and prepare necessary supplies."
+            }
             AppLanguage.KOREAN -> when {
                 name.contains("特別") -> "즉시 생명을 지키기 위한 최선의 행동을 취하세요. 야외 대피가 오히려 위험하다면 튼튼한 건물의 2층 이상, 산사면 반대쪽 실내로 긴급 대피하세요."
                 name.contains("大雨") || name.contains("洪水") -> "지자체 대피 지시와 재해 지도를 확인하고, 도로가 침수되기 전에 산사태·침수 위험 지역에서 안전한 고지대나 대피소로 미리 이동하세요."
@@ -912,6 +936,17 @@ object JmaWarningMaster {
     fun getLocalizedCautionPoints(name: String, category: WarningCategory, language: AppLanguage, fallback: List<String>): List<String> {
         return when (language) {
             AppLanguage.ENGLISH -> when {
+                name.contains("大雨") -> listOf("Landslides & slope failure", "Road flooding & submerged underpasses", "Rapid overflow of drainage ditches")
+                name.contains("洪水") -> listOf("Rapidly rising river levels", "Embankment erosion & collapse", "Inundation of lowlands near rivers")
+                name.contains("暴風") -> listOf("Flying debris from extreme winds", "Fallen trees & building damage", "Widespread electrical power outages")
+                name.contains("暴風雪") -> listOf("Whiteouts with near-zero visibility", "Vehicles stranded in snow drifts", "Isolation of mountain & rural communities")
+                name.contains("大雪") -> listOf("Heavy snow accumulation & roof damage", "Hazardous icy road conditions", "Avalanche on steep snow slopes")
+                name.contains("波浪") -> listOf("Rogue waves overtopping sea walls", "Damage to maritime vessels & docks", "Coastal spray & surging waves")
+                name.contains("高潮") -> listOf("Extreme sea level rises", "Seawater overtopping sea defenses", "Flooding of underground facilities")
+                name.contains("雷") -> listOf("Cloud-to-ground lightning strikes", "Sudden severe microbursts & wind squalls", "Hail damaging crops and property")
+                else -> listOf("Rapid weather degradation", "Local government evacuation alerts")
+            }
+            AppLanguage.HINDI -> when {
                 name.contains("大雨") -> listOf("Landslides & slope failure", "Road flooding & submerged underpasses", "Rapid overflow of drainage ditches")
                 name.contains("洪水") -> listOf("Rapidly rising river levels", "Embankment erosion & collapse", "Inundation of lowlands near rivers")
                 name.contains("暴風") -> listOf("Flying debris from extreme winds", "Fallen trees & building damage", "Widespread electrical power outages")
@@ -1055,6 +1090,9 @@ object JmaWarningMaster {
                 }
             }
             AppLanguage.ENGLISH -> {
+                "$topName & $otherCount more"
+            }
+            AppLanguage.HINDI -> {
                 "$topName & $otherCount more"
             }
             AppLanguage.SIMPLIFIED_CHINESE -> {

@@ -315,6 +315,7 @@ object PrecipitationLiveNotificationManager {
             val language = LocaleUtils.getSavedLanguage(context.applicationContext)
             val name = when (language) {
                 AppLanguage.ENGLISH -> "Rain Countdown Live Updates"
+                AppLanguage.HINDI -> "Rain Countdown Live Updates"
                 AppLanguage.KOREAN -> "강수 카운트다운 실시간 알림"
                 AppLanguage.SIMPLIFIED_CHINESE -> "降雨倒计时实时动态通知"
                 AppLanguage.TRADITIONAL_CHINESE -> "降雨倒數即時動態通知"
@@ -327,6 +328,7 @@ object PrecipitationLiveNotificationManager {
             }
             val descriptionText = when (language) {
                 AppLanguage.ENGLISH -> "Real-time countdown notifications for approaching rain and when rain will stop"
+                AppLanguage.HINDI -> "Real-time countdown notifications for approaching rain and when rain will stop"
                 AppLanguage.KOREAN -> "비구름 접근 시 강수 시작 예측 및 비 그침까지 남은 시간 실시간 카운트다운 알림"
                 AppLanguage.SIMPLIFIED_CHINESE -> "雨云临近及雨停剩余时间的实时倒计时通知"
                 AppLanguage.TRADITIONAL_CHINESE -> "雨雲接近及雨停剩餘時間的即時倒數通知"
@@ -367,6 +369,7 @@ object PrecipitationLiveNotificationManager {
         val minutesRemaining = nowcast.minutesRemaining
         val targetTime = nowcast.localizedTargetTimeLabel(language) ?: when (language) {
             AppLanguage.ENGLISH -> "shortly"
+            AppLanguage.HINDI -> "shortly"
             AppLanguage.KOREAN -> "곧"
             AppLanguage.SIMPLIFIED_CHINESE -> "即将"
             AppLanguage.TRADITIONAL_CHINESE -> "即將"
@@ -384,6 +387,7 @@ object PrecipitationLiveNotificationManager {
             when (status) {
                 RainStatus.RAIN_APPROACHING -> when (language) {
                     AppLanguage.ENGLISH -> "Rain ${minutesRemaining}m"
+                    AppLanguage.HINDI -> "Rain ${minutesRemaining}m"
                     AppLanguage.KOREAN -> "${minutesRemaining}분 후 비"
                     AppLanguage.SIMPLIFIED_CHINESE -> "${minutesRemaining}分后雨"
                     AppLanguage.TRADITIONAL_CHINESE -> "${minutesRemaining}分後雨"
@@ -396,6 +400,7 @@ object PrecipitationLiveNotificationManager {
                 }
                 RainStatus.RAINING -> when (language) {
                     AppLanguage.ENGLISH -> "Stops ${minutesRemaining}m"
+                    AppLanguage.HINDI -> "Stops ${minutesRemaining}m"
                     AppLanguage.KOREAN -> "${minutesRemaining}분 후 그침"
                     AppLanguage.SIMPLIFIED_CHINESE -> "${minutesRemaining}分后停"
                     AppLanguage.TRADITIONAL_CHINESE -> "${minutesRemaining}分後停"
@@ -408,6 +413,7 @@ object PrecipitationLiveNotificationManager {
                 }
                 else -> when (language) {
                     AppLanguage.ENGLISH -> "Rain ${minutesRemaining}m"
+                    AppLanguage.HINDI -> "Rain ${minutesRemaining}m"
                     AppLanguage.KOREAN -> "${minutesRemaining}분 후 비"
                     AppLanguage.SIMPLIFIED_CHINESE -> "${minutesRemaining}分后雨"
                     AppLanguage.TRADITIONAL_CHINESE -> "${minutesRemaining}分後雨"
@@ -422,6 +428,7 @@ object PrecipitationLiveNotificationManager {
         } else {
             when (language) {
                 AppLanguage.ENGLISH -> "Steady rain"
+                AppLanguage.HINDI -> "Steady rain"
                 AppLanguage.KOREAN -> "비 계속"
                 AppLanguage.SIMPLIFIED_CHINESE -> "持续降雨"
                 AppLanguage.TRADITIONAL_CHINESE -> "持續降雨"
@@ -437,6 +444,7 @@ object PrecipitationLiveNotificationManager {
         val title = when (status) {
             RainStatus.RAIN_APPROACHING -> when (language) {
                 AppLanguage.ENGLISH -> "Rain starting shortly • $cityName"
+                AppLanguage.HINDI -> "Rain starting shortly • $cityName"
                 AppLanguage.KOREAN -> "곧 비가 내리기 시작합니다 • $cityName"
                 AppLanguage.SIMPLIFIED_CHINESE -> "即将开始下雨 • $cityName"
                 AppLanguage.TRADITIONAL_CHINESE -> "即將開始下雨 • $cityName"
@@ -450,6 +458,7 @@ object PrecipitationLiveNotificationManager {
             RainStatus.RAINING -> if (minutesRemaining != null) {
                 when (language) {
                     AppLanguage.ENGLISH -> "Rain continuing until ~$targetTime • $cityName"
+                    AppLanguage.HINDI -> "Rain continuing until ~$targetTime • $cityName"
                     AppLanguage.KOREAN -> "${targetTime}경까지 비가 이어질 전망 • $cityName"
                     AppLanguage.SIMPLIFIED_CHINESE -> "预计下雨至 ${targetTime} 左右 • $cityName"
                     AppLanguage.TRADITIONAL_CHINESE -> "預計下雨至 ${targetTime} 左右 • $cityName"
@@ -463,6 +472,7 @@ object PrecipitationLiveNotificationManager {
             } else {
                 when (language) {
                     AppLanguage.ENGLISH -> "Steady rain continues • $cityName"
+                    AppLanguage.HINDI -> "Steady rain continues • $cityName"
                     AppLanguage.KOREAN -> "당분간 비가 계속될 전망 • $cityName"
                     AppLanguage.SIMPLIFIED_CHINESE -> "降雨持续中 • $cityName"
                     AppLanguage.TRADITIONAL_CHINESE -> "降雨持續中 • $cityName"
@@ -476,6 +486,7 @@ object PrecipitationLiveNotificationManager {
             }
             else -> when (language) {
                 AppLanguage.ENGLISH -> "Precipitation Forecast • $cityName"
+                AppLanguage.HINDI -> "Precipitation Forecast • $cityName"
                 AppLanguage.KOREAN -> "강수 예보 • $cityName"
                 AppLanguage.SIMPLIFIED_CHINESE -> "降水预报 • $cityName"
                 AppLanguage.TRADITIONAL_CHINESE -> "降水預報 • $cityName"
@@ -492,6 +503,7 @@ object PrecipitationLiveNotificationManager {
             RainStatus.RAIN_APPROACHING -> if (minutesRemaining != null) {
                 when (language) {
                     AppLanguage.ENGLISH -> "Rain expected around $targetTime (in about ${minutesRemaining} min)"
+                    AppLanguage.HINDI -> "Rain expected around $targetTime (in about ${minutesRemaining} min)"
                     AppLanguage.KOREAN -> "${targetTime}경 비 시작 예상 (약 ${minutesRemaining}분 후)"
                     AppLanguage.SIMPLIFIED_CHINESE -> "预计 ${targetTime} 左右开始下雨（距现在约 ${minutesRemaining} 分钟）"
                     AppLanguage.TRADITIONAL_CHINESE -> "預計 ${targetTime} 左右開始下雨（距現在約 ${minutesRemaining} 分鐘）"
@@ -506,6 +518,7 @@ object PrecipitationLiveNotificationManager {
             RainStatus.RAINING -> if (minutesRemaining != null) {
                 when (language) {
                     AppLanguage.ENGLISH -> "About ${minutesRemaining} min until rain stops"
+                    AppLanguage.HINDI -> "About ${minutesRemaining} min until rain stops"
                     AppLanguage.KOREAN -> "비가 그치기까지 약 ${minutesRemaining}분 남았습니다"
                     AppLanguage.SIMPLIFIED_CHINESE -> "距离雨停大约还有 ${minutesRemaining} 分钟"
                     AppLanguage.TRADITIONAL_CHINESE -> "距離雨停大約還有 ${minutesRemaining} 分鐘"
@@ -566,6 +579,7 @@ object PrecipitationLiveNotificationManager {
         val statusBarChipText = if (minutesRemaining != null) {
             when (language) {
                 AppLanguage.ENGLISH -> "${minutesRemaining}m"
+                AppLanguage.HINDI -> "${minutesRemaining}m"
                 AppLanguage.KOREAN -> "${minutesRemaining}분"
                 AppLanguage.SIMPLIFIED_CHINESE -> "${minutesRemaining}分"
                 AppLanguage.TRADITIONAL_CHINESE -> "${minutesRemaining}分"
@@ -579,6 +593,7 @@ object PrecipitationLiveNotificationManager {
         } else {
             when (language) {
                 AppLanguage.ENGLISH -> "Rain"
+                AppLanguage.HINDI -> "Rain"
                 AppLanguage.KOREAN -> "비 계속"
                 AppLanguage.SIMPLIFIED_CHINESE -> "降雨中"
                 AppLanguage.TRADITIONAL_CHINESE -> "降雨中"
@@ -621,6 +636,7 @@ object PrecipitationLiveNotificationManager {
                     AppLanguage.JAPANESE -> "雨雲レーダー"
                     AppLanguage.KOREAN -> "강수 레이더"
                     AppLanguage.ENGLISH -> "Radar"
+                    AppLanguage.HINDI -> "Radar"
                     AppLanguage.SIMPLIFIED_CHINESE -> "降水雷达"
                     AppLanguage.TRADITIONAL_CHINESE -> "降水雷達"
                     AppLanguage.SPANISH -> "Radar"
@@ -637,6 +653,7 @@ object PrecipitationLiveNotificationManager {
                     AppLanguage.JAPANESE -> "アプリを開く"
                     AppLanguage.KOREAN -> "앱 열기"
                     AppLanguage.ENGLISH -> "Open App"
+                    AppLanguage.HINDI -> "Open App"
                     AppLanguage.SIMPLIFIED_CHINESE -> "打开应用"
                     AppLanguage.TRADITIONAL_CHINESE -> "開啟應用程式"
                     AppLanguage.SPANISH -> "Abrir app"
@@ -653,6 +670,7 @@ object PrecipitationLiveNotificationManager {
                     AppLanguage.JAPANESE -> "閉じる"
                     AppLanguage.KOREAN -> "닫기"
                     AppLanguage.ENGLISH -> "Dismiss"
+                    AppLanguage.HINDI -> "Dismiss"
                     AppLanguage.SIMPLIFIED_CHINESE -> "关闭"
                     AppLanguage.TRADITIONAL_CHINESE -> "關閉"
                     AppLanguage.SPANISH -> "Descartar"
@@ -714,6 +732,7 @@ object PrecipitationLiveNotificationManager {
         if (nowcast != null && nowcast.isLiveActive) {
             val fallbackCity = when (language) {
                 AppLanguage.ENGLISH -> "Current Location"
+                AppLanguage.HINDI -> "Current Location"
                 AppLanguage.KOREAN -> "현재 위치"
                 AppLanguage.SIMPLIFIED_CHINESE -> "当前位置"
                 AppLanguage.TRADITIONAL_CHINESE -> "目前位置"
@@ -737,6 +756,7 @@ object PrecipitationLiveNotificationManager {
             .setContentTitle(
                 when (language) {
                     AppLanguage.ENGLISH -> "Monitoring precipitation"
+                    AppLanguage.HINDI -> "Monitoring precipitation"
                     AppLanguage.KOREAN -> "비구름 접근·강수 예보 감시 중"
                     AppLanguage.SIMPLIFIED_CHINESE -> "正在监测降水"
                     AppLanguage.TRADITIONAL_CHINESE -> "正在監測降水"
@@ -751,6 +771,7 @@ object PrecipitationLiveNotificationManager {
             .setContentText(
                 when (language) {
                     AppLanguage.ENGLISH -> "Checking radar for your current location"
+                    AppLanguage.HINDI -> "Checking radar for your current location"
                     AppLanguage.KOREAN -> "현재 위치의 최신 기상 레이더를 확인하고 있습니다"
                     AppLanguage.SIMPLIFIED_CHINESE -> "正在获取当前位置的最新雷达数据"
                     AppLanguage.TRADITIONAL_CHINESE -> "正在取得目前位置的最新雷達資料"
@@ -947,6 +968,7 @@ object PrecipitationLiveNotificationManager {
         val finishChip = if (isApproaching) {
             when (language) {
                 AppLanguage.ENGLISH -> "Rain has started"
+                AppLanguage.HINDI -> "Rain has started"
                 AppLanguage.KOREAN -> "비가 내리기 시작했습니다"
                 AppLanguage.SIMPLIFIED_CHINESE -> "开始下雨了"
                 AppLanguage.TRADITIONAL_CHINESE -> "開始下雨了"
@@ -960,6 +982,7 @@ object PrecipitationLiveNotificationManager {
         } else {
             when (language) {
                 AppLanguage.ENGLISH -> "Rain has stopped"
+                AppLanguage.HINDI -> "Rain has stopped"
                 AppLanguage.KOREAN -> "비가 그쳤습니다"
                 AppLanguage.SIMPLIFIED_CHINESE -> "雨已经停了"
                 AppLanguage.TRADITIONAL_CHINESE -> "雨已經停了"

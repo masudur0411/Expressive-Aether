@@ -59,6 +59,7 @@ enum class AlertLevel(
     fun getTitle(language: AppLanguage): String = when (this) {
         LEVEL_5 -> when (language) {
             AppLanguage.ENGLISH -> "Emergency Safety"
+            AppLanguage.HINDI -> "Emergency Safety"
             AppLanguage.KOREAN -> "재난 임박"
             AppLanguage.SIMPLIFIED_CHINESE -> "灾害切迫"
             AppLanguage.TRADITIONAL_CHINESE -> "災害切迫"
@@ -71,6 +72,7 @@ enum class AlertLevel(
         }
         LEVEL_4 -> when (language) {
             AppLanguage.ENGLISH -> "Danger"
+            AppLanguage.HINDI -> "Danger"
             AppLanguage.KOREAN -> "위험"
             AppLanguage.SIMPLIFIED_CHINESE -> "危险"
             AppLanguage.TRADITIONAL_CHINESE -> "危險"
@@ -83,6 +85,7 @@ enum class AlertLevel(
         }
         LEVEL_3 -> when (language) {
             AppLanguage.ENGLISH -> "Warning"
+            AppLanguage.HINDI -> "Warning"
             AppLanguage.KOREAN -> "경계"
             AppLanguage.SIMPLIFIED_CHINESE -> "警戒"
             AppLanguage.TRADITIONAL_CHINESE -> "警戒"
@@ -95,6 +98,7 @@ enum class AlertLevel(
         }
         LEVEL_2 -> when (language) {
             AppLanguage.ENGLISH -> "Advisory"
+            AppLanguage.HINDI -> "Advisory"
             AppLanguage.KOREAN -> "주의"
             AppLanguage.SIMPLIFIED_CHINESE -> "注意"
             AppLanguage.TRADITIONAL_CHINESE -> "注意"
@@ -107,6 +111,7 @@ enum class AlertLevel(
         }
         LEVEL_1 -> when (language) {
             AppLanguage.ENGLISH -> "Early Caution"
+            AppLanguage.HINDI -> "Early Caution"
             AppLanguage.KOREAN -> "조기 주의"
             AppLanguage.SIMPLIFIED_CHINESE -> "早期注意"
             AppLanguage.TRADITIONAL_CHINESE -> "早期注意"
@@ -119,6 +124,7 @@ enum class AlertLevel(
         }
         LEVEL_0 -> when (language) {
             AppLanguage.ENGLISH -> "Normal"
+            AppLanguage.HINDI -> "Normal"
             AppLanguage.KOREAN -> "평상"
             AppLanguage.SIMPLIFIED_CHINESE -> "正常"
             AppLanguage.TRADITIONAL_CHINESE -> "正常"
@@ -297,6 +303,7 @@ enum class DisasterType(
         AppLanguage.JAPANESE -> labelJa
         AppLanguage.KOREAN -> labelKo
         AppLanguage.ENGLISH -> labelEn
+        AppLanguage.HINDI -> labelEn
         AppLanguage.SIMPLIFIED_CHINESE -> labelZhHans
         AppLanguage.TRADITIONAL_CHINESE -> labelZhHant
         AppLanguage.SPANISH -> labelEs
@@ -310,6 +317,7 @@ enum class DisasterType(
         AppLanguage.JAPANESE -> shortLabelJa
         AppLanguage.KOREAN -> shortLabelKo
         AppLanguage.ENGLISH -> shortLabelEn
+        AppLanguage.HINDI -> shortLabelEn
         AppLanguage.SIMPLIFIED_CHINESE -> shortLabelZhHans
         AppLanguage.TRADITIONAL_CHINESE -> shortLabelZhHant
         AppLanguage.SPANISH -> shortLabelEs
@@ -336,6 +344,7 @@ data class KikikuruDisasterDetail(
         val typeLabel = disasterType.getLabel(language)
         val prefix = when (language) {
             AppLanguage.ENGLISH -> "Alert Level $levelNum: $levelTitle"
+            AppLanguage.HINDI -> "Alert Level $levelNum: $levelTitle"
             AppLanguage.KOREAN -> "경계 레벨 $levelNum $levelTitle"
             AppLanguage.SIMPLIFIED_CHINESE -> "警戒等级$levelNum $levelTitle"
             AppLanguage.TRADITIONAL_CHINESE -> "警戒等級$levelNum $levelTitle"

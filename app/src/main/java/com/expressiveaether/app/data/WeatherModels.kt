@@ -47,6 +47,7 @@ enum class WeatherUpdateInterval(
         AppLanguage.JAPANESE -> labelJa
         AppLanguage.KOREAN -> labelKo
         AppLanguage.ENGLISH -> labelEn
+        AppLanguage.HINDI -> labelEn
         AppLanguage.SIMPLIFIED_CHINESE -> labelZhHans
         AppLanguage.TRADITIONAL_CHINESE -> labelZhHant
         AppLanguage.SPANISH -> labelEs
@@ -92,6 +93,7 @@ enum class HapticIntensity(
         AppLanguage.JAPANESE -> labelJa
         AppLanguage.KOREAN -> labelKo
         AppLanguage.ENGLISH -> labelEn
+        AppLanguage.HINDI -> labelEn
         AppLanguage.SIMPLIFIED_CHINESE -> labelZhHans
         AppLanguage.TRADITIONAL_CHINESE -> labelZhHant
         AppLanguage.SPANISH -> labelEs
@@ -211,6 +213,7 @@ enum class AlertNotificationThreshold(val minLevel: Int, val id: String) {
             AppLanguage.JAPANESE -> "注意報以上（レベル2以上）"
             AppLanguage.KOREAN -> "주의보 이상 (레벨 2 이상)"
             AppLanguage.ENGLISH -> "Advisories & Above (Level 2+)"
+            AppLanguage.HINDI -> "Advisories & Above (Level 2+)"
             AppLanguage.SIMPLIFIED_CHINESE -> "注意警报以上（2级以上）"
             AppLanguage.TRADITIONAL_CHINESE -> "注意報以上（2級以上）"
             AppLanguage.SPANISH -> "Avisos y superiores (Nivel 2+)"
@@ -223,6 +226,7 @@ enum class AlertNotificationThreshold(val minLevel: Int, val id: String) {
             AppLanguage.JAPANESE -> "警報以上（レベル3以上）"
             AppLanguage.KOREAN -> "경보 이상 (레벨 3 이상)"
             AppLanguage.ENGLISH -> "Warnings & Above (Level 3+)"
+            AppLanguage.HINDI -> "Warnings & Above (Level 3+)"
             AppLanguage.SIMPLIFIED_CHINESE -> "重大警报以上（3级以上）"
             AppLanguage.TRADITIONAL_CHINESE -> "警報以上（3級以上）"
             AppLanguage.SPANISH -> "Alertas y superiores (Nivel 3+)"
@@ -235,6 +239,7 @@ enum class AlertNotificationThreshold(val minLevel: Int, val id: String) {
             AppLanguage.JAPANESE -> "特別警報・危険のみ（レベル4以上）"
             AppLanguage.KOREAN -> "특별경보·위험만 (레벨 4 이상)"
             AppLanguage.ENGLISH -> "Emergency / Critical Only (Level 4+)"
+            AppLanguage.HINDI -> "Emergency / Critical Only (Level 4+)"
             AppLanguage.SIMPLIFIED_CHINESE -> "仅特别重大预警（4级以上）"
             AppLanguage.TRADITIONAL_CHINESE -> "僅特別重大預警（4級以上）"
             AppLanguage.SPANISH -> "Solo emergencias / crítico (Nivel 4+)"
@@ -247,6 +252,7 @@ enum class AlertNotificationThreshold(val minLevel: Int, val id: String) {
             AppLanguage.JAPANESE -> "通知オフ"
             AppLanguage.KOREAN -> "알림 끄기"
             AppLanguage.ENGLISH -> "Off"
+            AppLanguage.HINDI -> "Off"
             AppLanguage.SIMPLIFIED_CHINESE -> "关闭通知"
             AppLanguage.TRADITIONAL_CHINESE -> "關閉通知"
             AppLanguage.SPANISH -> "Desactivado"
@@ -262,6 +268,7 @@ enum class AlertNotificationThreshold(val minLevel: Int, val id: String) {
             AppLanguage.JAPANESE -> "大雨・洪水等の注意報からすべての警戒情報を通知"
             AppLanguage.KOREAN -> "호우·홍수 등 주의보부터 모든 기상 경계 정보를 알림"
             AppLanguage.ENGLISH -> "Notifies all alerts starting from advisory level"
+            AppLanguage.HINDI -> "Notifies all alerts starting from advisory level"
             AppLanguage.SIMPLIFIED_CHINESE -> "从一般注意警报开始通知所有气象预警"
             AppLanguage.TRADITIONAL_CHINESE -> "從一般注意報開始通知所有氣象警報"
             AppLanguage.SPANISH -> "Notifica todas las alertas desde el nivel de aviso"
@@ -274,6 +281,7 @@ enum class AlertNotificationThreshold(val minLevel: Int, val id: String) {
             AppLanguage.JAPANESE -> "大雨・洪水・暴風等の警報、高齢者等避難（レベル3）以上を通知"
             AppLanguage.KOREAN -> "호우·홍수·강풍 경보 및 고령자 등 대피(레벨 3) 이상 알림"
             AppLanguage.ENGLISH -> "Notifies severe warnings & evacuation advisories (Level 3+)"
+            AppLanguage.HINDI -> "Notifies severe warnings & evacuation advisories (Level 3+)"
             AppLanguage.SIMPLIFIED_CHINESE -> "通知大雨/暴风警报、疏散准备（3级）及以上"
             AppLanguage.TRADITIONAL_CHINESE -> "通知大雨/暴風警報、疏散準備（3級）及以上"
             AppLanguage.SPANISH -> "Notifica alertas graves y avisos de evacuación (Nivel 3+)"
@@ -286,6 +294,7 @@ enum class AlertNotificationThreshold(val minLevel: Int, val id: String) {
             AppLanguage.JAPANESE -> "避難指示（レベル4）や特別警報・氾濫発生（レベル5）のみ通知"
             AppLanguage.KOREAN -> "대피 지시(레벨 4) 및 특별경보·범람 발생(레벨 5)만 알림"
             AppLanguage.ENGLISH -> "Notifies emergency orders & special warnings only (Level 4+)"
+            AppLanguage.HINDI -> "Notifies emergency orders & special warnings only (Level 4+)"
             AppLanguage.SIMPLIFIED_CHINESE -> "仅在发布紧急疏散令（4级）或特别警报（5级）时通知"
             AppLanguage.TRADITIONAL_CHINESE -> "僅在發布緊急疏散令（4級）或特別警報（5級）時通知"
             AppLanguage.SPANISH -> "Notifica solo órdenes de emergencia y alertas especiales (Nivel 4+)"
@@ -298,6 +307,7 @@ enum class AlertNotificationThreshold(val minLevel: Int, val id: String) {
             AppLanguage.JAPANESE -> "警戒レベル・キキクル通知を行いません"
             AppLanguage.KOREAN -> "경계 레벨 및 재난 위험도 알림을 받지 않습니다"
             AppLanguage.ENGLISH -> "No disaster alert notifications will be sent"
+            AppLanguage.HINDI -> "No disaster alert notifications will be sent"
             AppLanguage.SIMPLIFIED_CHINESE -> "不发送任何灾害预警通知"
             AppLanguage.TRADITIONAL_CHINESE -> "不發送任何災害預警通知"
             AppLanguage.SPANISH -> "No se enviarán notificaciones de alertas de desastre"
@@ -515,6 +525,7 @@ enum class BeaufortScale(
         AppLanguage.SIMPLIFIED_CHINESE -> nameZhHans
         AppLanguage.TRADITIONAL_CHINESE -> nameZhHant
         AppLanguage.ENGLISH -> nameEn
+        AppLanguage.HINDI -> nameEn
         AppLanguage.SPANISH -> nameEs
         AppLanguage.FRENCH -> nameFr
         AppLanguage.PORTUGUESE -> namePt
@@ -528,6 +539,7 @@ enum class BeaufortScale(
         AppLanguage.SIMPLIFIED_CHINESE -> descZhHans
         AppLanguage.TRADITIONAL_CHINESE -> descZhHant
         AppLanguage.ENGLISH -> descEn
+        AppLanguage.HINDI -> descEn
         AppLanguage.SPANISH -> descEs
         AppLanguage.FRENCH -> descFr
         AppLanguage.PORTUGUESE -> descPt
