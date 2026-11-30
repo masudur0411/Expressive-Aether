@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">天气</string>
+    <string name="widget_name_compact">天气（紧凑）</string>
+    <string name="widget_desc_compact">紧凑展示当前天气、温度与高低温。</string>
+    <string name="widget_name_medium">天气与逐小时预报（中）</string>
+    <string name="widget_desc_medium">一目了然地查看当前天气和未来5小时逐小时预报。</string>
+    <string name="widget_name_large">天气仪表盘（大）</string>
+    <string name="widget_desc_large">汇集当前天气、逐小时预报卡片和未来7天每周预报。</string>
+    <string name="widget_name_weekly">每周天气预报（7天）</string>
+    <string name="widget_desc_weekly">专注展示未来7天天气、温差条及生效中的气象预警。</string>
+    <string name="widget_name_shape">天气（Material Shape）</string>
+    <string name="widget_desc_shape">带有当前温度与 Material 3 Expressive 灵动图形的极简微件。</string>
+    <string name="widget_name_radar">降水雷达 (Material You 4×2)</string>
+    <string name="widget_desc_radar">融合设备 Material You 配色的实时降水雷达图与当前天气预报微件。</string>
+    <string name="widget_config_title">微件设置</string>
+    <string name="widget_preview_city">东京</string>
+    <string name="widget_preview_sunny">晴朗</string>
+    <string name="widget_preview_now">现在</string>
+    <string name="widget_preview_radar_live">17:10 实况</string>
+    <string name="widget_preview_d0">今天</string>
+    <string name="widget_preview_d1">明天</string>
+    <string name="widget_preview_d2">周一</string>
+    <string name="widget_preview_d3">周二</string>
+    <string name="widget_preview_d4">周三</string>
+    <string name="widget_preview_d5">周四</string>
+    <string name="widget_preview_d6">周五</string>
+    <string name="dream_name">天气屏保</string>
+</resources>
