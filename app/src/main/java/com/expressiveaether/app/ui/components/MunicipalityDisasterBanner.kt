@@ -118,7 +118,13 @@ fun MunicipalityDisasterBanner(
             .sortedBy { it.severity.ordinal }
     }
 
-    val hasAnyAlerts = sortedJmaList.isNotEmpty() || nwsAlerts.isNotEmpty() || meteoAlarmAlerts.isNotEmpty() || wmoAlerts.isNotEmpty() || gdacsAlerts.isNotEmpty()
+    // 6. インド気象・災害警報 (IMD / NDMA SACHET) の警報リスト
+    val sachetAlerts = remember(globalAlerts) {
+        globalAlerts.filter { it.source == AlertSource.SACHET }
+            .sortedBy { it.severity.ordinal }
+    }
+
+    val hasAnyAlerts = sortedJmaList.isNotEmpty() || nwsAlerts.isNotEmpty() || meteoAlarmAlerts.isNotEmpty() || wmoAlerts.isNotEmpty() || gdacsAlerts.isNotEmpty() || sachetAlerts.isNotEmpty()
     if (!hasAnyAlerts) return
 
     Column(
@@ -315,6 +321,49 @@ fun MunicipalityDisasterBanner(
                 title = aggregatedTitle,
                 description = titleText,
                 onClick = { onAlertClick?.invoke(AlertSource.GDACS) ?: onBannerClick?.invoke() }
+            )
+        }
+
+        // ================= F. インド気象・災害警報 (IMD / NDMA SACHET) バナーカード =================
+        if (sachetAlerts.isNotEmpty()) {
+            val topAlert = sachetAlerts.first()
+            val hasSpecial = sachetAlerts.any { it.type == WeatherWarningType.SPECIAL_WARNING }
+            val hasWarning = sachetAlerts.any { it.type == WeatherWarningType.WARNING }
+            val warningType = when {
+                hasSpecial -> WeatherWarningType.SPECIAL_WARNING
+                hasWarning -> WeatherWarningType.WARNING
+                else -> WeatherWarningType.ADVISORY
+            }
+            val aggregatedTitle = if (sachetAlerts.size == 1) {
+                topAlert.headline.ifBlank { topAlert.getLocalizedTitle(language) }
+            } else {
+                val baseTitle = topAlert.headline.ifBlank { topAlert.getLocalizedTitle(language) }
+                when (language) {
+                    AppLanguage.ENGLISH -> "$baseTitle & ${sachetAlerts.size - 1} more"
+                    AppLanguage.KOREAN -> "$baseTitle 외 ${sachetAlerts.size - 1}건의 인도 재난경보"
+                    AppLanguage.SIMPLIFIED_CHINESE -> "$baseTitle 及其余${sachetAlerts.size - 1}项印度预警"
+                    AppLanguage.TRADITIONAL_CHINESE -> "$baseTitle 及其餘${sachetAlerts.size - 1}項印度警報"
+                    AppLanguage.SPANISH -> "$baseTitle y ${sachetAlerts.size - 1} más"
+                    AppLanguage.FRENCH -> "$baseTitle et ${sachetAlerts.size - 1} autres"
+                    AppLanguage.PORTUGUESE -> "$baseTitle e mais ${sachetAlerts.size - 1}"
+                    AppLanguage.RUSSIAN -> "$baseTitle и ещё ${sachetAlerts.size - 1}"
+                    AppLanguage.VIETNAMESE -> "$baseTitle và ${sachetAlerts.size - 1} cảnh báo khác"
+                    AppLanguage.JAPANESE -> "$baseTitle ほか${sachetAlerts.size - 1}件のインド災害警報"
+                }
+            }
+            val detailedText = if (topAlert.description.isNotBlank() && topAlert.description.trim() != topAlert.eventName.trim()) {
+                topAlert.description.trim().take(160)
+            } else if (topAlert.headline.isNotBlank() && topAlert.headline.trim() != topAlert.eventName.trim()) {
+                topAlert.headline.trim()
+            } else {
+                topAlert.getLocalizedDescription(language)
+            }
+
+            DisasterAlertNavigationCard(
+                type = warningType,
+                title = aggregatedTitle,
+                description = detailedText,
+                onClick = { onAlertClick?.invoke(AlertSource.SACHET) ?: onBannerClick?.invoke() }
             )
         }
     }
@@ -1384,6 +1433,168 @@ internal fun GdacsIndividualAlertCard(
             }
         }
     }
+}
+
+/**
+ * インド気象・災害警報 (IMD / NDMA SACHET) の個別警報カード。
+ * GDACS カードと同じ骨格で、SACHET 固有の対象地域・有効期間も表示する。
+ */
+@Composable
+internal fun SachetIndividualAlertCard(
+    alert: GlobalAlertItem,
+    language: AppLanguage,
+    initiallyExpanded: Boolean = false,
+    useMaterialYouColors: Boolean = false,
+    modifier: Modifier = Modifier
+) {
+    var isDetailOpen by remember { mutableStateOf(initiallyExpanded) }
+    val colors = if (useMaterialYouColors) {
+        WeatherAlertColors.materialYouForWarningType(alert.type, MaterialTheme.colorScheme)
+    } else {
+        WeatherAlertColors.forWarningType(alert.type)
+    }
+    val labels = sachetLabels(language)
+
+    val arrowRotation by animateFloatAsState(
+        targetValue = if (isDetailOpen) 180f else 0f,
+        label = "SachetCardArrow"
+    )
+
+    Card(
+        modifier = modifier
+            .fillMaxWidth()
+            .clip(RoundedCornerShape(18.dp))
+            .clickable { isDetailOpen = !isDetailOpen }
+            .animateContentSize(),
+        shape = RoundedCornerShape(18.dp),
+        colors = CardDefaults.cardColors(
+            containerColor = colors.cardBg,
+            contentColor = colors.contentColor
+        ),
+        elevation = CardDefaults.cardElevation(defaultElevation = 2.dp)
+    ) {
+        Column(
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(horizontal = 16.dp, vertical = 12.dp)
+        ) {
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.SpaceBetween
+            ) {
+                Row(
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(8.dp),
+                    modifier = Modifier.weight(1f)
+                ) {
+                    Icon(
+                        imageVector = Icons.Rounded.Warning,
+                        contentDescription = null,
+                        tint = colors.contentColor,
+                        modifier = Modifier.size(18.dp)
+                    )
+                    Text(
+                        text = alert.headline.ifBlank { alert.getLocalizedTitle(language) },
+                        fontSize = 15.5.sp,
+                        fontWeight = FontWeight.Bold,
+                        color = colors.contentColor
+                    )
+                }
+                Icon(
+                    imageVector = Icons.Rounded.KeyboardArrowDown,
+                    contentDescription = getExpandCollapseDescription(isDetailOpen, language),
+                    tint = colors.contentColor,
+                    modifier = Modifier
+                        .size(22.dp)
+                        .rotate(arrowRotation)
+                )
+            }
+
+            AnimatedVisibility(
+                visible = isDetailOpen,
+                enter = expandVertically() + fadeIn(),
+                exit = shrinkVertically() + fadeOut()
+            ) {
+                Column(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(top = 10.dp),
+                    verticalArrangement = Arrangement.spacedBy(6.dp)
+                ) {
+                    if (alert.description.isNotBlank()) {
+                        Column {
+                            Text(
+                                text = labels.details,
+                                fontSize = 12.5.sp,
+                                fontWeight = FontWeight.Bold,
+                                color = colors.contentColor
+                            )
+                            Spacer(modifier = Modifier.height(2.dp))
+                            Text(
+                                text = alert.description.trim(),
+                                fontSize = 13.sp,
+                                lineHeight = 18.sp,
+                                color = colors.contentColor
+                            )
+                        }
+                    }
+                    if (!alert.areaDesc.isNullOrBlank()) {
+                        Column {
+                            Text(
+                                text = labels.area,
+                                fontSize = 12.5.sp,
+                                fontWeight = FontWeight.Bold,
+                                color = colors.contentColor
+                            )
+                            Spacer(modifier = Modifier.height(2.dp))
+                            Text(
+                                text = alert.areaDesc.trim(),
+                                fontSize = 13.sp,
+                                lineHeight = 18.sp,
+                                color = colors.contentColor
+                            )
+                        }
+                    }
+                    val validText = listOfNotNull(alert.effectiveTime, alert.expiresTime)
+                        .filter { it.isNotBlank() }
+                        .joinToString(" – ")
+                    if (validText.isNotBlank()) {
+                        Column {
+                            Text(
+                                text = labels.valid,
+                                fontSize = 12.5.sp,
+                                fontWeight = FontWeight.Bold,
+                                color = colors.contentColor
+                            )
+                            Spacer(modifier = Modifier.height(2.dp))
+                            Text(
+                                text = validText,
+                                fontSize = 13.sp,
+                                lineHeight = 18.sp,
+                                color = colors.contentColor
+                            )
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
+
+private data class SachetLabels(val details: String, val area: String, val valid: String)
+
+private fun sachetLabels(language: AppLanguage): SachetLabels = when (language) {
+    AppLanguage.JAPANESE -> SachetLabels("【警報の詳細】", "【対象地域】", "【有効期間】")
+    AppLanguage.KOREAN -> SachetLabels("【경보 상세】", "【대상 지역】", "【유효 기간】")
+    AppLanguage.ENGLISH -> SachetLabels("【Alert Details】", "【Area】", "【Valid Period】")
+    AppLanguage.SIMPLIFIED_CHINESE -> SachetLabels("【预警详情】", "【影响地区】", "【有效期】")
+    AppLanguage.TRADITIONAL_CHINESE -> SachetLabels("【警報詳情】", "【影響地區】", "【有效期】")
+    AppLanguage.SPANISH -> SachetLabels("【Detalles de la alerta】", "【Zona】", "【Vigencia】")
+    AppLanguage.FRENCH -> SachetLabels("【Détails de l'alerte】", "【Zone】", "【Validité】")
+    AppLanguage.PORTUGUESE -> SachetLabels("【Detalhes do alerta】", "【Área】", "【Validade】")
+    AppLanguage.RUSSIAN -> SachetLabels("【Подробности оповещения】", "【Район】", "【Срок действия】")
+    AppLanguage.VIETNAMESE -> SachetLabels("【Chi tiết cảnh báo】", "【Khu vực】", "【Hiệu lực】")
 }
 
 // ================= 多言語ヘルパー関数 =================

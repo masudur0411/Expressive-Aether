@@ -40,6 +40,7 @@ import com.expressiveaether.app.theme.ThemePreset
 import com.expressiveaether.app.ui.components.DetailScaffold
 import com.expressiveaether.app.ui.components.getDetailCardColor
 import com.expressiveaether.app.ui.components.GdacsIndividualAlertCard
+import com.expressiveaether.app.ui.components.SachetIndividualAlertCard
 import com.expressiveaether.app.ui.components.JmaIndividualWarningCard
 import com.expressiveaether.app.ui.components.NwsIndividualAlertCard
 import com.expressiveaether.app.ui.components.MeteoAlarmIndividualAlertCard
@@ -129,7 +130,12 @@ fun AlertDetailScreen(
         globalAlerts.filter { it.source == AlertSource.GDACS }.sortedBy { it.severity.ordinal }
     }
 
-    val hasAnyAlerts = sortedJmaList.isNotEmpty() || nwsAlerts.isNotEmpty() || meteoAlarmAlerts.isNotEmpty() || wmoAlerts.isNotEmpty() || gdacsAlerts.isNotEmpty()
+    // 6. インド気象・災害警報 (IMD / NDMA SACHET)
+    val sachetAlerts = remember(globalAlerts) {
+        globalAlerts.filter { it.source == AlertSource.SACHET }.sortedBy { it.severity.ordinal }
+    }
+
+    val hasAnyAlerts = sortedJmaList.isNotEmpty() || nwsAlerts.isNotEmpty() || meteoAlarmAlerts.isNotEmpty() || wmoAlerts.isNotEmpty() || gdacsAlerts.isNotEmpty() || sachetAlerts.isNotEmpty()
 
     DetailScaffold(
         title = screenTitle,
@@ -409,6 +415,37 @@ fun AlertDetailScreen(
 
                 gdacsAlerts.forEach { alert ->
                     GdacsIndividualAlertCard(
+                        alert = alert,
+                        language = language,
+                        initiallyExpanded = true,
+                        useMaterialYouColors = true
+                    )
+                }
+            }
+
+            // ================= 6. インド気象・災害警報 (IMD / NDMA SACHET) セクション =================
+            if (sachetAlerts.isNotEmpty()) {
+                val sachetSourceTitle = when (language) {
+                    AppLanguage.JAPANESE -> "インド気象・災害警報"
+                    AppLanguage.KOREAN -> "인도 기상·재난 경보"
+                    AppLanguage.ENGLISH -> "India Weather & Disaster Alerts"
+                    AppLanguage.SIMPLIFIED_CHINESE -> "印度气象灾害预警"
+                    AppLanguage.TRADITIONAL_CHINESE -> "印度氣象災害警報"
+                    AppLanguage.SPANISH -> "Alertas meteorológicas y de desastres de la India"
+                    AppLanguage.FRENCH -> "Alertes météo et catastrophes de l'Inde"
+                    AppLanguage.PORTUGUESE -> "Alertas meteorológicos e de desastres da Índia"
+                    AppLanguage.RUSSIAN -> "Оповещения о погоде и ЧС в Индии"
+                    AppLanguage.VIETNAMESE -> "Cảnh báo thời tiết & thiên tai Ấn Độ"
+                }
+                val sachetSourceBadge = "IMD / NDMA (SACHET)"
+
+                AlertSourceSectionHeader(
+                    title = sachetSourceTitle,
+                    sourceBadge = sachetSourceBadge
+                )
+
+                sachetAlerts.forEach { alert ->
+                    SachetIndividualAlertCard(
                         alert = alert,
                         language = language,
                         initiallyExpanded = true,
