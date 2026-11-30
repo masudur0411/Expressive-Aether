@@ -19,7 +19,6 @@ import android.util.Log
 import androidx.core.app.NotificationCompat
 import androidx.core.content.ContextCompat
 import com.expressiveaether.app.MainActivity
-import com.expressiveaether.app.ui.screens.RadarDetailActivity
 import com.expressiveaether.app.util.LocaleUtils
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineScope
@@ -530,7 +529,7 @@ object PrecipitationLiveNotificationManager {
             }
         }.trim()
 
-        val radarIntent = Intent(appContext, RadarDetailActivity::class.java).apply {
+        val radarIntent = Intent(appContext, MainActivity::class.java).apply {
             flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TOP
             putExtra("initial_layer_id", "hrpns")
             putExtra("city_name", cityName)

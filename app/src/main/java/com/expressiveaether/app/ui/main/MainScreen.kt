@@ -58,7 +58,6 @@ import com.expressiveaether.app.ui.components.BackgroundPreviewPill
 import com.expressiveaether.app.ui.components.BackgroundPreviewSettings
 import com.expressiveaether.app.ui.screens.SettingsActivity
 import com.expressiveaether.app.ui.screens.SettingsDataHolder
-import com.expressiveaether.app.ui.radar.RadarCardSection
 import com.expressiveaether.app.ui.radar.RadarTileHttpClient
 import com.expressiveaether.app.theme.ThemeMode
 import androidx.compose.ui.Alignment
@@ -787,8 +786,6 @@ fun MainScreen(
                                                     hazeState = backgroundHazeState,
                                                     isFrostedGlassEnabled = uiState.isFrostedGlassEnabled,
                                                     isTestOverride = uiState.precipitationNowcastOverride != null,
-                                                    onCardClick = onNavigateToRadarDetail,
-                                                    onRadarClick = onNavigateToRadarDetail,
                                                     onCycleTestMode = { viewModel.cyclePrecipitationDemoState() }
                                                 )
                                             }
@@ -829,24 +826,6 @@ fun MainScreen(
                                                 )
                                             }
 
-                                            // Radar Card Section
-                                            if (uiState.isHomeRadarVisible) {
-                                                val tabletCity = uiState.selectedCity
-                                                RadarCardSection(
-                                                    latitude = tabletCity.latitude,
-                                                    longitude = tabletCity.longitude,
-                                                    cityName = tabletCity.localizedName(uiState.language),
-                                                    country = tabletCity.country,
-                                                    atmosphere = atmosphere,
-                                                    onClick = onNavigateToRadarDetail,
-                                                    condition = condition,
-                                                    isFrostedGlassEnabled = uiState.isFrostedGlassEnabled,
-                                                    hazeState = backgroundHazeState,
-                                                    isColorful = uiState.isColorfulShapesEnabled,
-                                                    showSourceBadge = uiState.isRadarDebugSourceEnabled,
-                                                    showZoomBadge = uiState.isRadarDebugZoomEnabled
-                                                )
-                                            }
 
                                             // Bento Grid
                                             val visibleTabletBentoOrder = remember(uiState.bentoCardOrder, uiState.hiddenBentoCards) {
@@ -1169,8 +1148,6 @@ fun MainScreen(
                                     hazeState = backgroundHazeState,
                                     isFrostedGlassEnabled = uiState.isFrostedGlassEnabled,
                                     isTestOverride = uiState.precipitationNowcastOverride != null,
-                                    onCardClick = onNavigateToRadarDetail,
-                                    onRadarClick = onNavigateToRadarDetail,
                                     onCycleTestMode = { viewModel.cyclePrecipitationDemoState() }
                                 )
                             }
@@ -1211,24 +1188,6 @@ fun MainScreen(
                                 )
                             }
 
-                            // Precipitation Radar Box (JMA for Japan, RainViewer for Overseas)
-                            val currentCity = uiState.selectedCity
-                            if (uiState.isHomeRadarVisible) {
-                                RadarCardSection(
-                                    latitude = currentCity.latitude,
-                                    longitude = currentCity.longitude,
-                                    cityName = currentCity.localizedName(uiState.language),
-                                    country = currentCity.country,
-                                    atmosphere = atmosphere,
-                                    onClick = onNavigateToRadarDetail,
-                                    condition = condition,
-                                    isFrostedGlassEnabled = uiState.isFrostedGlassEnabled,
-                                    hazeState = backgroundHazeState,
-                                    isColorful = uiState.isColorfulShapesEnabled,
-                                    showSourceBadge = uiState.isRadarDebugSourceEnabled,
-                                    showZoomBadge = uiState.isRadarDebugZoomEnabled
-                                )
-                            }
 
                             // Panel 3 & 4: Weather Bento Grid with Material 3 Expressive Shapes & Reorderable Drag
                             val visiblePhoneBentoOrder = remember(uiState.bentoCardOrder, uiState.hiddenBentoCards) {

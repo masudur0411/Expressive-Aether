@@ -25,7 +25,6 @@ import com.expressiveaether.app.data.WindSpeedUnit
 import com.expressiveaether.app.data.local.LocationKeyNormalizer
 import com.expressiveaether.app.data.local.WeatherDatabase
 import com.expressiveaether.app.ui.components.WeatherIconHelper
-import com.expressiveaether.app.ui.screens.RadarDetailActivity
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -1561,7 +1560,7 @@ object WeatherWidgetUpdater {
         appWidgetId: Int,
         city: City
     ): PendingIntent {
-        val intent = Intent(context, RadarDetailActivity::class.java).apply {
+        val intent = Intent(context, MainActivity::class.java).apply {
             flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TOP
             putExtra("city_name", city.name)
             putExtra("extra_lat", city.latitude)

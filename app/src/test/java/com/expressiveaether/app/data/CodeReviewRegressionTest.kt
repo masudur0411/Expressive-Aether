@@ -1,7 +1,6 @@
 package com.expressiveaether.app.data
 
 import com.google.android.gms.maps.model.LatLng
-import com.expressiveaether.app.ui.radar.RadarDataHolder
 import org.json.JSONArray
 import org.json.JSONObject
 import org.junit.After
@@ -32,7 +31,6 @@ class CodeReviewRegressionTest {
     @After
     fun tearDown() {
         savedDefaultTimeZone?.let { TimeZone.setDefault(it) }
-        RadarDataHolder.clear()
     }
 
     // -------------------------------------------------------------------------
@@ -153,20 +151,6 @@ class CodeReviewRegressionTest {
         assertEquals(RainStatus.RAIN_APPROACHING, nowcast.status)
         assertEquals("14:25", nowcast.localizedTargetTimeLabel(AppLanguage.ENGLISH))
         assertTrue(nowcast.localizedHeadline(AppLanguage.ENGLISH).contains("14:25"))
-    }
-
-    // -------------------------------------------------------------------------
-    // 4. RadarDataHolder: 初期状態が空/NaN（東京フォールバック禁止）
-    // -------------------------------------------------------------------------
-
-    @Test
-    fun radarDataHolder_defaultAndClearedStateAreNotTokyo() {
-        RadarDataHolder.clear()
-        assertNull(RadarDataHolder.city)
-        assertEquals("", RadarDataHolder.cityName)
-        assertNull(RadarDataHolder.country)
-        assertTrue(RadarDataHolder.latitude.isNaN())
-        assertTrue(RadarDataHolder.longitude.isNaN())
     }
 
     // -------------------------------------------------------------------------

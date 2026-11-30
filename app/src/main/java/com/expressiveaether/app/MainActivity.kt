@@ -219,9 +219,6 @@ class MainActivity : ComponentActivity() {
       val level = com.expressiveaether.app.data.AlertLevel.fromLevel(levelInt)
       com.expressiveaether.app.data.KikikuruNotificationManager.sendTestNotification(this, level)
     }
-    if (intent.getBooleanExtra("open_radar", false)) {
-      startActivity(android.content.Intent(this, com.expressiveaether.app.ui.screens.RadarDetailActivity::class.java))
-    }
     if (intent.getBooleanExtra("open_settings", false)) {
       val section = intent.getStringExtra("settings_section") ?: com.expressiveaether.app.ui.screens.SettingsDataHolder.SECTION_ALL
       val settingsIntent = android.content.Intent(this, com.expressiveaether.app.ui.screens.SettingsActivity::class.java).apply {

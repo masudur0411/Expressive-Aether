@@ -20,7 +20,7 @@
         android:orientation="horizontal"
         android:padding="10dp">
 
-        <!-- Left: Material You Styled Live Rain Radar Map (Tapping opens RadarDetailActivity) -->
+        <!-- Left: Material You Styled Live Rain Radar Map (Tapping opens the app) -->
         <FrameLayout
             android:id="@+id/widget_radar_container"
             android:layout_width="0dp"

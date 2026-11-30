@@ -20,7 +20,6 @@ import com.expressiveaether.app.data.local.WeatherDatabase
 import com.expressiveaether.app.data.localizedName
 import com.expressiveaether.app.theme.ExpressiveWeatherTheme
 import com.expressiveaether.app.theme.ThemeMode
-import com.expressiveaether.app.ui.radar.RadarDataHolder
 
 /**
  * 風詳細専用の独立した Activity。
@@ -96,37 +95,7 @@ class WindDetailActivity : ComponentActivity() {
                         onBack = {
                             finish()
                         },
-                        onOpenWindMap = if (isWindRadarEnabled) {
-                            {
-                                RadarDataHolder.set(
-                                    city = city,
-                                    latitude = city.latitude,
-                                    longitude = city.longitude,
-                                    cityName = city.localizedName(language),
-                                    radarResponse = null,
-                                    language = language,
-                                    weatherAdaptiveThemeEnabled = weatherAdaptiveThemeEnabled,
-                                    themePreset = themePreset,
-                                    themeMode = themeMode,
-                                    country = city.country,
-                                    isDay = weatherData?.isDay ?: true,
-                                    isRadarDebugZoomEnabled = repo.getRadarDebugZoomEnabled(),
-                                    showAllJapanRadarLayers = repo.getShowAllJapanRadarLayers(),
-                                    weatherCondition = weatherData?.condition
-                                )
-                                val radarIntent = Intent(this@WindDetailActivity, RadarDetailActivity::class.java).apply {
-                                    putExtra("initial_layer_id", "wind")
-                                    putExtra(WeatherRepository.EXTRA_CITY_JSON, WeatherRepository.encodeCityJson(city))
-                                    putExtra("extra_lat", city.latitude)
-                                    putExtra("extra_lon", city.longitude)
-                                    putExtra("city_name", city.localizedName(language))
-                                    city.country.takeIf { it.isNotBlank() }?.let { putExtra("country", it) }
-                                }
-                                startActivity(radarIntent)
-                            }
-                        } else {
-                            null
-                        },
+                        onOpenWindMap = null,
                         modifier = Modifier.fillMaxSize()
                     )
                 }

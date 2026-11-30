@@ -111,37 +111,7 @@ class BentoDetailActivity : ComponentActivity() {
                                 themePreset = themePreset,
                                 themeMode = themeMode,
                                 onBack = { finish() },
-                                onOpenAqiMap = if (isAqiMapEnabled) {
-                                    {
-                                        com.expressiveaether.app.ui.radar.RadarDataHolder.set(
-                                            city = city,
-                                            latitude = city.latitude,
-                                            longitude = city.longitude,
-                                            cityName = city.localizedName(language),
-                                            radarResponse = null,
-                                            language = language,
-                                            weatherAdaptiveThemeEnabled = weatherAdaptiveThemeEnabled,
-                                            themePreset = themePreset,
-                                            themeMode = themeMode,
-                                            country = city.country,
-                                            isDay = weatherData?.isDay ?: true,
-                                            isRadarDebugZoomEnabled = repo.getRadarDebugZoomEnabled(),
-                                            showAllJapanRadarLayers = repo.getShowAllJapanRadarLayers(),
-                                            weatherCondition = weatherData?.condition
-                                        )
-                                        val radarIntent = android.content.Intent(this@BentoDetailActivity, RadarDetailActivity::class.java).apply {
-                                            putExtra("initial_layer_id", "aqi")
-                                            putExtra(WeatherRepository.EXTRA_CITY_JSON, WeatherRepository.encodeCityJson(city))
-                                            putExtra("extra_lat", city.latitude)
-                                            putExtra("extra_lon", city.longitude)
-                                            putExtra("city_name", city.localizedName(language))
-                                            city.country.takeIf { it.isNotBlank() }?.let { putExtra("country", it) }
-                                        }
-                                        startActivity(radarIntent)
-                                    }
-                                } else {
-                                    null
-                                }
+                                onOpenAqiMap = null
                             )
                         }
 

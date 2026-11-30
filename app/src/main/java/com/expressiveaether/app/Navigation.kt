@@ -29,8 +29,6 @@ import com.expressiveaether.app.ui.screens.TodayDetailScreen
 import com.expressiveaether.app.ui.screens.HourlyDetailActivity
 import com.expressiveaether.app.ui.screens.HourlyDetailDataHolder
 import com.expressiveaether.app.ui.screens.HourlyDetailScreen
-import com.expressiveaether.app.ui.screens.RadarDetailActivity
-import com.expressiveaether.app.ui.radar.RadarDataHolder
 import com.expressiveaether.app.ui.screens.BentoDetailActivity
 import com.expressiveaether.app.ui.screens.BentoDetailDataHolder
 
@@ -176,32 +174,7 @@ fun MainNavigation(
               }
               context.startActivity(intent)
             },
-            onNavigateToRadarDetail = {
-              val currentCity = uiState.selectedCity
-              RadarDataHolder.set(
-                city = currentCity,
-                latitude = currentCity.latitude,
-                longitude = currentCity.longitude,
-                cityName = currentCity.localizedName(uiState.language),
-                country = currentCity.country,
-                radarResponse = null,
-                language = uiState.language,
-                weatherAdaptiveThemeEnabled = uiState.weatherAdaptiveThemeEnabled,
-                themePreset = uiState.themePreset,
-                themeMode = uiState.themeMode,
-                isDay = uiState.weatherData?.isDay ?: true,
-                isRadarDebugZoomEnabled = uiState.isRadarDebugZoomEnabled,
-                showAllJapanRadarLayers = uiState.showAllJapanRadarLayers,
-                weatherCondition = uiState.weatherData?.condition
-              )
-              val intent = Intent(context, RadarDetailActivity::class.java).apply {
-                putExtra(WeatherRepository.EXTRA_CITY_JSON, WeatherRepository.encodeCityJson(currentCity))
-                putExtra("extra_lat", currentCity.latitude)
-                putExtra("extra_lon", currentCity.longitude)
-                putExtra("city_name", currentCity.localizedName(uiState.language))
-              }
-              context.startActivity(intent)
-            },
+            onNavigateToRadarDetail = {},
             onNavigateToBentoDetail = { card ->
               val currentCity = uiState.selectedCity
               BentoDetailDataHolder.set(

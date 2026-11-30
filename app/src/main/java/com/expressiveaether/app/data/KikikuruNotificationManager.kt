@@ -22,7 +22,7 @@ import androidx.core.content.ContextCompat
 import androidx.graphics.shapes.toPath
 import androidx.graphics.shapes.transformed
 import com.expressiveaether.app.MainActivity
-import com.expressiveaether.app.ui.screens.RadarDetailActivity
+import com.expressiveaether.app.MainActivity
 import com.expressiveaether.app.util.LocaleUtils
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.encodeToString
@@ -485,7 +485,7 @@ object KikikuruNotificationManager {
         val targetLayerId = primaryDetail.disasterType.radarLayerId
 
         val lastResolvedCity = WeatherRepository.getLastResolvedLocationCity(appContext)
-        val clickIntent = Intent(appContext, RadarDetailActivity::class.java).apply {
+        val clickIntent = Intent(appContext, MainActivity::class.java).apply {
             flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TOP or Intent.FLAG_ACTIVITY_SINGLE_TOP
             putExtra("initial_layer_id", targetLayerId)
             putExtra("city_name", targetCity)
