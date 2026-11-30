@@ -69,7 +69,7 @@ enum class AppLanguage(val code: String, val displayName: String) {
                 (code.startsWith("pt", ignoreCase = true) && it == PORTUGUESE) ||
                 (code.startsWith("ru", ignoreCase = true) && it == RUSSIAN) ||
                 (code.startsWith("vi", ignoreCase = true) && it == VIETNAMESE)
-            } ?: JAPANESE
+            } ?: ENGLISH
         }
     }
 }
