@@ -137,10 +137,10 @@ class PrecipitationLiveLocationFollowTest {
     }
 
     @Test
-    fun testFallbackCurrentCityAvoidsTokyoWhenRealLocationOrSelectionExists() {
+    fun testFallbackCurrentCityAvoidsDefaultWhenRealLocationOrSelectionExists() {
         val repo = WeatherRepository()
         assertNull(repo.resolveFallbackCurrentCityOrNull())
-        assertEquals("東京", repo.resolveFallbackCurrentCity().name)
+        assertEquals("पाकुड़", repo.resolveFallbackCurrentCity().name)
 
         // 手動選択都市（デフォルト以外）がある場合は東京に落ちない
         val osaka = City(

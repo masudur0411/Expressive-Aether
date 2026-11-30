@@ -68,11 +68,11 @@ class MainScreenViewModelTest {
     }
 
     @Test
-    fun defaultCity_isTokyo() {
+    fun defaultCity_isPakur() {
         val defaultCity = repository.defaultCity
         assertNotNull(defaultCity)
-        assertEquals("東京", defaultCity.name)
-        assertEquals("日本", defaultCity.country)
+        assertEquals("पाकुड़", defaultCity.name)
+        assertEquals("भारत", defaultCity.country)
     }
 
     @Test
