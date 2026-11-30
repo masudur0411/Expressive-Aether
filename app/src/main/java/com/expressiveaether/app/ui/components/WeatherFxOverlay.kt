@@ -64,23 +64,34 @@ fun WeatherFxHost(content: @Composable () -> Unit) {
             shakeY = 0f
             return@LaunchedEffect
         }
+        var last = 0L
         while (true) {
             withFrameMillis { frame ->
-                val t = frame / 1000.0
-                shakeX = (sin(t * 7.3) * 0.6 + sin(t * 13.7) * 0.4).toFloat() * shakeAmpPx
-                shakeY = (cos(t * 6.1) * 0.5 + sin(t * 11.3) * 0.3).toFloat() * shakeAmpPx * 0.6f
+                // Shake updates are capped at ~30 fps — enough for a gentle
+                // wobble, and much cheaper on low-end GPUs.
+                if (frame - last >= FX_FRAME_INTERVAL_MS) {
+                    last = frame
+                    val t = frame / 1000.0
+                    shakeX = (sin(t * 7.3) * 0.6 + sin(t * 13.7) * 0.4).toFloat() * shakeAmpPx
+                    shakeY = (cos(t * 6.1) * 0.5 + sin(t * 11.3) * 0.3).toFloat() * shakeAmpPx * 0.6f
+                }
             }
         }
     }
 
-    Box(
-        modifier = Modifier
+    // The full-screen graphics layer only exists while the wind is actually
+    // strong enough to shake — otherwise the app renders with zero FX cost.
+    val hostModifier = if (shakeAmpPx > 0f) {
+        Modifier
             .fillMaxSize()
             .graphicsLayer {
                 translationX = shakeX
                 translationY = shakeY
             }
-    ) {
+    } else {
+        Modifier.fillMaxSize()
+    }
+    Box(modifier = hostModifier) {
         content()
         WeatherFxOverlay(weather = weather, modifier = Modifier.fillMaxSize())
     }
@@ -116,6 +127,31 @@ fun WeatherFxOverlay(weather: WeatherData?, modifier: Modifier = Modifier) {
 }
 
 // ---------------------------------------------------------------------------
+// Shared FX clock: every animated effect below is capped at ~30 fps.
+// The effects stay smooth to the eye, but on 60/90/120 Hz screens (and on
+// low-end devices) they cost a fraction of a full-refresh animation.
+// ---------------------------------------------------------------------------
+
+private const val FX_FRAME_INTERVAL_MS = 33L
+
+@Composable
+private fun rememberFxFrameTime(): Long {
+    var frameTime by remember { mutableLongStateOf(0L) }
+    LaunchedEffect(Unit) {
+        var last = 0L
+        while (true) {
+            withFrameMillis { ms ->
+                if (ms - last >= FX_FRAME_INTERVAL_MS) {
+                    last = ms
+                    frameTime = ms
+                }
+            }
+        }
+    }
+    return frameTime
+}
+
+// ---------------------------------------------------------------------------
 // Rain: falling streaks + droplets sliding down the "wet glass"
 // ---------------------------------------------------------------------------
 
@@ -124,15 +160,19 @@ private class GlassDrop(val x: Float, val speed: Float, val phase: Float, val ra
 
 @Composable
 private fun RainFx(intensity: Float, modifier: Modifier = Modifier) {
-    var frameTime by remember { mutableLongStateOf(0L) }
-    LaunchedEffect(Unit) {
-        while (true) {
-            withFrameMillis { frameTime = it }
-        }
+    val frameTime = rememberFxFrameTime()
+    val sheenBrush = remember {
+        Brush.verticalGradient(
+            colors = listOf(
+                Color.White.copy(alpha = 0.05f),
+                Color.White.copy(alpha = 0.01f),
+                Color.White.copy(alpha = 0.04f)
+            )
+        )
     }
     val streaks = remember {
         val rnd = Random(1234)
-        List(70) {
+        List(44) {
             RainDrop(
                 x = rnd.nextFloat(),
                 speed = rnd.nextFloat() * 0.5f + 0.75f,
@@ -143,7 +183,7 @@ private fun RainFx(intensity: Float, modifier: Modifier = Modifier) {
     }
     val glassDrops = remember {
         val rnd = Random(987)
-        List(22) {
+        List(12) {
             GlassDrop(
                 x = rnd.nextFloat(),
                 speed = rnd.nextFloat() * 0.02f + 0.008f,
@@ -157,15 +197,7 @@ private fun RainFx(intensity: Float, modifier: Modifier = Modifier) {
         val h = size.height
         val t = frameTime / 1000f
         // wet sheen
-        drawRect(
-            brush = Brush.verticalGradient(
-                colors = listOf(
-                    Color.White.copy(alpha = 0.05f),
-                    Color.White.copy(alpha = 0.01f),
-                    Color.White.copy(alpha = 0.04f)
-                )
-            )
-        )
+        drawRect(brush = sheenBrush)
         // falling streaks (slight slant)
         val slant = w * 0.008f
         streaks.forEach { d ->
@@ -238,15 +270,10 @@ private class SnowFlake(val x: Float, val speed: Float, val phase: Float, val ra
 
 @Composable
 private fun SnowFx(modifier: Modifier = Modifier) {
-    var frameTime by remember { mutableLongStateOf(0L) }
-    LaunchedEffect(Unit) {
-        while (true) {
-            withFrameMillis { frameTime = it }
-        }
-    }
+    val frameTime = rememberFxFrameTime()
     val flakes = remember {
         val rnd = Random(555)
-        List(55) {
+        List(36) {
             SnowFlake(
                 x = rnd.nextFloat(),
                 speed = rnd.nextFloat() * 0.03f + 0.02f,
@@ -351,20 +378,17 @@ private fun FrostFx(modifier: Modifier = Modifier) {
 
 @Composable
 private fun HeatFx(modifier: Modifier = Modifier) {
-    var frameTime by remember { mutableLongStateOf(0L) }
-    LaunchedEffect(Unit) {
-        while (true) {
-            withFrameMillis { frameTime = it }
-        }
-    }
+    val frameTime = rememberFxFrameTime()
+    val ribbonPaths = remember { List(4) { Path() } }
     Box(modifier = modifier.background(Color(0xFFFF8A3D).copy(alpha = 0.05f)))
     Canvas(modifier = modifier) {
         val w = size.width
         val h = size.height
         val t = frameTime / 1000f
-        for (k in 0 until 5) {
+        for (k in 0 until 4) {
             val baseY = h - ((t * 26f + k * (h / 4.2f)) % (h * 1.15f))
-            val path = Path()
+            val path = ribbonPaths[k]
+            path.reset()
             var x = 0f
             path.moveTo(0f, baseY)
             while (x <= w) {
