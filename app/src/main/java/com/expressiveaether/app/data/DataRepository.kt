@@ -437,6 +437,13 @@ class WeatherRepository(
         notifySettingsChanged()
     }
 
+    fun isAmbientSoundEnabled(): Boolean = getPrefBoolean("ambient_sound_enabled", false)
+
+    fun setAmbientSoundEnabled(enabled: Boolean) {
+        putPrefBoolean("ambient_sound_enabled", enabled)
+        notifySettingsChanged()
+    }
+
     fun getThemePreset(): ThemePreset {
         val savedId = getPrefString("theme_preset", null)
         if (savedId != null) {

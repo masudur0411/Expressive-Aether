@@ -6,6 +6,8 @@ import com.expressiveaether.app.data.*
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.distinctUntilChanged
+import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.update
 import android.location.Location
 import kotlinx.coroutines.launch
@@ -131,6 +133,17 @@ class MainScreenViewModel(
     private var lastLocationRefreshAtMillis: Long = 0L
 
     init {
+        // Ambient weather sounds: whenever the displayed weather changes,
+        // keep the background sound in sync with it.
+        viewModelScope.launch {
+            _uiState.map { it.weatherData }.distinctUntilChanged().collect { weather ->
+                if (weather != null) {
+                    repository.context?.let { ctx ->
+                        com.expressiveaether.app.data.AmbientSoundManager.sync(ctx, weather)
+                    }
+                }
+            }
+        }
         observeWeatherForCity(_uiState.value.selectedCity)
         refreshCurrentLocation()
         observeSavedCities()

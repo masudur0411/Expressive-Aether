@@ -106,6 +106,7 @@ fun SettingsScreen(
     isRadarDebugSourceEnabled: Boolean = true,
     isShowAllJapanRadarLayersEnabled: Boolean = false,
     isWindRadarEnabled: Boolean = true,
+    isAmbientSoundEnabled: Boolean = false,
     isAqiMapEnabled: Boolean = true,
     isAiWeatherSummaryEnabled: Boolean = false,
     isLiveAlertNotificationEnabled: Boolean = true,
@@ -138,6 +139,7 @@ fun SettingsScreen(
     onToggleRadarDebugSource: (Boolean) -> Unit = {},
     onToggleShowAllJapanRadarLayers: (Boolean) -> Unit = {},
     onToggleWindRadar: (Boolean) -> Unit = {},
+    onToggleAmbientSound: (Boolean) -> Unit = {},
     onToggleAqiMap: (Boolean) -> Unit = {},
     onToggleAiWeatherSummary: (Boolean) -> Unit = {},
     onToggleLiveAlertNotification: (Boolean) -> Unit = {},
@@ -656,9 +658,11 @@ fun SettingsScreen(
                     weather = weather,
                     language = currentLang,
                     isWindRadarEnabled = isWindRadarEnabled,
+                    isAmbientSoundEnabled = isAmbientSoundEnabled,
                     isAqiMapEnabled = isAqiMapEnabled,
                     isAiWeatherSummaryEnabled = isAiWeatherSummaryEnabled,
                     onToggleWindRadar = onToggleWindRadar,
+                    onToggleAmbientSound = onToggleAmbientSound,
                     onToggleAqiMap = onToggleAqiMap,
                     onToggleAiWeatherSummary = onToggleAiWeatherSummary,
                     onBack = onBackSubPage,
@@ -5383,9 +5387,11 @@ fun ExperimentalFeaturesScreen(
     weather: WeatherData?,
     language: AppLanguage,
     isWindRadarEnabled: Boolean,
+    isAmbientSoundEnabled: Boolean,
     isAqiMapEnabled: Boolean,
     isAiWeatherSummaryEnabled: Boolean,
     onToggleWindRadar: (Boolean) -> Unit,
+    onToggleAmbientSound: (Boolean) -> Unit,
     onToggleAqiMap: (Boolean) -> Unit,
     onToggleAiWeatherSummary: (Boolean) -> Unit,
     onBack: () -> Unit,
@@ -5610,6 +5616,52 @@ fun ExperimentalFeaturesScreen(
                     val next = !isWindRadarEnabled
                     expressHaptics.toggle(next)
                     onToggleWindRadar(next)
+                }
+            )
+
+            // 3b. 天気サウンド (Expressive Aether: ambient weather sounds)
+            Android15SettingsCard(
+                title = when (language) {
+                    AppLanguage.JAPANESE -> "天気サウンド"
+                    AppLanguage.KOREAN -> "날씨 사운드"
+                    AppLanguage.SIMPLIFIED_CHINESE -> "天气音效"
+                    AppLanguage.TRADITIONAL_CHINESE -> "天氣音效"
+                    AppLanguage.ENGLISH -> "Weather Sounds"
+                    AppLanguage.SPANISH -> "Sonidos del clima"
+                    AppLanguage.FRENCH -> "Sons météo"
+                    AppLanguage.PORTUGUESE -> "Sons do clima"
+                    AppLanguage.RUSSIAN -> "Звуки погоды"
+                    AppLanguage.VIETNAMESE -> "Âm thanh thời tiết"
+                },
+                subtitle = when (language) {
+                    AppLanguage.JAPANESE -> "現在の天気に合った音（雨・雷・風・雪・熱風）をバックグラウンドでも再生"
+                    AppLanguage.KOREAN -> "현재 날씨에 맞는 소리(비·천둥·바람·눈·열풍)를 백그라운드에서도 재생"
+                    AppLanguage.SIMPLIFIED_CHINESE -> "播放与当前天气相符的声音（雨、雷、风、雪、热风），后台也可播放"
+                    AppLanguage.TRADITIONAL_CHINESE -> "播放與當前天氣相符的聲音（雨、雷、風、雪、熱風），背景也可播放"
+                    AppLanguage.ENGLISH -> "Play the sound of the current weather — rain, thunder, wind, snow, hot wind — even in the background"
+                    AppLanguage.SPANISH -> "Reproduce el sonido del clima actual (lluvia, truenos, viento, nieve, viento caliente) incluso en segundo plano"
+                    AppLanguage.FRENCH -> "Joue le son de la météo actuelle (pluie, tonnerre, vent, neige, vent chaud) même en arrière-plan"
+                    AppLanguage.PORTUGUESE -> "Toca o som do clima atual (chuva, trovão, vento, neve, vento quente) mesmo em segundo plano"
+                    AppLanguage.RUSSIAN -> "Воспроизводит звук текущей погоды (дождь, гром, ветер, снег, горячий ветер) даже в фоне"
+                    AppLanguage.VIETNAMESE -> "Phát âm thanh của thời tiết hiện tại (mưa, sấm, gió, tuyết, gió nóng) ngay cả khi chạy nền"
+                },
+                icon = Icons.Rounded.VolumeUp,
+                iconBackgroundColor = colorScheme.primaryContainer,
+                iconTintColor = colorScheme.onPrimaryContainer,
+                position = ConnectedCardPosition.Middle,
+                trailing = {
+                    Switch(
+                        checked = isAmbientSoundEnabled,
+                        onCheckedChange = { enabled ->
+                            expressHaptics.toggle(enabled)
+                            onToggleAmbientSound(enabled)
+                        }
+                    )
+                },
+                onClick = {
+                    val next = !isAmbientSoundEnabled
+                    expressHaptics.toggle(next)
+                    onToggleAmbientSound(next)
                 }
             )
 

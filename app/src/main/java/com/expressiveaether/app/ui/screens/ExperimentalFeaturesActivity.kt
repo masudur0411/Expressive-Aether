@@ -48,6 +48,7 @@ class ExperimentalFeaturesActivity : ComponentActivity() {
             val accentColorMode = remember(settingsVersion) { repo.getAccentColorMode() }
             val frostedGlassOpacity = remember(settingsVersion) { repo.getFrostedGlassOpacity() }
             val isWindRadarEnabled = remember(settingsVersion) { repo.getWindRadarEnabled() }
+            val isAmbientSoundEnabled = remember(settingsVersion) { repo.isAmbientSoundEnabled() }
             val isAqiMapEnabled = remember(settingsVersion) { repo.getAqiMapEnabled() }
             val isAiWeatherSummaryEnabled = remember(settingsVersion) { repo.getAiWeatherSummaryEnabled() }
 
@@ -78,9 +79,16 @@ class ExperimentalFeaturesActivity : ComponentActivity() {
                         weather = initialWeather,
                         language = language,
                         isWindRadarEnabled = isWindRadarEnabled,
+                        isAmbientSoundEnabled = isAmbientSoundEnabled,
                         isAqiMapEnabled = isAqiMapEnabled,
                         isAiWeatherSummaryEnabled = isAiWeatherSummaryEnabled,
                         onToggleWindRadar = { repo.setWindRadarEnabled(it) },
+                        onToggleAmbientSound = { enabled ->
+                            repo.setAmbientSoundEnabled(enabled)
+                            com.expressiveaether.app.data.AmbientSoundManager.setEnabled(
+                                this@ExperimentalFeaturesActivity, enabled
+                            )
+                        },
                         onToggleAqiMap = { repo.setAqiMapEnabled(it) },
                         onToggleAiWeatherSummary = { repo.setAiWeatherSummaryEnabled(it) },
                         onBack = { finish() },

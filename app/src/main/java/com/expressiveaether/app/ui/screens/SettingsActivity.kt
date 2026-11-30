@@ -110,6 +110,7 @@ class SettingsActivity : ComponentActivity() {
             val isRadarDebugSourceEnabled = remember(settingsVersion) { repo.getRadarDebugSourceEnabled() }
             val isShowAllJapanRadarLayersEnabled = remember(settingsVersion) { repo.getShowAllJapanRadarLayers() }
             val isWindRadarEnabled = remember(settingsVersion) { repo.getWindRadarEnabled() }
+            val isAmbientSoundEnabled = remember(settingsVersion) { repo.isAmbientSoundEnabled() }
             val isAqiMapEnabled = remember(settingsVersion) { repo.getAqiMapEnabled() }
             val isAiWeatherSummaryEnabled = remember(settingsVersion) { repo.getAiWeatherSummaryEnabled() }
             val isLiveAlertNotificationEnabled = remember(settingsVersion) { repo.isLiveAlertNotificationEnabled() }
@@ -148,6 +149,7 @@ class SettingsActivity : ComponentActivity() {
                 isRadarDebugSourceEnabled = isRadarDebugSourceEnabled,
                 isShowAllJapanRadarLayersEnabled = isShowAllJapanRadarLayersEnabled,
                 isWindRadarEnabled = isWindRadarEnabled,
+                isAmbientSoundEnabled = isAmbientSoundEnabled,
                 isAqiMapEnabled = isAqiMapEnabled,
                 isAiWeatherSummaryEnabled = isAiWeatherSummaryEnabled,
                 isLiveAlertNotificationEnabled = isLiveAlertNotificationEnabled,
@@ -219,6 +221,12 @@ class SettingsActivity : ComponentActivity() {
                 },
                 onToggleWindRadar = {
                     repo.setWindRadarEnabled(it)
+                },
+                onToggleAmbientSound = { enabled ->
+                    repo.setAmbientSoundEnabled(enabled)
+                    com.expressiveaether.app.data.AmbientSoundManager.setEnabled(
+                        this@SettingsActivity, enabled
+                    )
                 },
                 onToggleAqiMap = {
                     repo.setAqiMapEnabled(it)
