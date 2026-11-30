@@ -46,7 +46,7 @@ All notable changes to **Expressive Weather** will be documented in this file.
 ## [0.1.0] - 2026-11-23 (Pre-release)
 
 ### Added
-- Split Gradle builds into `play` (Google Play Store) and `github` (GitHub Releases / self-build) product flavors under unified Application ID `io.github.nemynew.expressiveweather`.
+- Split Gradle builds into `play` (Google Play Store) and `github` (GitHub Releases / self-build) product flavors under unified Application ID `com.expressiveaether.app`.
 - Added in-app **Background Location Prominent Disclosure** dialog prior to opening Android location settings.
 - Added bilingual **Privacy Policy** (`PRIVACY_POLICY.md`) and in-app Privacy Policy dialog in Settings and Setup screens.
 - Added `THIRD_PARTY_NOTICES.md` and in-app third-party OSS/font/icon license notices (Google Sans Flex OFL 1.1, Fluent System Icons MIT, AndroidX, OkHttp, Haze, Google Maps SDK).
@@ -59,7 +59,7 @@ All notable changes to **Expressive Weather** will be documented in this file.
 
 ### Changed
 - Relicensed project from GPL-3.0 to **Apache License 2.0** to resolve licensing compatibility with Google Play Services Maps SDK.
-- Migrated package name, namespace, and Room schemas from `com.example.expressiveweather` to `io.github.nemynew.expressiveweather`.
+- Migrated package name, namespace, and Room schemas from `com.example.expressiveweather` to `com.expressiveaether.app`.
 - Kept localized short launcher app labels (`Weather` / `天気` / `天气` / `天氣`) across all locales.
 - Updated initial setup screen to adapt to light (daytime clear sky) and dark (starry night sky) themes with a dedicated circular app icon and high-contrast morphing Material 3 shapes.
 - Placed General Settings first across both phone settings sheet and tablet two-pane settings.

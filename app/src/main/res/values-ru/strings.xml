@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">Погода</string>
+    <string name="app_name">Expressive Aether</string>
     <string name="widget_name_compact">Погода (Компактный)</string>
     <string name="widget_desc_compact">Текущая погода, температура и максимум/минимум в компактной плитке.</string>
     <string name="widget_name_medium">Погода и по часам (Средний)</string>

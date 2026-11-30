@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">El tiempo</string>
+    <string name="app_name">Expressive Aether</string>
     <string name="widget_name_compact">El tiempo (Compacto)</string>
     <string name="widget_desc_compact">Tiempo actual, temperatura y máximas/mínimas en una tarjeta compacta.</string>
     <string name="widget_name_medium">El tiempo y por horas (Mediano)</string>

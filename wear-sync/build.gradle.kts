@@ -4,7 +4,7 @@ plugins {
 }
 
 android {
-    namespace = "io.github.nemynew.expressiveweather.wearsync"
+    namespace = "com.expressiveaether.app.wearsync"
     compileSdk = 36
 
     defaultConfig {

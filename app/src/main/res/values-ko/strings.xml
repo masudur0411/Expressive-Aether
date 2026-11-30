@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">날씨</string>
+    <string name="app_name">Expressive Aether</string>
     <string name="widget_name_compact">날씨 (컴팩트)</string>
     <string name="widget_desc_compact">현재 날씨, 기온, 최고/최저 기온을 깔끔하게 표시합니다.</string>
     <string name="widget_name_medium">날씨 및 시간별 예보 (중)</string>

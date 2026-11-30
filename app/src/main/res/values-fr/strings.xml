@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">Météo</string>
+    <string name="app_name">Expressive Aether</string>
     <string name="widget_name_compact">Météo (Compact)</string>
     <string name="widget_desc_compact">Météo actuelle, température et min/max dans une vignette compacte.</string>
     <string name="widget_name_medium">Météo et heure par heure (Moyen)</string>

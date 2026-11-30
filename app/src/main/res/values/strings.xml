@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">Weather</string>
+    <string name="app_name">Expressive Aether</string>
     <string name="widget_name_compact">Weather (Compact)</string>
     <string name="widget_desc_compact">Current weather, temperature, and high/low in a clean compact tile.</string>
     <string name="widget_name_medium">Weather &amp; Hourly (Medium)</string>

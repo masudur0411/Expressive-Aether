@@ -7,11 +7,11 @@
 -keepclasseswithmembers class kotlinx.serialization.json.** {
     kotlinx.serialization.KSerializer serializer(...);
 }
--keep,includedescriptorclasses class io.github.nemynew.expressiveweather.**$$serializer { *; }
--keepclassmembers class io.github.nemynew.expressiveweather.** {
+-keep,includedescriptorclasses class com.expressiveaether.app.**$$serializer { *; }
+-keepclassmembers class com.expressiveaether.app.** {
     *** Companion;
 }
--keepclasseswithmembers class io.github.nemynew.expressiveweather.** {
+-keepclasseswithmembers class com.expressiveaether.app.** {
     kotlinx.serialization.KSerializer serializer(...);
 }
 
@@ -70,11 +70,11 @@
 }
 
 # Keep enum names used with valueOf() / .name for SharedPreferences persistence and Intent extras
--keep enum io.github.nemynew.expressiveweather.ui.components.BentoCardType { *; }
--keep enum io.github.nemynew.expressiveweather.data.TemperatureUnit { *; }
--keep enum io.github.nemynew.expressiveweather.data.WindSpeedUnit { *; }
--keep enum io.github.nemynew.expressiveweather.data.AlertSource { *; }
--keep enum io.github.nemynew.expressiveweather.data.RainStatus { *; }
+-keep enum com.expressiveaether.app.ui.components.BentoCardType { *; }
+-keep enum com.expressiveaether.app.data.TemperatureUnit { *; }
+-keep enum com.expressiveaether.app.data.WindSpeedUnit { *; }
+-keep enum com.expressiveaether.app.data.AlertSource { *; }
+-keep enum com.expressiveaether.app.data.RainStatus { *; }
 
 # Keep AndroidX NotificationCompat promoted notification reflection targets
 -keepclassmembers class androidx.core.app.NotificationCompat$Builder {
@@ -86,9 +86,9 @@
 # Shizuku API / Provider / AIDL / UserService — prevent R8 Full Mode from stripping AIDL stubs & binder callbacks
 -keep class rikka.shizuku.** { *; }
 -keep class moe.shizuku.** { *; }
--keep class io.github.nemynew.expressiveweather.ui.rear.ShizukuRearUserService { *; }
--keep class io.github.nemynew.expressiveweather.ui.rear.IShizukuRearService { *; }
--keep class io.github.nemynew.expressiveweather.ui.rear.IShizukuRearService$** { *; }
+-keep class com.expressiveaether.app.ui.rear.ShizukuRearUserService { *; }
+-keep class com.expressiveaether.app.ui.rear.IShizukuRearService { *; }
+-keep class com.expressiveaether.app.ui.rear.IShizukuRearService$** { *; }
 -dontwarn rikka.shizuku.**
 -dontwarn moe.shizuku.**
 

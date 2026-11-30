@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">天気</string>
+    <string name="app_name">Expressive Aether</string>
     <string name="widget_name_compact">天気 (コンパクト)</string>
     <string name="widget_desc_compact">現在の天気・気温・最高/最低気温をシンプルにコンパクト表示します。</string>
     <string name="widget_name_medium">天気 ＆ 時間別予報 (中)</string>

@@ -41,7 +41,7 @@ MAPS_API_KEY=YOUR_GOOGLE_MAPS_API_KEY
 CI/CD 環境では環境変数 `MAPS_API_KEY` として渡すことも可能です。
 
 > **セキュリティの推奨設定**: Google Cloud Console の **「API とサービス → 認証情報」** で、API キーに以下の制限を設定してください。
-> - **アプリケーションの制限**: Android アプリ（パッケージ名 `io.github.nemynew.expressiveweather` ＋ 使用するデバッグ鍵／リリース鍵／Play アプリ署名鍵の SHA-1 フィンガープリント）
+> - **アプリケーションの制限**: Android アプリ（パッケージ名 `com.expressiveaether.app` ＋ 使用するデバッグ鍵／リリース鍵／Play アプリ署名鍵の SHA-1 フィンガープリント）
 > - **API の制限**: **Maps SDK for Android** のみ
 
 ---

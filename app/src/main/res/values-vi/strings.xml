@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">Thời tiết</string>
+    <string name="app_name">Expressive Aether</string>
     <string name="widget_name_compact">Thời tiết (Nhỏ gọn)</string>
     <string name="widget_desc_compact">Hiển thị gọn gàng thời tiết hiện tại, nhiệt độ và mức cao/thấp.</string>
     <string name="widget_name_medium">Thời tiết &amp; Theo giờ (Vừa)</string>

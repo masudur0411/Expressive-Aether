@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">天气</string>
+    <string name="app_name">Expressive Aether</string>
     <string name="widget_name_compact">天气（紧凑）</string>
     <string name="widget_desc_compact">紧凑展示当前天气、温度与高低温。</string>
     <string name="widget_name_medium">天气与逐小时预报（中）</string>

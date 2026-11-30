@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">Clima</string>
+    <string name="app_name">Expressive Aether</string>
     <string name="widget_name_compact">Clima (Compacto)</string>
     <string name="widget_desc_compact">Clima atual, temperatura e máxima/mínima em um bloco compacto.</string>
     <string name="widget_name_medium">Clima e por hora (Médio)</string>

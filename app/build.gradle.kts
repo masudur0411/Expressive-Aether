@@ -77,10 +77,10 @@ if (requireReleaseConfig) {
 }
 
 android {
-    namespace = "io.github.nemynew.expressiveweather"
+    namespace = "com.expressiveaether.app"
     compileSdk = 36
     defaultConfig {
-        applicationId = "io.github.nemynew.expressiveweather"
+        applicationId = "com.expressiveaether.app"
         minSdk = 24
         targetSdk = 36
         versionCode = appVersionCode
@@ -114,7 +114,7 @@ android {
         create("github") {
             dimension = "distribution"
             buildConfigField("boolean", "IS_PLAY_DISTRIBUTION", "false")
-            buildConfigField("boolean", "ENABLE_EXTERNAL_DONATION_LINKS", "true")
+            buildConfigField("boolean", "ENABLE_EXTERNAL_DONATION_LINKS", "false")
             buildConfigField("boolean", "ALLOW_BATTERY_OPTIMIZATION_REQUEST_DIALOG", "true")
             buildConfigField("boolean", "ENABLE_SHIZUKU_REAR_PERSISTENCE", "true")
         }
