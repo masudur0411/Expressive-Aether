@@ -55,16 +55,17 @@ object SachetAlertRepository {
         val areaCoveredKm2: Double
     )
 
-    /** True when the city is in India (country label or bounding box). */
+    /** True when the city is in India, decided by its country label only.
+     *  A blank label returns false: the old bounding-box fallback also covers
+     *  Bangladesh, Nepal, Bhutan and eastern Pakistan, which would wrongly
+     *  enable India-only alerts there. */
     fun isIndia(city: City): Boolean {
         val country = city.country.trim().lowercase(Locale.ROOT)
-        if (country.isNotBlank()) {
-            return country.contains("india") || country.contains("भारत") ||
-                country.contains("ভারত") || country.contains("インド") ||
-                country.contains("inde") || country.contains("índia") ||
-                country.contains("india") || country == "in" || country == "ind"
-        }
-        return city.latitude in 6.0..36.0 && city.longitude in 67.0..98.0
+        if (country.isBlank()) return false
+        return country.contains("india") || country.contains("भारत") ||
+            country.contains("ভারত") || country.contains("インド") ||
+            country.contains("inde") || country.contains("índia") ||
+            country == "in" || country == "ind"
     }
 
     suspend fun fetchAlertsForCity(city: City, forceFresh: Boolean = false): List<GlobalAlertItem> =
@@ -189,6 +190,15 @@ object SachetAlertRepository {
         return list
     }
 
+    /** True when [phrase] appears in [text] as a whole word/phrase, not as a
+     *  substring of a longer word — so "puri" does not match "purulia" and
+     *  "kota" does not match "kottayam". Both inputs are already lowercased. */
+    private fun containsWholePhrase(text: String, phrase: String): Boolean {
+        if (phrase.isBlank() || text.isBlank()) return false
+        val pattern = Regex("(?<![a-z])" + Regex.escape(phrase) + "(?![a-z])")
+        return pattern.containsMatchIn(text)
+    }
+
     /**
      * An alert affects the city when the alert's area text names the city, or
      * when the city lies within the alert's covered area (approximated as a
@@ -199,7 +209,7 @@ object SachetAlertRepository {
         val cityNames = listOf(city.nameEn, city.name)
             .map { it.trim().lowercase(Locale.ROOT) }
             .filter { it.length >= 3 }
-        if (cityNames.any { areaLower.contains(it) }) return true
+        if (cityNames.any { containsWholePhrase(areaLower, it) }) return true
 
         if (alert.centroidLat.isFinite() && alert.centroidLon.isFinite() && alert.areaCoveredKm2 > 0.0) {
             val radiusKm = sqrt(alert.areaCoveredKm2 / Math.PI)
