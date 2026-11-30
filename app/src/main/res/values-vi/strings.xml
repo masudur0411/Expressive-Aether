@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Thời tiết</string>
+    <string name="widget_name_compact">Thời tiết (Nhỏ gọn)</string>
+    <string name="widget_desc_compact">Hiển thị gọn gàng thời tiết hiện tại, nhiệt độ và mức cao/thấp.</string>
+    <string name="widget_name_medium">Thời tiết &amp; Theo giờ (Vừa)</string>
+    <string name="widget_desc_medium">Xem nhanh thời tiết hiện tại và dự báo 5 giờ tới.</string>
+    <string name="widget_name_large">Bảng điều khiển Thời tiết (Lớn)</string>
+    <string name="widget_desc_large">Tiện ích đầy đủ với thời tiết hiện tại, dự báo theo giờ và dự báo 7 ngày.</string>
+    <string name="widget_name_weekly">Dự báo tuần (7 ngày)</string>
+    <string name="widget_desc_weekly">Tiện ích chuyên dụng cho dự báo 7 ngày kèm biểu tượng, dải nhiệt độ và cảnh báo thời tiết.</string>
+    <string name="widget_name_shape">Thời tiết (Material Shape)</string>
+    <string name="widget_desc_shape">Tiện ích tối giản theo hình khối Material 3 Expressive hiển thị nhiệt độ và biểu tượng thời tiết.</string>
+    <string name="widget_name_radar">Radar mưa (Material You 4x2)</string>
+    <string name="widget_desc_radar">Bản đồ radar lượng mưa trực tiếp theo màu Material You cùng nhiệt độ hiện tại và xu hướng theo giờ.</string>
+    <string name="widget_config_title">Cài đặt tiện ích</string>
+    <string name="widget_preview_city">Tokyo</string>
+    <string name="widget_preview_sunny">Quang đãng</string>
+    <string name="widget_preview_now">Hiện tại</string>
+    <string name="widget_preview_radar_live">17:10 Trực tiếp</string>
+    <string name="widget_preview_d0">Hôm nay</string>
+    <string name="widget_preview_d1">Ngày mai</string>
+    <string name="widget_preview_d2">T2</string>
+    <string name="widget_preview_d3">T3</string>
+    <string name="widget_preview_d4">T4</string>
+    <string name="widget_preview_d5">T5</string>
+    <string name="widget_preview_d6">T6</string>
+    <string name="dream_name">Bảo vệ màn hình Thời tiết</string>
+</resources>
