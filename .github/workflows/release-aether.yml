@@ -1,0 +1,55 @@
+name: Build Aether Release
+
+# Expressive Aether: optimized (R8) release build.
+# Builds the GitHub-flavor release APK UNSIGNED; signing is done locally
+# with the owner's keystore (never stored in this repo or in CI secrets).
+# Version for the first public release: 1.0.0 (code 7).
+
+on:
+  workflow_dispatch:
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Restore binary assets
+        run: |
+          for p in $(find . -name '*.b64.part00'); do
+            base="${p%.part00}"
+            cat "${base}".part* > "${base}"
+            rm "${base}".part*
+            echo "reassembled: $base"
+          done
+          while IFS= read -r -d '' f; do
+            target="${f%.b64}"
+            base64 --decode "$f" > "$target"
+            rm "$f"
+            echo "restored: $target"
+          done < <(find . -name '*.b64' -print0)
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Set up Gradle 9.9.2
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '9.9.2'
+
+      - name: Build GitHub-flavor release APK (unsigned, R8 optimized)
+        env:
+          VERSION_CODE: '7'
+          VERSION_NAME: '1.0.0'
+        run: gradle :app:assembleGithubRelease --stacktrace
+
+      - name: Upload unsigned release APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: expressive-aether-release-unsigned
+          path: app/build/outputs/apk/github/release/*.apk
+          if-no-files-found: error
