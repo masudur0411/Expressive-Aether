@@ -19,6 +19,10 @@
 </p>
 
 <p align="center">
+  <a href="https://rookieenough.github.io/Orion-Data/app/?id=expressive-aether"><img src="https://raw.githubusercontent.com/RookieEnough/Orion-Store/refs/heads/main/assets/orion-badge.png" alt="Get it on Orion Store" height="60"></a>
+</p>
+
+<p align="center">
   <img src="docs/images/01-main-london.png" width="18%" alt="Home screen">
   <img src="docs/images/02-main-rain-tokyo.png" width="18%" alt="Rain view">
   <img src="docs/images/03-main-rome.png" width="18%" alt="Sunny view">
