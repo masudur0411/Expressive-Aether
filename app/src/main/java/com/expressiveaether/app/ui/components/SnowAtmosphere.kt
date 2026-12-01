@@ -8,6 +8,7 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.withFrameNanos
 import androidx.compose.ui.Modifier
@@ -107,12 +108,15 @@ private class SnowMotionClock {
 @Composable
 private fun rememberSnowMotionClock(
     tiltState: DeviceTiltState?,
-    enableTiltHaptics: Boolean = false
+    enableTiltHaptics: Boolean = false,
+    scrollInProgress: Boolean = false
 ): SnowMotionClock {
     val lifecycle = LocalLifecycleOwner.current.lifecycle
     val context = LocalContext.current
     val expressHaptics = LocalExpressiveHaptics.current
     val clock = remember { SnowMotionClock() }
+    // Lag fix: freeze the snow motion clock while the list scrolls.
+    val scrollingNow = rememberUpdatedState(scrollInProgress)
 
     LaunchedEffect(lifecycle, tiltState, enableTiltHaptics, expressHaptics) {
         lifecycle.repeatOnLifecycle(Lifecycle.State.STARTED) {
@@ -129,7 +133,7 @@ private fun rememberSnowMotionClock(
                 while (true) {
                     withFrameNanos { now ->
                         if (lastFrame != 0L) {
-                            val dt = (((now - lastFrame) / 1_000_000_000f) / motionScale)
+                            val dt = if (scrollingNow.value) 0f else (((now - lastFrame) / 1_000_000_000f) / motionScale)
                                 .coerceAtMost(0.05f)
                             clock.seconds += dt
 
@@ -193,10 +197,11 @@ private fun rememberSnowMotionClock(
 internal fun SnowAtmosphere(
     isDark: Boolean,
     tiltState: DeviceTiltState? = null,
+    scrollInProgress: Boolean = false,
     modifier: Modifier = Modifier
 ) {
     val activeTilt = tiltState ?: LocalDeviceTiltState.current
-    val clock = rememberSnowMotionClock(activeTilt, enableTiltHaptics = true)
+    val clock = rememberSnowMotionClock(activeTilt, enableTiltHaptics = true, scrollInProgress = scrollInProgress)
 
     // 1. 遠景粉雪 (Distant Powder Mist)
     val bgPowder = remember {

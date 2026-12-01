@@ -8,6 +8,7 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.withFrameNanos
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clipToBounds
@@ -273,6 +274,7 @@ internal fun RainAtmosphere(
     tiltState: com.expressiveaether.app.ui.util.DeviceTiltState? = null,
     windSpeedKmH: Double = 0.0,
     precipitationMm: Double = 0.0,
+    scrollInProgress: Boolean = false,
     modifier: Modifier = Modifier
 ) {
     val style = remember(condition, windSpeedKmH.roundToInt(), (precipitationMm * 2.0).roundToInt()) {
@@ -301,6 +303,8 @@ internal fun RainAtmosphere(
     val context = LocalContext.current
     val expressHaptics = LocalExpressiveHaptics.current
     val secondsState = remember { mutableFloatStateOf(0f) }
+    // Lag fix: freeze the rain animation clock while the list scrolls.
+    val scrollingNow = rememberUpdatedState(scrollInProgress)
     LaunchedEffect(lifecycle, condition, expressHaptics) {
         lifecycle.repeatOnLifecycle(Lifecycle.State.STARTED) {
             // Disabled system animations leave a composed, static rain scene.
@@ -314,7 +318,7 @@ internal fun RainAtmosphere(
                 var strike3Fired = false
                 while (true) {
                     withFrameNanos { now ->
-                        if (lastFrame != 0L) {
+                        if (lastFrame != 0L && !scrollingNow.value) {
                             secondsState.floatValue += (((now - lastFrame) / 1_000_000_000f) / motionScale)
                                 .coerceAtMost(0.05f)
 

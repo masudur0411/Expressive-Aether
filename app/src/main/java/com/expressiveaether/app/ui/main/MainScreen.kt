@@ -107,6 +107,7 @@ import com.expressiveaether.app.ui.components.BentoCardType
 import com.expressiveaether.app.ui.components.ExpressiveFloatingToolbar
 import com.expressiveaether.app.ui.components.ToolbarMode
 import com.expressiveaether.app.ui.components.HourlyForecastSection
+import com.expressiveaether.app.ui.components.LocalScrollInProgress
 import com.expressiveaether.app.ui.components.LocalSnowScrollOffsetProvider
 import com.expressiveaether.app.ui.components.MorphingWeatherHeader
 import com.expressiveaether.app.ui.components.RainForegroundOverlay
@@ -331,6 +332,10 @@ fun MainScreen(
 
             val backgroundHazeState = remember { HazeState() }
             val toolbarHazeState = remember { HazeState() }
+            // Lag fix: shared "main list is scrolling" flag — the background
+            // atmosphere canvas reads it (freezes its animation clock), and
+            // the layout branches mirror their scroll state into it.
+            val mainScrollInProgress = remember { mutableStateOf(false) }
 
             BoxWithConstraints(
                 modifier = modifier.fillMaxSize()
@@ -376,6 +381,7 @@ fun MainScreen(
                         tiltState = tiltState,
                         windSpeedKmH = uiState.weatherData?.windSpeedKmH ?: 0.0,
                         precipitationMm = uiState.weatherData?.precipitationMm ?: 0.0,
+                        scrollInProgress = mainScrollInProgress.value,
                         modifier = Modifier
                             .fillMaxSize()
                             .then(if (hasCrispAtmosphere) Modifier else Modifier.blur(26.dp))
@@ -631,6 +637,9 @@ fun MainScreen(
                             if (uiState.weatherData != null) {
                                 val weather = uiState.weatherData!!
                                 val tabletScrollState = rememberScrollState()
+                                LaunchedEffect(tabletScrollState.isScrollInProgress) {
+                                    mainScrollInProgress.value = tabletScrollState.isScrollInProgress
+                                }
                                 val pullToRefreshState = rememberPullToRefreshState()
                                 val pullThresholdCrossed by remember {
                                     derivedStateOf { pullToRefreshState.distanceFraction >= 1f }
@@ -665,7 +674,8 @@ fun MainScreen(
                                     CompositionLocalProvider(
                                         LocalSnowScrollOffsetProvider provides remember(tabletScrollState) {
                                             { tabletScrollState.value.toFloat() }
-                                        }
+                                        },
+                                        LocalScrollInProgress provides tabletScrollState.isScrollInProgress
                                     ) {
                                         Column(
                                             modifier = Modifier
@@ -1006,6 +1016,9 @@ fun MainScreen(
                     if (uiState.weatherData != null) {
                     val weather = uiState.weatherData!!
                     val scrollState = rememberScrollState()
+                    LaunchedEffect(scrollState.isScrollInProgress) {
+                        mainScrollInProgress.value = scrollState.isScrollInProgress
+                    }
                     val hazeState = remember { HazeState() }
                     val density = LocalDensity.current
                     val pullToRefreshState = rememberPullToRefreshState()
@@ -1050,7 +1063,8 @@ fun MainScreen(
                         CompositionLocalProvider(
                             LocalSnowScrollOffsetProvider provides remember(scrollState) {
                                 { scrollState.value.toFloat() }
-                            }
+                            },
+                            LocalScrollInProgress provides scrollState.isScrollInProgress
                         ) {
                             Column(
                                 modifier = Modifier

@@ -30,6 +30,13 @@ import dev.chrisbanes.haze.materials.HazeMaterials
 val LocalFrostedGlassOpacity = compositionLocalOf { 0.72f }
 
 /**
+ * Expressive Aether (lag fix): true while the main weather list is scrolling.
+ * Heavy full-screen work (Haze blur, background animation clocks, Lottie)
+ * pauses while this is true and resumes the moment scrolling stops.
+ */
+val LocalScrollInProgress = compositionLocalOf { false }
+
+/**
  * フロストすりガラスの透過配色を取得。
  * テーマカラー（primary / surfaceTint）を美しくブレンドし、
  * フロストぼかしが有効な状態でも選択中のテーマカラーが鮮やかに反映されるようにする。
@@ -98,10 +105,17 @@ fun Modifier.frostedGlassEffect(
     hazeState: HazeState?,
     isFrosted: Boolean,
     tintColor: Color = MaterialTheme.colorScheme.primary,
-    blurRadius: Dp = 18.dp,
+    blurRadius: Dp = 14.dp,
     shape: Shape? = null
 ): Modifier {
     if (!isFrosted || hazeState == null) return this
+    // Lag fix: while the list scrolls, real-time blur is the most expensive
+    // thing on screen — every card re-blurs the moving background on every
+    // frame. Cards keep their translucent tint colour; the blur quietly
+    // returns the moment scrolling stops.
+    if (LocalScrollInProgress.current) {
+        return if (shape != null) this.clip(shape) else this
+    }
     val isDark = com.expressiveaether.app.theme.LocalDarkTheme.current
     val base = if (shape != null) this.clip(shape) else this
     return base.then(

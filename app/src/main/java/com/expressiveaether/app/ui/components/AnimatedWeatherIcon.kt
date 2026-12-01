@@ -39,6 +39,8 @@ fun AnimatedWeatherIcon(
     LottieAnimation(
         composition = composition,
         iterations = LottieConstants.IterateForever,
+        // Lag fix: don't burn frames on the hero animation while scrolling.
+        isPlaying = !LocalScrollInProgress.current,
         modifier = modifier
     )
 }

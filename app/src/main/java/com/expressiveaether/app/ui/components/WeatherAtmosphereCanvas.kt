@@ -8,6 +8,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.withFrameNanos
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.Offset
@@ -84,6 +85,7 @@ fun WeatherAtmosphereCanvas(
     tiltState: DeviceTiltState? = null,
     windSpeedKmH: Double = 0.0,
     precipitationMm: Double = 0.0,
+    scrollInProgress: Boolean = false,
     modifier: Modifier = Modifier
 ) {
     val activeTilt = tiltState ?: LocalDeviceTiltState.current ?: rememberDeviceTiltState()
@@ -96,17 +98,21 @@ fun WeatherAtmosphereCanvas(
             tiltState = activeTilt,
             windSpeedKmH = windSpeedKmH,
             precipitationMm = precipitationMm,
+            scrollInProgress = scrollInProgress,
             modifier = modifier
         )
         return
     }
     if (condition == WeatherCondition.SNOW) {
-        SnowAtmosphere(isDark = isDark, tiltState = activeTilt, modifier = modifier)
+        SnowAtmosphere(isDark = isDark, tiltState = activeTilt, scrollInProgress = scrollInProgress, modifier = modifier)
         return
     }
     val lifecycle = LocalLifecycleOwner.current.lifecycle
     val context = LocalContext.current
     val secondsState = remember { mutableFloatStateOf(0f) }
+    // Lag fix: freeze the sky animation clock while the list scrolls — the
+    // blurred full-screen background no longer re-renders on every frame.
+    val scrollingNow = rememberUpdatedState(scrollInProgress)
     LaunchedEffect(lifecycle) {
         lifecycle.repeatOnLifecycle(Lifecycle.State.STARTED) {
             val motionScale = Settings.Global.getFloat(
@@ -118,7 +124,7 @@ fun WeatherAtmosphereCanvas(
                 var lastFrame = 0L
                 while (true) {
                     withFrameNanos { now ->
-                        if (lastFrame != 0L) {
+                        if (lastFrame != 0L && !scrollingNow.value) {
                             secondsState.floatValue += (((now - lastFrame) / 1_000_000_000f) / motionScale)
                                 .coerceAtMost(0.05f)
                         }
