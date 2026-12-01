@@ -68,8 +68,20 @@ Animated weather icons are from **[Meteocons](https://github.com/basmilius/weath
 
 ## Contributors
 
-- **[Masudur Rahman](https://github.com/masudur0411)** — creator & lead: product direction, South Asia Pack, testing and releases
-- **Muse (Meta AI)** — AI development partner: implementation, bug hunts and build engineering
+<table>
+  <tr>
+    <td align="center" width="220">
+      <a href="https://github.com/masudur0411"><img src="https://github.com/masudur0411.png?size=160" width="88" alt="Masudur Rahman"></a>
+      <br><strong><a href="https://github.com/masudur0411">Masudur Rahman</a></strong>
+      <br>Creator &amp; lead — product direction, South Asia Pack, testing and releases
+    </td>
+    <td align="center" width="220">
+      <img src="assets/contributors/muse-avatar.png" width="88" alt="Muse">
+      <br><strong>Muse (Meta AI)</strong>
+      <br>AI development partner — implementation, bug hunts and build engineering
+    </td>
+  </tr>
+</table>
 
 Contributions, bug reports and ideas are welcome — open an issue or a pull request.
 
