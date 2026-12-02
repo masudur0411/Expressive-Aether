@@ -43,8 +43,8 @@ jobs:
 
       - name: Build GitHub-flavor release APK (unsigned, R8 optimized)
         env:
-          VERSION_CODE: '8'
-          VERSION_NAME: '1.0.1'
+          VERSION_CODE: '9'
+          VERSION_NAME: '1.1.0'
         run: gradle :app:assembleGithubRelease --stacktrace
 
       - name: Upload unsigned release APK

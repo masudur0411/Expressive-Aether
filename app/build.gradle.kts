@@ -126,6 +126,7 @@ android {
             isShrinkResources = true
             ndk {
                 debugSymbolLevel = "FULL"
+                abiFilters += listOf("arm64-v8a", "armeabi-v7a")
             }
             if (hasReleaseSigning) {
                 signingConfig = signingConfigs.getByName("release")
