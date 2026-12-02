@@ -933,7 +933,7 @@ class WeatherRepository(
                 if (memCached != null) {
                     emit(WeatherStreamResult.Success(memCached, isStale = true, isFromCache = true))
                 } else {
-                    emit(WeatherStreamResult.Error(e.localizedMessage ?: "通信エラー"))
+                    emit(WeatherStreamResult.Error(e.localizedMessage ?: "Network error"))
                 }
             }
             return@flow
@@ -977,7 +977,7 @@ class WeatherRepository(
                 } else {
                     Log.e("WeatherRepository", "Initial weather fetch failed: ${e.message}")
                 }
-                emit(WeatherStreamResult.Error(e.localizedMessage ?: "気象データを取得できませんでした"))
+                emit(WeatherStreamResult.Error(e.localizedMessage ?: "Could not fetch weather data"))
             }
         }
 
@@ -1066,10 +1066,10 @@ class WeatherRepository(
             weather.dataSourceName
         } else {
             when {
-                isJapanLoc -> "気象データ提供元: 気象庁 (JMA)"
-                isUSLoc -> "気象データ提供元: 米国気象局 (NOAA/NWS)"
-                isEuropeLoc -> "気象データ提供元: 欧州中期予報センター (ECMWF) ＆ RainViewer"
-                else -> "気象データ提供元: Open-Meteo ＆ NOAA ＆ RainViewer"
+                isJapanLoc -> "Data source: Japan Meteorological Agency (JMA)"
+                isUSLoc -> "Data source: NOAA / National Weather Service (NWS)"
+                isEuropeLoc -> "Data source: ECMWF & RainViewer"
+                else -> "Data source: Open-Meteo & NOAA & RainViewer"
             }
         }
         val enrichedNowcast = weather.precipitationNowcast?.let { nowcast ->
@@ -1093,11 +1093,11 @@ class WeatherRepository(
                 nowcast
             }
             if (isJapanLoc && !updated.isJapan) {
-                updated.copy(isJapan = true, dataSourceName = "気象庁 (JMA)")
+                updated.copy(isJapan = true, dataSourceName = "Japan Meteorological Agency (JMA)")
             } else if (isUSLoc && !updated.isUS) {
-                updated.copy(isUS = true, dataSourceName = "米国気象局 (NOAA/NWS)")
+                updated.copy(isUS = true, dataSourceName = "NOAA / National Weather Service (NWS)")
             } else if (isEuropeLoc && !updated.isEurope) {
-                updated.copy(isEurope = true, dataSourceName = "欧州中期予報センター (ECMWF) / 各気象機関")
+                updated.copy(isEurope = true, dataSourceName = "ECMWF / national weather services")
             } else {
                 updated
             }
@@ -1390,15 +1390,15 @@ class WeatherRepository(
         val combinedAlerts = (nwsAlerts + meteoAlarmAlerts + gdacsAlerts + wmoAlerts + sachetAlerts).distinctBy { it.id }
 
         val parsed = parseWeatherData(city, weatherJson, aqiJson)
-        val gdacsSource = if (getGdacsAlertsEnabled()) " ＆ GDACS" else ""
-        val wmoSource = if (wmoAlerts.isNotEmpty() || shouldFetchWmo) " ＆ WMO" else ""
-        val sachetSource = if (sachetAlerts.isNotEmpty()) " ＆ SACHET (IMD/NDMA)" else ""
+        val gdacsSource = if (getGdacsAlertsEnabled()) " & GDACS" else ""
+        val wmoSource = if (wmoAlerts.isNotEmpty() || shouldFetchWmo) " & WMO" else ""
+        val sachetSource = if (sachetAlerts.isNotEmpty()) " & SACHET (IMD/NDMA)" else ""
         val source = if (isUs) {
-            "気象データ提供元: Open-Meteo ＆ NOAA/NWS ＆ RainViewer$gdacsSource$wmoSource"
+            "Data source: Open-Meteo & NOAA/NWS & RainViewer$gdacsSource$wmoSource"
         } else if (isMeteoAlarm) {
-            "気象データ提供元: Open-Meteo ＆ MeteoAlarm ＆ RainViewer$gdacsSource$wmoSource"
+            "Data source: Open-Meteo & MeteoAlarm & RainViewer$gdacsSource$wmoSource"
         } else {
-            "気象データ提供元: Open-Meteo ＆ RainViewer$wmoSource$gdacsSource$sachetSource"
+            "Data source: Open-Meteo & RainViewer$wmoSource$gdacsSource$sachetSource"
         }
         parsed.copy(
             dataSourceName = source,
@@ -1941,7 +1941,7 @@ class WeatherRepository(
             precipitationSumMm = precipSumToday,
             precipitationProbabilityMax = precipProbToday,
             windDetails = windDetails,
-            dataSourceName = if (isUs) "気象データ提供元: NOAA ＆ Open-Meteo" else "気象データ提供元: Open-Meteo",
+            dataSourceName = if (isUs) "Data source: NOAA & Open-Meteo" else "Data source: Open-Meteo",
             precipitationNowcast = precipitationNowcast,
             utcOffsetSeconds = utcOffsetSeconds,
             yesterdayWeather = yesterdayWeather
@@ -1970,11 +1970,11 @@ class WeatherRepository(
         val no2 = current.optFiniteDouble("nitrogen_dioxide")
 
         val (label, advice) = when {
-            usAqi <= 50 -> "優良" to "清浄で澄んだ大気質です。屋外活動や換気に最適です"
-            usAqi <= 100 -> "普通" to "大気質は良好です。敏感な方も安心してお過ごしいただけます"
-            usAqi <= 150 -> "注意" to "呼吸器系に敏感な方は長時間の激しい運動をお控えください"
-            usAqi <= 200 -> "不健康" to "全体的に空気質が低下しています。マスク着用を推奨します"
-            else -> "危険" to "外出を控え、窓を閉めて空気清浄機をご利用ください"
+            usAqi <= 50 -> "Good" to "The air is clean and clear. Ideal for outdoor activities and ventilation."
+            usAqi <= 100 -> "Moderate" to "Air quality is good. Even sensitive people should feel comfortable."
+            usAqi <= 150 -> "Unhealthy for Sensitive Groups" to "People with respiratory sensitivity should avoid prolonged strenuous exercise outdoors."
+            usAqi <= 200 -> "Unhealthy" to "Air quality is poor overall. Wearing a mask is recommended."
+            else -> "Very Unhealthy" to "Avoid going outdoors, keep windows closed and use an air purifier if available."
         }
 
         return AirQuality(
@@ -2080,21 +2080,21 @@ class WeatherRepository(
     private fun formatDaylightDuration(seconds: Long): String {
         val hours = seconds / 3600
         val mins = (seconds % 3600) / 60
-        return "${hours}時間${mins}分"
+        return "${hours}h ${mins}m"
     }
 
     private fun getUvLabel(uv: Int): String {
         return when {
-            uv <= 2 -> "弱い"
-            uv <= 5 -> "普通"
-            uv <= 7 -> "強い"
-            uv <= 10 -> "非常に強い"
-            else -> "極端に強い"
+            uv <= 2 -> "Low"
+            uv <= 5 -> "Moderate"
+            uv <= 7 -> "High"
+            uv <= 10 -> "Very High"
+            else -> "Extreme"
         }
     }
 
     private fun getWindDirectionText(degree: Float): String {
-        val directions = listOf("北", "北北東", "北東", "東北東", "東", "東南東", "南東", "南南東", "南", "南南西", "南西", "西南西", "西", "西北西", "北西", "北北西")
+        val directions = listOf("N", "NNE", "NE", "ENE", "E", "ESE", "SE", "SSE", "S", "SSW", "SW", "WSW", "W", "WNW", "NW", "NNW")
         val normalized = if (degree.isFinite()) ((degree % 360f) + 360f) % 360f else 0f
         val index = (((normalized + 11.25f) % 360f) / 22.5f).toInt()
         return directions[index % directions.size]

@@ -1476,7 +1476,7 @@ object JmaWeatherParser {
     private fun formatDaylightDuration(seconds: Long): String {
         val hours = seconds / 3600
         val mins = (seconds % 3600) / 60
-        return String.format(Locale.JAPANESE, "%d時間%d分", hours, mins)
+        return String.format(Locale.US, "%dh %dm", hours, mins)
     }
 
     private fun parseTimeToMinutes(timeStr: String): Int {
