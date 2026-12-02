@@ -425,4 +425,3 @@ private fun signedMetres(value: Double): String =
 
 private fun formatLocalTime(millis: Long): String =
     SimpleDateFormat("HH:mm", Locale.US).format(Date(millis))
-}
