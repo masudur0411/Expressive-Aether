@@ -909,6 +909,13 @@ fun DataSourcesCreditsDialog(
                 url = "https://www.metoc.navy.mil/jtwc/jtwc.html"
             ),
             DataSourceCreditEntry(
+                name = "Flood Forecasting & Warning Centre (FFWC) — Bangladesh",
+                category = "Bangladesh Flood & River Levels",
+                usage = "Observed river water levels and danger levels from 150+ gauging stations across Bangladesh's river basins",
+                attribution = "Data provided by FFWC, Bangladesh Water Development Board (BWDB)",
+                url = "https://ffwc.gov.bd"
+            ),
+            DataSourceCreditEntry(
                 name = when (language) {
                     AppLanguage.JAPANESE -> "気象庁 (JMA)"
                     AppLanguage.KOREAN -> "일본 기상청 (JMA)"
@@ -2047,7 +2054,7 @@ fun PrivacyPolicyDialog(
                             AppLanguage.ENGLISH -> listOf(
                                 "• Location (Optional): Used solely to fetch forecasts, nowcasts, disaster alerts, and reverse geocoding. Background access occurs only if explicitly enabled by you.",
                                 "• Search Queries: Sent to Photon (OpenStreetMap) for city lookup.",
-                                "• Third-Party Providers: Open-Meteo, NDMA SACHET (IMD/NDMA, India), JTWC (via NOAA), JMA, MOE Japan (Soramame), GSI, NOAA/NWS, IEM, MeteoAlarm, WMO, GDACS, RainViewer, Photon, and Google Maps SDK.",
+                                "• Third-Party Providers: Open-Meteo, NDMA SACHET (IMD/NDMA, India), JTWC (via NOAA), FFWC (Bangladesh), JMA, MOE Japan (Soramame), GSI, NOAA/NWS, IEM, MeteoAlarm, WMO, GDACS, RainViewer, Photon, and Google Maps SDK.",
                                 "• On-Device Storage: Saved cities, weather caches, and preferences stay locally on your device."
                             )
                             AppLanguage.SPANISH -> listOf(

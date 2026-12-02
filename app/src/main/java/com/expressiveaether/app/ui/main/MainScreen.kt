@@ -131,6 +131,7 @@ import androidx.compose.ui.zIndex
 import com.expressiveaether.app.ui.components.WeeklyForecastSection
 import com.expressiveaether.app.ui.components.KikikuruWarningBanner
 import com.expressiveaether.app.ui.components.CycloneWatchCard
+import com.expressiveaether.app.ui.components.FloodWatchCard
 import com.expressiveaether.app.ui.components.MunicipalityDisasterBanner
 import com.expressiveaether.app.ui.components.PrecipitationNowcastCard
 
@@ -153,6 +154,9 @@ import com.expressiveaether.app.ui.screens.AlertDetailActivity
 import com.expressiveaether.app.ui.screens.AlertDetailDataHolder
 import com.expressiveaether.app.ui.screens.CycloneDetailActivity
 import com.expressiveaether.app.ui.screens.CycloneWatchDataHolder
+import com.expressiveaether.app.ui.screens.FloodDetailActivity
+import com.expressiveaether.app.ui.screens.FloodWatchDataHolder
+import com.expressiveaether.app.data.FfwcRepository
 
 @OptIn(ExperimentalMaterial3Api::class, ExperimentalMaterial3ExpressiveApi::class)
 @Composable
@@ -797,6 +801,25 @@ fun MainScreen(
                                                 }
                                             )
 
+                                            // Flood Watch (Bangladesh rivers, FFWC) — Bangladesh cities only
+                                            if (FfwcRepository.isBangladesh(uiState.selectedCity)) {
+                                                FloodWatchCard(
+                                                    city = uiState.selectedCity,
+                                                    onOpenDetail = { floodState ->
+                                                        FloodWatchDataHolder.set(
+                                                            state = floodState,
+                                                            weather = weather,
+                                                            city = uiState.selectedCity,
+                                                            language = uiState.language,
+                                                            weatherAdaptiveThemeEnabled = uiState.weatherAdaptiveThemeEnabled,
+                                                            themePreset = uiState.themePreset,
+                                                            themeMode = uiState.themeMode
+                                                        )
+                                                        context.startActivity(Intent(context, FloodDetailActivity::class.java))
+                                                    }
+                                                )
+                                            }
+
                                             // 降雨予測・接近＆止むまでのカウントダウンボックス (雨天時は確実に表示)
                                             val rawNowcastTablet = uiState.precipitationNowcastOverride ?: weather.precipitationNowcast
                                             val isRainWeatherTablet = PrecipitationAnalyzer.isRainWeather(weather)
@@ -1178,6 +1201,25 @@ fun MainScreen(
                                     context.startActivity(Intent(context, CycloneDetailActivity::class.java))
                                 }
                             )
+
+                            // Flood Watch (Bangladesh rivers, FFWC) — Bangladesh cities only
+                            if (FfwcRepository.isBangladesh(uiState.selectedCity)) {
+                                FloodWatchCard(
+                                    city = uiState.selectedCity,
+                                    onOpenDetail = { floodState ->
+                                        FloodWatchDataHolder.set(
+                                            state = floodState,
+                                            weather = weather,
+                                            city = uiState.selectedCity,
+                                            language = uiState.language,
+                                            weatherAdaptiveThemeEnabled = uiState.weatherAdaptiveThemeEnabled,
+                                            themePreset = uiState.themePreset,
+                                            themeMode = uiState.themeMode
+                                        )
+                                        context.startActivity(Intent(context, FloodDetailActivity::class.java))
+                                    }
+                                )
+                            }
 
                             // 降雨予測・接近＆止むまでのカウントダウンボックス (雨天時は確実に表示)
                             val rawNowcastMobile = uiState.precipitationNowcastOverride ?: weather.precipitationNowcast

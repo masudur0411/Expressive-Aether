@@ -144,6 +144,10 @@
             android:exported="false" />
 
         <activity
+            android:name=".ui.screens.FloodDetailActivity"
+            android:exported="false" />
+
+        <activity
             android:name=".ui.screens.SetupActivity"
             android:exported="false" />
 
