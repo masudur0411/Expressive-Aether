@@ -64,6 +64,7 @@ import com.expressiveaether.app.theme.LocalDarkTheme
 import com.expressiveaether.app.theme.MaterialYouHarmonizer
 import com.expressiveaether.app.theme.ThemeMode
 import com.expressiveaether.app.theme.ThemePreset
+import com.expressiveaether.app.ui.components.AppUpdateFlow
 import com.expressiveaether.app.ui.components.BentoCardType
 import com.expressiveaether.app.ui.components.MoonPhaseDisc
 import com.expressiveaether.app.ui.haptics.ExpressiveHapticPattern
@@ -4867,6 +4868,7 @@ fun AppInfoScreen(
     var tapCount by remember { mutableIntStateOf(0) }
     var lastTapTimestamp by remember { mutableLongStateOf(0L) }
     var statusToast by remember { mutableStateOf<Toast?>(null) }
+    var updateCheckSignal by remember { mutableIntStateOf(0) }
     var showDataSourcesDialog by remember { mutableStateOf(false) }
     var showLicenseDialog by remember { mutableStateOf(false) }
     var showPrivacyPolicyDialog by remember { mutableStateOf(false) }
@@ -5177,8 +5179,26 @@ fun AppInfoScreen(
                     icon = Icons.Rounded.Policy,
                     iconBackgroundColor = colorScheme.surfaceVariant,
                     iconTintColor = colorScheme.onSurfaceVariant,
-                    position = ConnectedCardPosition.Bottom,
+                    position = ConnectedCardPosition.Middle,
                     onClick = { showLicenseDialog = true }
+                )
+
+                Android15SettingsCard(
+                    title = "Check for updates",
+                    subtitle = "Current version: $versionName",
+                    icon = Icons.Rounded.Update,
+                    iconBackgroundColor = colorScheme.primaryContainer,
+                    iconTintColor = colorScheme.onPrimaryContainer,
+                    position = ConnectedCardPosition.Bottom,
+                    trailing = {
+                        Icon(
+                            imageVector = Icons.AutoMirrored.Rounded.KeyboardArrowRight,
+                            contentDescription = null,
+                            tint = colorScheme.onSurfaceVariant.copy(alpha = 0.5f),
+                            modifier = Modifier.size(20.dp)
+                        )
+                    },
+                    onClick = { updateCheckSignal++ }
                 )
             }
 
@@ -5374,6 +5394,8 @@ fun AppInfoScreen(
             onDismiss = { showPrivacyPolicyDialog = false }
         )
     }
+
+    AppUpdateFlow(autoCheck = false, manualCheckSignal = updateCheckSignal)
 }
 
 /**

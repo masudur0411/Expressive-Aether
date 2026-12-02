@@ -154,6 +154,7 @@ class MainActivity : ComponentActivity() {
                 }
               }
             )
+            com.expressiveaether.app.ui.components.AppUpdateFlow(autoCheck = true)
             }
           }
         }

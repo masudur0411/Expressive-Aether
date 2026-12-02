@@ -35,6 +35,7 @@ The app contacts the following public services directly from your device to fetc
 - **BMD** (bmd.gov.bd) — official weather warning bulletins from the Bangladesh Meteorological Department (fetched only for locations in Bangladesh)
 - **OpenFreeMap / OpenStreetMap** (tiles.openfreemap.org) and **Esri World Imagery** (server.arcgisonline.com) — street and satellite map tiles for the Cyclone Watch and Flood Watch detail maps (fetched only when you open one of those detail maps)
 - **RainViewer** (api.rainviewer.com, tilecache.rainviewer.com) — global radar imagery for the live radar map, precipitation alerts and nowcasts
+- **GitHub** (api.github.com) — in-app update checks against this project's GitHub Releases; when you accept an update, the release APK is downloaded from GitHub
 - **Photon by komoot** (photon.komoot.io) — city search
 - **Google Maps SDK** — the interactive map. The Maps SDK may collect diagnostics and location data under [Google's Privacy Policy](https://policies.google.com/privacy).
 
@@ -49,6 +50,7 @@ The app contacts the following public services directly from your device to fetc
 | Foreground service | Keeping alert monitoring running reliably |
 | Boot completed | Restoring alert monitoring after a restart |
 | Wake lock / Vibrate | Timely alert delivery and alert vibration |
+| Install packages | Installing app updates you accept inside the app (Android asks you to allow this once) |
 
 ## Children
 

@@ -32,12 +32,18 @@
 
 Requires **Android 7.0 (API 24)** or later.
 
-**[⬇️ Download the latest release APK](https://github.com/masudur0411/Expressive-Aether/releases/latest)** — open the **Releases** page, download the `.apk` from the newest release (v1.0.0) and install it. The release build is signed and optimized (about 10.5 MB).
+**[⬇️ Download the latest release APK](https://github.com/masudur0411/Expressive-Aether/releases/latest)** — open the **Releases** page, download the `.apk` from the newest release and install it. The release build is signed and optimized (about 10.5 MB). After that, you don't need to come back here for updates: the app checks GitHub Releases itself and can download and install new versions in place (**Settings → App Info → Check for updates**).
 
 ## Features
 
 - 🌦️ **Current conditions & forecasts** — hourly and daily forecasts with rich, expressive cards
 - ⚠️ **Severe weather alerts** — multi-region warnings with detailed alert screens, including India NDMA SACHET (IMD) alerts on the home screen, the alerts page and as background notifications
+- 🌀 **Cyclone Watch** — North Indian Ocean cyclone warnings, positions and track forecasts (JTWC) for the Bay of Bengal & Arabian Sea, with a real storm-track map
+- 🌊 **Bangladesh Flood Watch** — FFWC river levels against danger levels at stations near you, with a nearest-reporting-station fallback in the dry season
+- 📜 **BMD Warnings** — official Bangladesh Meteorological Department warning bulletins (riverport & marine warnings, port signals, special bulletins), shown in the app exactly as published
+- 🌧️ **Weather Radar** — animated RainViewer rain radar on a real map, with play/pause and a time slider
+- 🗺️ **Real maps** — street (OpenStreetMap) and satellite (Esri) views with a toggle, in the cyclone and flood detail screens
+- ⬆️ **In-app updates** — the app detects new versions on GitHub Releases and can download and install them itself; no need to visit GitHub
 - 🔊 **Weather Sounds** — ambient sound that matches the weather: rain, thunderstorm, wind, hot wind (loo), snow, clear day and night. Manual on/off, keeps playing in the background
 - ✨ **Immersive effects** — wet-glass droplets in rain, frost in the cold, heat shimmer in loo winds, lightning flashes in storms, snowfall, mist — and the app gently shakes in strong wind. Effect quality adapts to your phone (high / medium / low)
 - 🎞️ **Animated weather icons** — Lottie-animated icons that move with the weather
@@ -49,16 +55,15 @@ Requires **Android 7.0 (API 24)** or later.
 
 ## South Asia Pack
 
-Severe weather coverage for South Asia, rolling out step by step:
+Severe weather coverage built for South Asia:
 
-- 🇮🇳 **India** — NDMA SACHET district-level alerts (IMD warnings) ✅ **live**
-- 🌀 **Cyclones** — IMD RSMC New Delhi advisories for the North Indian Ocean (coming soon)
-- 🇧🇩 **Bangladesh** — BMD special bulletins and FFWC flood forecasts (coming soon)
-- 🇵🇰 **Pakistan** — PMD weather bulletins (coming soon)
+- 🇮🇳 **India** — NDMA SACHET district-level alerts (IMD warnings) on the home screen, the alerts page and as background notifications ✅ **live**
+- 🌀 **Cyclone Watch** — JTWC warnings, positions and track forecasts for the Bay of Bengal and the Arabian Sea ✅ **live**
+- 🇧🇩 **Bangladesh** — FFWC flood watch (river levels vs danger levels) and official BMD warning bulletins ✅ **live**
 
 ## Data Sources
 
-Weather and alert data are fetched directly by your phone from public services, including Open-Meteo, JMA, NOAA/NWS, MeteoAlarm, WMO, GDACS, RainViewer and — for India — NDMA SACHET (IMD).
+Weather and alert data are fetched directly by your phone from public services, including Open-Meteo, JMA, NOAA/NWS, MeteoAlarm, WMO, GDACS and RainViewer. South Asia coverage comes from NDMA SACHET (IMD/NDMA) for India, the Joint Typhoon Warning Center (JTWC) for cyclones, and — for Bangladesh — the Flood Forecasting & Warning Centre (FFWC, Bangladesh Water Development Board) and the Bangladesh Meteorological Department (BMD). Maps use OpenStreetMap data via OpenFreeMap, with Esri World Imagery for the satellite view, rendered with MapLibre. App updates are delivered from this repository's GitHub Releases.
 
 ## Privacy
 
@@ -69,6 +74,8 @@ Expressive Aether has no backend, no ads and no analytics. Weather data is fetch
 Expressive Aether is built on the open-source **[Expressive Weather](https://github.com/nemy-new/Expressive-Weather)** app by **[nemy-new](https://github.com/nemy-new)**, licensed under the Apache License 2.0. Thank you for the beautiful foundation. 🙏
 
 Animated weather icons are from **[Meteocons](https://github.com/basmilius/weather-icons)** by **Bas Milius** (MIT License). Ambient sound recordings are from **Wikimedia Commons** (freely licensed). Full attributions are listed in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
+
+South Asia data is provided by **NDMA SACHET** (IMD / NDMA, Government of India), the **Joint Typhoon Warning Center** (US Government, public domain, via NOAA), **FFWC** (Bangladesh Water Development Board) and the **Bangladesh Meteorological Department (BMD)**. Radar data by **RainViewer**. Maps © **OpenStreetMap** contributors (via **OpenFreeMap**), satellite imagery by **Esri**, rendered with the open-source **MapLibre** SDK.
 
 ## Contributors
 
