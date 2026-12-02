@@ -895,6 +895,20 @@ fun DataSourcesCreditsDialog(
     val items = remember(language) {
         listOf(
             DataSourceCreditEntry(
+                name = "NDMA SACHET (IMD / NDMA) — India",
+                category = "India Severe Weather Alerts",
+                usage = "Official Common Alerting Protocol (CAP) alerts for cyclones, heavy rain, thunderstorms, floods, heatwaves and other hazards across India, issued by IMD and disaster-management authorities",
+                attribution = "Alerts provided by NDMA SACHET, Government of India",
+                url = "https://sachet.ndma.gov.in"
+            ),
+            DataSourceCreditEntry(
+                name = "Joint Typhoon Warning Center (JTWC)",
+                category = "Cyclone Watch — North Indian Ocean",
+                usage = "Tropical cyclone warnings, positions and track forecasts for the Bay of Bengal and the Arabian Sea, by the US Navy & US Air Force. Public-domain data mirrored by NOAA",
+                attribution = "Data provided by JTWC (US Government, public domain) via NOAA",
+                url = "https://www.metoc.navy.mil/jtwc/jtwc.html"
+            ),
+            DataSourceCreditEntry(
                 name = when (language) {
                     AppLanguage.JAPANESE -> "気象庁 (JMA)"
                     AppLanguage.KOREAN -> "일본 기상청 (JMA)"
@@ -912,7 +926,7 @@ fun DataSourcesCreditsDialog(
                     AppLanguage.KOREAN -> "일본 고정밀 실황·방재"
                     AppLanguage.SIMPLIFIED_CHINESE -> "日本高分辨率降水・防灾预警"
                     AppLanguage.TRADITIONAL_CHINESE -> "日本高解析度降水・防災預警"
-                    AppLanguage.ENGLISH -> "Japan Radar & Disaster Alerts"
+                    AppLanguage.ENGLISH -> "Japan Forecast & Disaster Alerts"
                     AppLanguage.SPANISH -> "Radar y alertas de Japón"
                     AppLanguage.FRENCH -> "Radar et alertes du Japon"
                     AppLanguage.PORTUGUESE -> "Radar e alertas do Japão"
@@ -924,7 +938,7 @@ fun DataSourcesCreditsDialog(
                     AppLanguage.KOREAN -> "고해상도 강수 나우캐스트(250m), 단기 강수 예보(+15h), 키키쿠루(위험도 분포), 히마와리 기상위성, 특별경보·경보·주의보"
                     AppLanguage.SIMPLIFIED_CHINESE -> "高分辨率降水临近预报(250m)、短时降水预报(+15h)、危险度分布(Kikikuru)、向日葵气象卫星、气象警报"
                     AppLanguage.TRADITIONAL_CHINESE -> "高解析度降水臨近預報(250m)、短時降水預報(+15h)、危險度分佈(Kikikuru)、向日葵氣象衛星、氣象警報"
-                    AppLanguage.ENGLISH -> "High-Resolution Nowcast (250m), Precipitation Forecast (+15h), Kikikuru, Himawari Satellite, Weather Warnings"
+                    AppLanguage.ENGLISH -> "Weather forecasts and warnings for locations in Japan"
                     AppLanguage.SPANISH -> "Pronóstico inmediato de alta resolución (250 m), precipitación (+15 h), Kikikuru, satélite Himawari y alertas meteorológicas"
                     AppLanguage.FRENCH -> "Prévision immédiate haute résolution (250 m), précipitations (+15 h), Kikikuru, satellite Himawari et alertes météo"
                     AppLanguage.PORTUGUESE -> "Previsão imediata de alta resolução (250 m), precipitação (+15 h), Kikikuru, satélite Himawari e alertas meteorológicos"
@@ -1032,7 +1046,7 @@ fun DataSourcesCreditsDialog(
                     AppLanguage.KOREAN -> "글로벌 복합 기상 레이더"
                     AppLanguage.SIMPLIFIED_CHINESE -> "全球复合气象雷达"
                     AppLanguage.TRADITIONAL_CHINESE -> "全球複合氣象雷達"
-                    AppLanguage.ENGLISH -> "Global Radar Network"
+                    AppLanguage.ENGLISH -> "Global Precipitation Data"
                     AppLanguage.SPANISH -> "Red global de radar"
                     AppLanguage.FRENCH -> "Réseau radar mondial"
                     AppLanguage.PORTUGUESE -> "Rede global de radar"
@@ -1044,7 +1058,7 @@ fun DataSourcesCreditsDialog(
                     AppLanguage.KOREAN -> "세계 각국의 기상 레이더 관측망을 통합한 글로벌 실황 레이더 타일 및 타임라인"
                     AppLanguage.SIMPLIFIED_CHINESE -> "全球多国气象雷达整合实况切片与时间轴"
                     AppLanguage.TRADITIONAL_CHINESE -> "全球多國氣象雷達整合實況圖磚與時間軸"
-                    AppLanguage.ENGLISH -> "Composite global weather radar observation tiles and timeline"
+                    AppLanguage.ENGLISH -> "Global weather radar data used for precipitation alerts and nowcasts"
                     AppLanguage.SPANISH -> "Mosaico global compuesto de radares meteorológicos y línea de tiempo"
                     AppLanguage.FRENCH -> "Tuiles radar météo mondiales composites et chronologie"
                     AppLanguage.PORTUGUESE -> "Mosaico global composto de radares meteorológicos e linha do tempo"
@@ -1206,7 +1220,7 @@ fun DataSourcesCreditsDialog(
                     AppLanguage.KOREAN -> "미국 레이더 타일 서비스"
                     AppLanguage.SIMPLIFIED_CHINESE -> "全美雷达切片服务"
                     AppLanguage.TRADITIONAL_CHINESE -> "全美雷達圖磚服務"
-                    AppLanguage.ENGLISH -> "US Radar Tile Service"
+                    AppLanguage.ENGLISH -> "US Weather Data Service"
                     AppLanguage.SPANISH -> "Servicio de mosaicos radar de EE. UU."
                     AppLanguage.FRENCH -> "Service de tuiles radar US"
                     AppLanguage.PORTUGUESE -> "Serviço de mosaicos de radar dos EUA"
@@ -1218,7 +1232,7 @@ fun DataSourcesCreditsDialog(
                     AppLanguage.KOREAN -> "NEXRAD / MRMS 합성 레이더 및 HRRR 수치 예보 지도 타일 제공"
                     AppLanguage.SIMPLIFIED_CHINESE -> "NEXRAD / MRMS 合成雷达与 HRRR 数值预报切片"
                     AppLanguage.TRADITIONAL_CHINESE -> "NEXRAD / MRMS 合成雷達與 HRRR 數值預報圖磚"
-                    AppLanguage.ENGLISH -> "NEXRAD / MRMS composite radar and HRRR model map tiles"
+                    AppLanguage.ENGLISH -> "NEXRAD / MRMS composite data and HRRR model data (Iowa State University)"
                     AppLanguage.SPANISH -> "Mosaicos de radar compuesto NEXRAD / MRMS y del modelo HRRR"
                     AppLanguage.FRENCH -> "Tuiles cartographiques radar NEXRAD / MRMS et modèle HRRR"
                     AppLanguage.PORTUGUESE -> "Mosaicos de radar composto NEXRAD / MRMS e do modelo HRRR"
@@ -1286,7 +1300,7 @@ fun DataSourcesCreditsDialog(
                     AppLanguage.KOREAN -> "인터랙티브 지도"
                     AppLanguage.SIMPLIFIED_CHINESE -> "交互式地图"
                     AppLanguage.TRADITIONAL_CHINESE -> "互動式地圖"
-                    AppLanguage.ENGLISH -> "Interactive Maps"
+                    AppLanguage.ENGLISH -> "Mapping Library"
                     AppLanguage.SPANISH -> "Mapas interactivos"
                     AppLanguage.FRENCH -> "Cartes interactives"
                     AppLanguage.PORTUGUESE -> "Mapas interativos"
@@ -1298,7 +1312,7 @@ fun DataSourcesCreditsDialog(
                     AppLanguage.KOREAN -> "강수 레이더·키키쿠루·태풍 경로 표시용 기본 지도 렌더링"
                     AppLanguage.SIMPLIFIED_CHINESE -> "用于降水雷达、危险度分布及台风路径的交互底图"
                     AppLanguage.TRADITIONAL_CHINESE -> "用於降雨雷達、危險度分佈及颱風路徑的互動底圖"
-                    AppLanguage.ENGLISH -> "Interactive base map rendering for weather radar, Kikikuru, and typhoon tracks"
+                    AppLanguage.ENGLISH -> "Map data and mapping components for location-based features"
                     AppLanguage.SPANISH -> "Mapa base interactivo para radar meteorológico, Kikikuru y trayectorias de tifones"
                     AppLanguage.FRENCH -> "Fond de carte interactif pour le radar météo, Kikikuru et les trajectoires de typhons"
                     AppLanguage.PORTUGUESE -> "Mapa base interativo para radar meteorológico, Kikikuru e trajetórias de tufões"
@@ -2033,7 +2047,7 @@ fun PrivacyPolicyDialog(
                             AppLanguage.ENGLISH -> listOf(
                                 "• Location (Optional): Used solely to fetch forecasts, nowcasts, disaster alerts, and reverse geocoding. Background access occurs only if explicitly enabled by you.",
                                 "• Search Queries: Sent to Photon (OpenStreetMap) for city lookup.",
-                                "• Third-Party Providers: Open-Meteo, JMA, MOE Japan (Soramame), GSI, NOAA/NWS, IEM, MeteoAlarm, WMO, GDACS, RainViewer, Photon, and Google Maps SDK.",
+                                "• Third-Party Providers: Open-Meteo, NDMA SACHET (IMD/NDMA, India), JTWC (via NOAA), JMA, MOE Japan (Soramame), GSI, NOAA/NWS, IEM, MeteoAlarm, WMO, GDACS, RainViewer, Photon, and Google Maps SDK.",
                                 "• On-Device Storage: Saved cities, weather caches, and preferences stay locally on your device."
                             )
                             AppLanguage.SPANISH -> listOf(
