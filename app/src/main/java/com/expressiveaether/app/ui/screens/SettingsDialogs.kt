@@ -923,6 +923,20 @@ fun DataSourcesCreditsDialog(
                 url = "https://bmd.gov.bd"
             ),
             DataSourceCreditEntry(
+                name = "OpenStreetMap & OpenFreeMap",
+                category = "Street Map Data",
+                usage = "Street map for cyclone tracks and flood-station maps",
+                attribution = "© OpenStreetMap contributors",
+                url = "https://www.openstreetmap.org"
+            ),
+            DataSourceCreditEntry(
+                name = "Esri World Imagery",
+                category = "Satellite Map Imagery",
+                usage = "Satellite view for cyclone tracks and flood-station maps",
+                attribution = "Esri, Maxar, Earthstar Geographics",
+                url = "https://www.arcgis.com"
+            ),
+            DataSourceCreditEntry(
                 name = when (language) {
                     AppLanguage.JAPANESE -> "気象庁 (JMA)"
                     AppLanguage.KOREAN -> "일본 기상청 (JMA)"
@@ -2061,7 +2075,7 @@ fun PrivacyPolicyDialog(
                             AppLanguage.ENGLISH -> listOf(
                                 "• Location (Optional): Used solely to fetch forecasts, nowcasts, disaster alerts, and reverse geocoding. Background access occurs only if explicitly enabled by you.",
                                 "• Search Queries: Sent to Photon (OpenStreetMap) for city lookup.",
-                                "• Third-Party Providers: Open-Meteo, NDMA SACHET (IMD/NDMA, India), JTWC (via NOAA), FFWC (Bangladesh), BMD (Bangladesh), JMA, MOE Japan (Soramame), GSI, NOAA/NWS, IEM, MeteoAlarm, WMO, GDACS, RainViewer, Photon, and Google Maps SDK.",
+                                "• Third-Party Providers: Open-Meteo, NDMA SACHET (IMD/NDMA, India), JTWC (via NOAA), FFWC (Bangladesh), BMD (Bangladesh), JMA, MOE Japan (Soramame), GSI, NOAA/NWS, IEM, MeteoAlarm, WMO, GDACS, RainViewer, Photon, OpenStreetMap/Esri (map tiles), and Google Maps SDK.",
                                 "• On-Device Storage: Saved cities, weather caches, and preferences stay locally on your device."
                             )
                             AppLanguage.SPANISH -> listOf(

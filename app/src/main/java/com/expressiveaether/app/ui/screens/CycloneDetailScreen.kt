@@ -19,8 +19,13 @@ import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Path
@@ -33,13 +38,17 @@ import androidx.compose.ui.unit.sp
 import com.expressiveaether.app.data.AppLanguage
 import com.expressiveaether.app.data.City
 import com.expressiveaether.app.data.CycloneCategory
+import com.expressiveaether.app.data.CycloneFormationAlert
 import com.expressiveaether.app.data.CyclonePosition
 import com.expressiveaether.app.data.CycloneState
+import com.expressiveaether.app.data.CycloneStorm
+import com.expressiveaether.app.data.WatchMapData
 import com.expressiveaether.app.data.WeatherData
 import com.expressiveaether.app.data.knotsToKmh
 import com.expressiveaether.app.theme.ThemeMode
 import com.expressiveaether.app.theme.ThemePreset
 import com.expressiveaether.app.ui.components.DetailScaffold
+import com.expressiveaether.app.ui.components.WatchMap
 import com.expressiveaether.app.ui.components.WeatherAlertColors
 import com.expressiveaether.app.ui.components.WeatherWarningType
 import java.text.SimpleDateFormat
@@ -52,8 +61,9 @@ import kotlin.math.floor
 
 /**
  * Cyclone Watch detail screen — current position, winds in kt and km/h,
- * movement, the forecast track as a table and a simple Canvas plot
- * (no map tiles, no WebView), plus the JTWC attribution block.
+ * movement, the forecast track as a table and a real street/satellite map
+ * (MapLibre; the simple Canvas plot remains as an offline fallback),
+ * plus the JTWC attribution block.
  * All text is English: the Cyclone Watch feature is English-only.
  */
 @Composable
@@ -195,6 +205,7 @@ fun CycloneDetailScreen(
                         color = colors.contentColor.copy(alpha = 0.8f)
                     )
                 }
+                CycloneFormationMapSection(alert = alert)
                 Spacer(modifier = Modifier.height(14.dp))
                 CycloneInfoCard {
                     SectionTitle("Formation alert details")
@@ -258,6 +269,11 @@ fun CycloneDetailScreen(
                         color = colors.contentColor.copy(alpha = 0.8f)
                     )
                 }
+                val plotPoints = buildList {
+                    storm.position?.let { add("Now" to it) }
+                    storm.forecasts.forEach { add("+${it.hoursAhead}h" to it.position) }
+                }
+                CycloneMapSection(storm = storm, plotPoints = plotPoints)
                 Spacer(modifier = Modifier.height(14.dp))
                 CycloneInfoCard {
                     SectionTitle("Current position & winds")
@@ -274,28 +290,6 @@ fun CycloneDetailScreen(
                             text = "Detailed figures could not be read from this bulletin.",
                             fontSize = 13.5.sp,
                             lineHeight = 19.sp
-                        )
-                    }
-                }
-
-                val plotPoints = buildList {
-                    storm.position?.let { add("Now" to it) }
-                    storm.forecasts.forEach { add("+${it.hoursAhead}h" to it.position) }
-                }
-                if (plotPoints.size >= 2) {
-                    Spacer(modifier = Modifier.height(14.dp))
-                    CycloneInfoCard {
-                        SectionTitle("Forecast track")
-                        CycloneTrackPlot(
-                            points = plotPoints,
-                            modifier = Modifier
-                                .fillMaxWidth()
-                                .height(250.dp)
-                        )
-                        Text(
-                            text = "Track points from the JTWC warning. Not an official forecast map — see the table below for exact figures.",
-                            fontSize = 11.5.sp,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant
                         )
                     }
                 }
@@ -498,8 +492,91 @@ private fun CycloneAttributionCard() {
 }
 
 /**
+ * Real street/satellite track map for an active storm. If the map fails
+ * to load (e.g. no connection for tiles), the Canvas track plot below is
+ * shown in its place.
+ */
+@Composable
+private fun CycloneMapSection(
+    storm: CycloneStorm,
+    plotPoints: List<Pair<String, CyclonePosition>>
+) {
+    val overlay = remember(storm) { WatchMapData.cycloneOverlay(storm) }
+    var mapFailed by remember { mutableStateOf(false) }
+    when {
+        overlay != null && !mapFailed -> {
+            CycloneInfoCard {
+                SectionTitle("Track map")
+                WatchMap(
+                    overlay = overlay,
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .height(320.dp)
+                        .clip(RoundedCornerShape(14.dp)),
+                    onError = { mapFailed = true }
+                )
+                Spacer(modifier = Modifier.height(8.dp))
+                Text(
+                    text = "Current position (red) and the JTWC forecast track (dashed). Switch between street and satellite views with the toggle on the map.",
+                    fontSize = 11.5.sp,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                )
+            }
+        }
+
+        plotPoints.size >= 2 -> {
+            CycloneInfoCard {
+                SectionTitle("Forecast track")
+                CycloneTrackPlot(
+                    points = plotPoints,
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .height(250.dp)
+                )
+                Text(
+                    text = "Track points from the JTWC warning. Not an official forecast map — see the table below for exact figures.",
+                    fontSize = 11.5.sp,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                )
+            }
+        }
+    }
+}
+
+/**
+ * Real street/satellite map for a formation alert's center and formation
+ * area. If the map fails to load it is simply omitted — the alert details
+ * below still carry the same coordinates in text.
+ */
+@Composable
+private fun CycloneFormationMapSection(alert: CycloneFormationAlert) {
+    val overlay = remember(alert) { WatchMapData.formationOverlay(alert) }
+    var mapFailed by remember { mutableStateOf(false) }
+    if (overlay != null && !mapFailed) {
+        CycloneInfoCard {
+            SectionTitle("Formation area map")
+            WatchMap(
+                overlay = overlay,
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .height(320.dp)
+                    .clip(RoundedCornerShape(14.dp)),
+                onError = { mapFailed = true }
+            )
+            Spacer(modifier = Modifier.height(8.dp))
+            Text(
+                text = "Circulation center and the line along which a cyclone may form. Switch between street and satellite views with the toggle on the map.",
+                fontSize = 11.5.sp,
+                color = MaterialTheme.colorScheme.onSurfaceVariant
+            )
+        }
+    }
+}
+
+/**
  * Minimal lat/lon track plot: graticule lines with degree labels, a
  * polyline through the fixes, and a labelled dot per fix. No map tiles.
+ * Kept as the fallback when the real map cannot load.
  */
 @Composable
 private fun CycloneTrackPlot(

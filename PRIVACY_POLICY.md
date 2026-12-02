@@ -33,6 +33,7 @@ The app contacts the following public services directly from your device to fetc
 - **NDMA SACHET** (sachet.ndma.gov.in) — India disaster alerts issued by IMD and state disaster management authorities (fetched only for locations in India)
 - **FFWC** (api.ffwc.gov.bd) — Bangladesh river water levels and flood danger levels from the Flood Forecasting & Warning Centre, BWDB (fetched only for locations in Bangladesh)
 - **BMD** (bmd.gov.bd) — official weather warning bulletins from the Bangladesh Meteorological Department (fetched only for locations in Bangladesh)
+- **OpenFreeMap / OpenStreetMap** (tiles.openfreemap.org) and **Esri World Imagery** (server.arcgisonline.com) — street and satellite map tiles for the Cyclone Watch and Flood Watch detail maps (fetched only when you open one of those detail maps)
 - **RainViewer** (rainviewer.com) — global radar imagery
 - **Photon by komoot** (photon.komoot.io) — city search
 - **Google Maps SDK** — the interactive map. The Maps SDK may collect diagnostics and location data under [Google's Privacy Policy](https://policies.google.com/privacy).

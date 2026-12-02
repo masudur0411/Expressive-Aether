@@ -19,8 +19,13 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
@@ -32,10 +37,12 @@ import com.expressiveaether.app.data.FloodStationRange
 import com.expressiveaether.app.data.FloodStation
 import com.expressiveaether.app.data.FloodStatus
 import com.expressiveaether.app.data.FloodTrend
+import com.expressiveaether.app.data.WatchMapData
 import com.expressiveaether.app.data.WeatherData
 import com.expressiveaether.app.theme.ThemeMode
 import com.expressiveaether.app.theme.ThemePreset
 import com.expressiveaether.app.ui.components.DetailScaffold
+import com.expressiveaether.app.ui.components.WatchMap
 import com.expressiveaether.app.ui.components.WeatherAlertColors
 import com.expressiveaether.app.ui.components.WeatherWarningType
 import com.expressiveaether.app.ui.components.formatBdTime
@@ -47,10 +54,10 @@ import java.util.Locale
 
 /**
  * Flood Watch detail screen — summary for the selected Bangladesh city,
- * then every nearby FFWC gauging station with its latest water level,
- * danger level, margin, status and ~24h trend, plus the FFWC attribution
- * block. All text is English: the Flood Watch feature is English-only.
- * No map tiles, no WebView.
+ * a real street/satellite map of the stations, then every nearby FFWC
+ * gauging station with its latest water level, danger level, margin,
+ * status and ~24h trend, plus the FFWC attribution block.
+ * All text is English: the Flood Watch feature is English-only.
  */
 @Composable
 fun FloodDetailScreen(
@@ -170,6 +177,7 @@ fun FloodDetailScreen(
                     )
                 }
                 Spacer(modifier = Modifier.height(14.dp))
+                FloodMapSection(current.stations, city, cityName)
                 StationSection(current.stations, current.range, cityName)
             }
 
@@ -197,6 +205,7 @@ fun FloodDetailScreen(
                     )
                 }
                 Spacer(modifier = Modifier.height(14.dp))
+                FloodMapSection(current.stations, city, cityName)
                 StationSection(current.stations, current.range, cityName)
             }
 
@@ -224,6 +233,7 @@ fun FloodDetailScreen(
                     )
                 }
                 Spacer(modifier = Modifier.height(14.dp))
+                FloodMapSection(current.stations, city, cityName)
                 StationSection(current.stations, current.range, cityName)
             }
         }
@@ -231,6 +241,42 @@ fun FloodDetailScreen(
         Spacer(modifier = Modifier.height(14.dp))
         FloodAttributionCard()
     }
+}
+
+/**
+ * Real street/satellite map of the listed stations (coloured by status)
+ * and the selected city. If the map fails to load it is omitted — the
+ * station list below carries the same information in text.
+ */
+@Composable
+private fun FloodMapSection(
+    stations: List<FloodStation>,
+    city: City,
+    cityName: String
+) {
+    if (stations.isEmpty()) return
+    val overlay = remember(stations, city) { WatchMapData.floodOverlay(stations, city) }
+    var mapFailed by remember { mutableStateOf(false) }
+    if (mapFailed) return
+    FloodInfoCard {
+        SectionTitle("Station map")
+        WatchMap(
+            overlay = overlay,
+            modifier = Modifier
+                .fillMaxWidth()
+                .height(300.dp)
+                .clip(RoundedCornerShape(14.dp)),
+            onError = { mapFailed = true }
+        )
+        Spacer(modifier = Modifier.height(8.dp))
+        Text(
+            text = "Stations: green = normal, orange = near danger level, red = above danger level. " +
+                "Blue = $cityName. Switch between street and satellite views with the toggle on the map.",
+            fontSize = 11.5.sp,
+            color = MaterialTheme.colorScheme.onSurfaceVariant
+        )
+    }
+    Spacer(modifier = Modifier.height(14.dp))
 }
 
 @Composable

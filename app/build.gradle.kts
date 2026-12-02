@@ -219,6 +219,10 @@ dependencies {
   // OkHttp (HTTP/2 Multiplexing & Connection Pooling for ultra-fast tile streaming)
   implementation(libs.okhttp)
 
+  // MapLibre Android SDK — open-source maps for the Cyclone/Flood detail
+  // screens (OpenFreeMap street tiles + Esri satellite tiles, no API key)
+  implementation(libs.maplibre.android.sdk)
+
   // WorkManager (Persistent, doze-proof background scheduling)
   implementation(libs.androidx.work)
 
