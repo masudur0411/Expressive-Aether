@@ -140,6 +140,10 @@
             android:exported="false" />
 
         <activity
+            android:name=".ui.screens.CycloneDetailActivity"
+            android:exported="false" />
+
+        <activity
             android:name=".ui.screens.SetupActivity"
             android:exported="false" />
 

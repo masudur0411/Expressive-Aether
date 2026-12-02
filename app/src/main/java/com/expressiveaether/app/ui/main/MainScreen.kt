@@ -130,6 +130,7 @@ import com.expressiveaether.app.ui.components.TabletWeatherHeader
 import androidx.compose.ui.zIndex
 import com.expressiveaether.app.ui.components.WeeklyForecastSection
 import com.expressiveaether.app.ui.components.KikikuruWarningBanner
+import com.expressiveaether.app.ui.components.CycloneWatchCard
 import com.expressiveaether.app.ui.components.MunicipalityDisasterBanner
 import com.expressiveaether.app.ui.components.PrecipitationNowcastCard
 
@@ -150,6 +151,8 @@ import com.expressiveaether.app.data.WeatherData
 import com.expressiveaether.app.data.GlobalAlertItem
 import com.expressiveaether.app.ui.screens.AlertDetailActivity
 import com.expressiveaether.app.ui.screens.AlertDetailDataHolder
+import com.expressiveaether.app.ui.screens.CycloneDetailActivity
+import com.expressiveaether.app.ui.screens.CycloneWatchDataHolder
 
 @OptIn(ExperimentalMaterial3Api::class, ExperimentalMaterial3ExpressiveApi::class)
 @Composable
@@ -778,6 +781,22 @@ fun MainScreen(
                                                 }
                                             )
 
+                                            // Cyclone Watch (North Indian Ocean, JTWC via NOAA)
+                                            CycloneWatchCard(
+                                                onOpenDetail = { cycloneState ->
+                                                    CycloneWatchDataHolder.set(
+                                                        state = cycloneState,
+                                                        weather = weather,
+                                                        city = uiState.selectedCity,
+                                                        language = uiState.language,
+                                                        weatherAdaptiveThemeEnabled = uiState.weatherAdaptiveThemeEnabled,
+                                                        themePreset = uiState.themePreset,
+                                                        themeMode = uiState.themeMode
+                                                    )
+                                                    context.startActivity(Intent(context, CycloneDetailActivity::class.java))
+                                                }
+                                            )
+
                                             // 降雨予測・接近＆止むまでのカウントダウンボックス (雨天時は確実に表示)
                                             val rawNowcastTablet = uiState.precipitationNowcastOverride ?: weather.precipitationNowcast
                                             val isRainWeatherTablet = PrecipitationAnalyzer.isRainWeather(weather)
@@ -1141,6 +1160,22 @@ fun MainScreen(
                                 },
                                 onBannerClick = {
                                     navigateToAlertDetailPage(null, weather, currentAlertInfo, activeGlobalAlertsMobile)
+                                }
+                            )
+
+                            // Cyclone Watch (North Indian Ocean, JTWC via NOAA)
+                            CycloneWatchCard(
+                                onOpenDetail = { cycloneState ->
+                                    CycloneWatchDataHolder.set(
+                                        state = cycloneState,
+                                        weather = weather,
+                                        city = uiState.selectedCity,
+                                        language = uiState.language,
+                                        weatherAdaptiveThemeEnabled = uiState.weatherAdaptiveThemeEnabled,
+                                        themePreset = uiState.themePreset,
+                                        themeMode = uiState.themeMode
+                                    )
+                                    context.startActivity(Intent(context, CycloneDetailActivity::class.java))
                                 }
                             )
 
