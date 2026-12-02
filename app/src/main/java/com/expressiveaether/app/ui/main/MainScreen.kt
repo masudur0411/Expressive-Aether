@@ -134,6 +134,7 @@ import com.expressiveaether.app.ui.components.BmdWarningCard
 import com.expressiveaether.app.ui.components.CycloneWatchCard
 import com.expressiveaether.app.ui.components.FloodWatchCard
 import com.expressiveaether.app.ui.components.MunicipalityDisasterBanner
+import com.expressiveaether.app.ui.components.WeatherRadarCard
 import com.expressiveaether.app.ui.components.PrecipitationNowcastCard
 
 import com.expressiveaether.app.data.RainStatus
@@ -159,6 +160,8 @@ import com.expressiveaether.app.ui.screens.CycloneDetailActivity
 import com.expressiveaether.app.ui.screens.CycloneWatchDataHolder
 import com.expressiveaether.app.ui.screens.FloodDetailActivity
 import com.expressiveaether.app.ui.screens.FloodWatchDataHolder
+import com.expressiveaether.app.ui.screens.RadarActivity
+import com.expressiveaether.app.ui.screens.RadarDataHolder
 import com.expressiveaether.app.data.FfwcRepository
 
 @OptIn(ExperimentalMaterial3Api::class, ExperimentalMaterial3ExpressiveApi::class)
@@ -804,6 +807,21 @@ fun MainScreen(
                                                 }
                                             )
 
+                                            // Weather Radar (RainViewer frames on MapLibre) — all cities
+                                            WeatherRadarCard(
+                                                onClick = {
+                                                    RadarDataHolder.set(
+                                                        weather = weather,
+                                                        city = uiState.selectedCity,
+                                                        language = uiState.language,
+                                                        weatherAdaptiveThemeEnabled = uiState.weatherAdaptiveThemeEnabled,
+                                                        themePreset = uiState.themePreset,
+                                                        themeMode = uiState.themeMode
+                                                    )
+                                                    context.startActivity(Intent(context, RadarActivity::class.java))
+                                                }
+                                            )
+
                                             // Flood Watch (Bangladesh rivers, FFWC) — Bangladesh cities only
                                             if (FfwcRepository.isBangladesh(uiState.selectedCity)) {
                                                 FloodWatchCard(
@@ -1218,6 +1236,21 @@ fun MainScreen(
                                         themeMode = uiState.themeMode
                                     )
                                     context.startActivity(Intent(context, CycloneDetailActivity::class.java))
+                                }
+                            )
+
+                            // Weather Radar (RainViewer frames on MapLibre) — all cities
+                            WeatherRadarCard(
+                                onClick = {
+                                    RadarDataHolder.set(
+                                        weather = weather,
+                                        city = uiState.selectedCity,
+                                        language = uiState.language,
+                                        weatherAdaptiveThemeEnabled = uiState.weatherAdaptiveThemeEnabled,
+                                        themePreset = uiState.themePreset,
+                                        themeMode = uiState.themeMode
+                                    )
+                                    context.startActivity(Intent(context, RadarActivity::class.java))
                                 }
                             )
 

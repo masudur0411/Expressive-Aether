@@ -152,6 +152,10 @@
             android:exported="false" />
 
         <activity
+            android:name=".ui.screens.RadarActivity"
+            android:exported="false" />
+
+        <activity
             android:name=".ui.screens.SetupActivity"
             android:exported="false" />
 

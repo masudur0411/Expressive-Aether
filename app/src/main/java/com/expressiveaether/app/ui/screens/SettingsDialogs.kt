@@ -1086,7 +1086,7 @@ fun DataSourcesCreditsDialog(
                     AppLanguage.KOREAN -> "세계 각국의 기상 레이더 관측망을 통합한 글로벌 실황 레이더 타일 및 타임라인"
                     AppLanguage.SIMPLIFIED_CHINESE -> "全球多国气象雷达整合实况切片与时间轴"
                     AppLanguage.TRADITIONAL_CHINESE -> "全球多國氣象雷達整合實況圖磚與時間軸"
-                    AppLanguage.ENGLISH -> "Global weather radar data used for precipitation alerts and nowcasts"
+                    AppLanguage.ENGLISH -> "Global weather radar data for the live radar map, precipitation alerts and nowcasts"
                     AppLanguage.SPANISH -> "Mosaico global compuesto de radares meteorológicos y línea de tiempo"
                     AppLanguage.FRENCH -> "Tuiles radar météo mondiales composites et chronologie"
                     AppLanguage.PORTUGUESE -> "Mosaico global composto de radares meteorológicos e linha do tempo"

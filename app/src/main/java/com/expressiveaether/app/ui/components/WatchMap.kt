@@ -64,13 +64,13 @@ import org.maplibre.android.style.sources.GeoJsonSource
  * (the Cyclone screen falls back to its Canvas track plot).
  */
 
-private const val STREET_STYLE_URL = "https://tiles.openfreemap.org/styles/liberty"
-private const val STREET_ATTRIBUTION = "© OpenStreetMap contributors · OpenFreeMap"
-private const val SATELLITE_ATTRIBUTION = "Esri, Maxar, Earthstar Geographics"
+internal const val STREET_STYLE_URL = "https://tiles.openfreemap.org/styles/liberty"
+internal const val STREET_ATTRIBUTION = "© OpenStreetMap contributors · OpenFreeMap"
+internal const val SATELLITE_ATTRIBUTION = "Esri, Maxar, Earthstar Geographics"
 
 /** Esri World Imagery as a hand-built style; glyphs come from OpenFreeMap
  *  (same host/fonts as the street style) so point labels render here too. */
-private val SATELLITE_STYLE_JSON = """
+internal val SATELLITE_STYLE_JSON = """
 {
   "version": 8,
   "name": "Satellite",
@@ -266,7 +266,7 @@ fun WatchMap(
 }
 
 @Composable
-private fun WatchModeChip(
+internal fun WatchModeChip(
     label: String,
     selected: Boolean,
     onClick: () -> Unit
