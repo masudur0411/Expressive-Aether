@@ -52,6 +52,10 @@ object FfwcRepository {
     internal const val MAX_DISTANCE_KM = 75.0
     internal const val MAX_STATIONS = 15
 
+    /** How many of the nearest reporting stations the fallback shows when
+     *  no station within [MAX_DISTANCE_KM] is reporting. */
+    internal const val FALLBACK_STATION_COUNT = 3
+
     private const val RECENT_CACHE_TTL_MS = 30 * 60 * 1000L
     private const val STATIONS_CACHE_TTL_MS = 6 * 60 * 60 * 1000L
     private const val HOUR_MS = 60L * 60L * 1000L
@@ -200,16 +204,32 @@ object FfwcRepository {
         checkedAtMillis: Long
     ): FloodState {
         val nearby = nearbyStations(stations, readings, cityLat, cityLon)
-        if (nearby.isEmpty()) return FloodState.NoStationsNearby(checkedAtMillis)
-        val latestObserved = nearby.maxOf { it.latestObservedAtMillis }
-        val worst = nearby.maxByOrNull { it.marginM } ?: nearby.first()
+        if (nearby.isNotEmpty()) {
+            return stateFor(nearby, FloodStationRange.NEARBY, checkedAtMillis)
+        }
+        // Nothing reporting within range (common in the dry season, when
+        // whole districts go silent): fall back to the nearest reporting
+        // stations anywhere in Bangladesh, so the city still shows real
+        // river data instead of a blank card.
+        val fallback = nearestReportingStations(stations, readings, cityLat, cityLon)
+        if (fallback.isEmpty()) return FloodState.NoStationsNearby(checkedAtMillis)
+        return stateFor(fallback, FloodStationRange.FALLBACK, checkedAtMillis)
+    }
+
+    private fun stateFor(
+        stations: List<FloodStation>,
+        range: FloodStationRange,
+        checkedAtMillis: Long
+    ): FloodState {
+        val latestObserved = stations.maxOf { it.latestObservedAtMillis }
+        val worst = stations.maxByOrNull { it.marginM } ?: stations.first()
         return when {
-            nearby.any { it.status == FloodStatus.ABOVE_DANGER } ->
-                FloodState.AboveDangerPresent(nearby, worst, latestObserved, checkedAtMillis)
-            nearby.any { it.status == FloodStatus.WARNING } ->
-                FloodState.WarningPresent(nearby, worst, latestObserved, checkedAtMillis)
+            stations.any { it.status == FloodStatus.ABOVE_DANGER } ->
+                FloodState.AboveDangerPresent(stations, worst, latestObserved, checkedAtMillis, range)
+            stations.any { it.status == FloodStatus.WARNING } ->
+                FloodState.WarningPresent(stations, worst, latestObserved, checkedAtMillis, range)
             else ->
-                FloodState.AllNormal(nearby, nearby.first(), latestObserved, checkedAtMillis)
+                FloodState.AllNormal(stations, stations.first(), latestObserved, checkedAtMillis, range)
         }
     }
 
@@ -222,11 +242,34 @@ object FfwcRepository {
         readings: Map<Int, List<FfwcObservation>>,
         cityLat: Double,
         cityLon: Double
+    ): List<FloodStation> =
+        selectStations(stations, readings, cityLat, cityLon, MAX_DISTANCE_KM, MAX_STATIONS)
+
+    /**
+     * The [count] nearest stations with observations, at any distance —
+     * the fallback used when nothing within range is reporting.
+     */
+    internal fun nearestReportingStations(
+        stations: List<FfwcStationBase>,
+        readings: Map<Int, List<FfwcObservation>>,
+        cityLat: Double,
+        cityLon: Double,
+        count: Int = FALLBACK_STATION_COUNT
+    ): List<FloodStation> =
+        selectStations(stations, readings, cityLat, cityLon, null, count)
+
+    private fun selectStations(
+        stations: List<FfwcStationBase>,
+        readings: Map<Int, List<FfwcObservation>>,
+        cityLat: Double,
+        cityLon: Double,
+        maxDistanceKm: Double?,
+        cap: Int
     ): List<FloodStation> {
         return stations.mapNotNull { base ->
             val series = readings[base.id]?.takeIf { it.isNotEmpty() } ?: return@mapNotNull null
             val distanceKm = calculateDistanceKm(cityLat, cityLon, base.lat, base.lon)
-            if (distanceKm > MAX_DISTANCE_KM) return@mapNotNull null
+            if (maxDistanceKm != null && distanceKm > maxDistanceKm) return@mapNotNull null
             val latest = series.maxByOrNull { it.atMillis } ?: return@mapNotNull null
             FloodStation(
                 id = base.id,
@@ -242,7 +285,7 @@ object FfwcRepository {
                 trend = trendFor(series, latest),
                 distanceKm = distanceKm
             )
-        }.sortedBy { it.distanceKm }.take(MAX_STATIONS)
+        }.sortedBy { it.distanceKm }.take(cap)
     }
 
     /**

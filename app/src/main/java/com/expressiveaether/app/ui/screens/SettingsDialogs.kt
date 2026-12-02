@@ -916,6 +916,13 @@ fun DataSourcesCreditsDialog(
                 url = "https://ffwc.gov.bd"
             ),
             DataSourceCreditEntry(
+                name = "Bangladesh Meteorological Department (BMD)",
+                category = "Bangladesh Weather Warnings",
+                usage = "Official warning bulletins — riverport and marine warnings, port signals, special weather bulletins and severe-weather warnings for Bangladesh",
+                attribution = "Bulletins provided by BMD, Government of Bangladesh",
+                url = "https://bmd.gov.bd"
+            ),
+            DataSourceCreditEntry(
                 name = when (language) {
                     AppLanguage.JAPANESE -> "気象庁 (JMA)"
                     AppLanguage.KOREAN -> "일본 기상청 (JMA)"
@@ -2054,7 +2061,7 @@ fun PrivacyPolicyDialog(
                             AppLanguage.ENGLISH -> listOf(
                                 "• Location (Optional): Used solely to fetch forecasts, nowcasts, disaster alerts, and reverse geocoding. Background access occurs only if explicitly enabled by you.",
                                 "• Search Queries: Sent to Photon (OpenStreetMap) for city lookup.",
-                                "• Third-Party Providers: Open-Meteo, NDMA SACHET (IMD/NDMA, India), JTWC (via NOAA), FFWC (Bangladesh), JMA, MOE Japan (Soramame), GSI, NOAA/NWS, IEM, MeteoAlarm, WMO, GDACS, RainViewer, Photon, and Google Maps SDK.",
+                                "• Third-Party Providers: Open-Meteo, NDMA SACHET (IMD/NDMA, India), JTWC (via NOAA), FFWC (Bangladesh), BMD (Bangladesh), JMA, MOE Japan (Soramame), GSI, NOAA/NWS, IEM, MeteoAlarm, WMO, GDACS, RainViewer, Photon, and Google Maps SDK.",
                                 "• On-Device Storage: Saved cities, weather caches, and preferences stay locally on your device."
                             )
                             AppLanguage.SPANISH -> listOf(

@@ -151,6 +151,74 @@ class FfwcRepositoryTest {
         assertEquals(FloodTrend.STEADY, state.nearest.trend)
         assertEquals(state.nearest.latestObservedAtMillis, state.latestObservedAtMillis)
         assertEquals(999L, state.checkedAtMillis)
+        assertEquals(FloodStationRange.NEARBY, state.range)
+    }
+
+    @Test
+    fun `buildState falls back to nearest reporting stations when none are within 75 km`() {
+        val stations = FfwcRepository.parseStations(stationsJson)
+        // Only Bandarban (station 6, ~290 km away) is reporting. Dhaka's own
+        // gauges are silent — the dry-season Dhaka case from the real app.
+        val readings = FfwcRepository.parseObservations(bandarbanObservedJson)
+        val state = FfwcRepository.buildState(stations, readings, 23.8103, 90.4125, 555L)
+        assertTrue(state is FloodState.AllNormal)
+        state as FloodState.AllNormal
+        assertEquals(FloodStationRange.FALLBACK, state.range)
+        assertEquals(listOf(6), state.stations.map { it.id })
+        assertEquals(6, state.nearest.id)
+        assertTrue(state.nearest.distanceKm > FfwcRepository.MAX_DISTANCE_KM)
+        assertEquals(555L, state.checkedAtMillis)
+    }
+
+    @Test
+    fun `fallback is capped at the three nearest reporting stations, sorted by distance`() {
+        // The three real fixture stations plus two synthetic ones, all
+        // reporting; the city (Panchagarh, far north-west) is over 75 km
+        // from every one of them.
+        val fiveStationsJson = """
+[
+{"id": 6, "name": "Bandarban", "river": "Sangu", "basin": "SE Hill", "dangerlevel": "14.80", "district": "Bandarban", "long": "92.216246", "lat": "22.194878"},
+{"id": 32, "name": "Dhaka", "river": "Buriganga", "basin": "Brahmaputra", "dangerlevel": "5.55", "district": "Dhaka", "long": "90.419454", "lat": "23.696849"},
+{"id": 41, "name": "Tongi", "river": "Tongi Khal", "basin": "Brahmaputra", "dangerlevel": "5.65", "district": "Gazipur", "long": "90.401300", "lat": "23.881792"},
+{"id": 201, "name": "Bogura", "river": "Karatoa", "basin": "Brahmaputra", "dangerlevel": "12.00", "district": "Bogura", "long": "89.370000", "lat": "24.850000"},
+{"id": 202, "name": "Tetulia", "river": "Mahananda", "basin": "Ganges", "dangerlevel": "10.00", "district": "Panchagarh", "long": "89.000000", "lat": "25.700000"}
+]
+""".trimIndent()
+        val readings = FfwcRepository.parseObservations(
+            """{"6": [{"2026-12-01 09": "4.04"}], "32": [{"2026-12-01 09": "1.78"}], "41": [{"2026-12-01 09": "2.02"}], "201": [{"2026-12-01 09": "6.00"}], "202": [{"2026-12-01 09": "5.00"}]}"""
+        )
+        val stations = FfwcRepository.parseStations(fiveStationsJson)
+        assertEquals(5, stations.size)
+
+        val fallback = FfwcRepository.nearestReportingStations(stations, readings, 26.34, 88.55)
+        // Tetulia (~84 km), Bogura (~185 km), Tongi (~330 km) — Dhaka and
+        // Bandarban are further away and fall off the cap of three.
+        assertEquals(listOf(202, 201, 41), fallback.map { it.id })
+        assertTrue(fallback.all { it.distanceKm > FfwcRepository.MAX_DISTANCE_KM })
+        assertTrue(fallback.zipWithNext().all { (a, b) -> a.distanceKm < b.distanceKm })
+
+        val state = FfwcRepository.buildState(stations, readings, 26.34, 88.55, 7L)
+        assertTrue(state is FloodState.AllNormal)
+        state as FloodState.AllNormal
+        assertEquals(FloodStationRange.FALLBACK, state.range)
+        assertEquals(3, state.stations.size)
+        assertEquals(202, state.nearest.id)
+    }
+
+    @Test
+    fun `nearby stations are preferred and fallback stations never leak in`() {
+        val stations = FfwcRepository.parseStations(stationsJson)
+        // Bandarban town: station 6 is right there; station 32 (Dhaka) is
+        // also reporting but ~290 km away — with a nearby hit present, the
+        // state must contain station 6 only, flagged NEARBY.
+        val readings = FfwcRepository.parseObservations(
+            """{"6": [{"2026-12-01 09": "4.04"}], "32": [{"2026-12-01 09": "1.78"}]}"""
+        )
+        val state = FfwcRepository.buildState(stations, readings, 22.1953, 92.2184, 3L)
+        assertTrue(state is FloodState.AllNormal)
+        state as FloodState.AllNormal
+        assertEquals(FloodStationRange.NEARBY, state.range)
+        assertEquals(listOf(6), state.stations.map { it.id })
     }
 
     @Test

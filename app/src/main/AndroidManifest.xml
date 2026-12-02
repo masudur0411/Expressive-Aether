@@ -148,6 +148,10 @@
             android:exported="false" />
 
         <activity
+            android:name=".ui.screens.BmdWarningDetailActivity"
+            android:exported="false" />
+
+        <activity
             android:name=".ui.screens.SetupActivity"
             android:exported="false" />
 

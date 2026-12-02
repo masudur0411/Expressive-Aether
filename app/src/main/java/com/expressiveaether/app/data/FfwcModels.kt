@@ -72,35 +72,49 @@ object FloodLevels {
     }
 }
 
+/**
+ * Whether a state's stations are the ones within range of the city
+ * ([NEARBY]) or the nearest reporting stations used as a [FALLBACK] when
+ * no station within range is reporting — so a Bangladesh city always has
+ * real river data to show, never a blank card.
+ */
+enum class FloodStationRange {
+    NEARBY,
+    FALLBACK
+}
+
 /** The sealed Flood Watch state surfaced to the UI. */
 sealed interface FloodState {
-    /** No station with observations lies within range of the city. */
+    /** No station anywhere has observations right now. */
     data class NoStationsNearby(val checkedAtMillis: Long) : FloodState
 
-    /** Every nearby river is comfortably below its danger level. */
+    /** Every listed river is comfortably below its danger level. */
     data class AllNormal(
         val stations: List<FloodStation>,
         val nearest: FloodStation,
         val latestObservedAtMillis: Long,
-        val checkedAtMillis: Long
+        val checkedAtMillis: Long,
+        val range: FloodStationRange = FloodStationRange.NEARBY
     ) : FloodState
 
-    /** At least one nearby river is within the warning band of its danger level. */
+    /** At least one listed river is within the warning band of its danger level. */
     data class WarningPresent(
         val stations: List<FloodStation>,
         /** The station closest to (or over) its danger level. */
         val worst: FloodStation,
         val latestObservedAtMillis: Long,
-        val checkedAtMillis: Long
+        val checkedAtMillis: Long,
+        val range: FloodStationRange = FloodStationRange.NEARBY
     ) : FloodState
 
-    /** At least one nearby river is at or above its danger level. */
+    /** At least one listed river is at or above its danger level. */
     data class AboveDangerPresent(
         val stations: List<FloodStation>,
         /** The station furthest over its danger level. */
         val worst: FloodStation,
         val latestObservedAtMillis: Long,
-        val checkedAtMillis: Long
+        val checkedAtMillis: Long,
+        val range: FloodStationRange = FloodStationRange.NEARBY
     ) : FloodState
 
     /** FFWC data could not be fetched. Never an error UI. */

@@ -130,6 +130,7 @@ import com.expressiveaether.app.ui.components.TabletWeatherHeader
 import androidx.compose.ui.zIndex
 import com.expressiveaether.app.ui.components.WeeklyForecastSection
 import com.expressiveaether.app.ui.components.KikikuruWarningBanner
+import com.expressiveaether.app.ui.components.BmdWarningCard
 import com.expressiveaether.app.ui.components.CycloneWatchCard
 import com.expressiveaether.app.ui.components.FloodWatchCard
 import com.expressiveaether.app.ui.components.MunicipalityDisasterBanner
@@ -152,6 +153,8 @@ import com.expressiveaether.app.data.WeatherData
 import com.expressiveaether.app.data.GlobalAlertItem
 import com.expressiveaether.app.ui.screens.AlertDetailActivity
 import com.expressiveaether.app.ui.screens.AlertDetailDataHolder
+import com.expressiveaether.app.ui.screens.BmdWarningDetailActivity
+import com.expressiveaether.app.ui.screens.BmdWarningDataHolder
 import com.expressiveaether.app.ui.screens.CycloneDetailActivity
 import com.expressiveaether.app.ui.screens.CycloneWatchDataHolder
 import com.expressiveaether.app.ui.screens.FloodDetailActivity
@@ -818,6 +821,22 @@ fun MainScreen(
                                                         context.startActivity(Intent(context, FloodDetailActivity::class.java))
                                                     }
                                                 )
+
+                                                // BMD Warnings (Bangladesh bulletins) — Bangladesh cities only
+                                                BmdWarningCard(
+                                                    onOpenDetail = { bmdState ->
+                                                        BmdWarningDataHolder.set(
+                                                            state = bmdState,
+                                                            weather = weather,
+                                                            city = uiState.selectedCity,
+                                                            language = uiState.language,
+                                                            weatherAdaptiveThemeEnabled = uiState.weatherAdaptiveThemeEnabled,
+                                                            themePreset = uiState.themePreset,
+                                                            themeMode = uiState.themeMode
+                                                        )
+                                                        context.startActivity(Intent(context, BmdWarningDetailActivity::class.java))
+                                                    }
+                                                )
                                             }
 
                                             // 降雨予測・接近＆止むまでのカウントダウンボックス (雨天時は確実に表示)
@@ -1217,6 +1236,24 @@ fun MainScreen(
                                             themeMode = uiState.themeMode
                                         )
                                         context.startActivity(Intent(context, FloodDetailActivity::class.java))
+                                    }
+                                )
+                            }
+
+                            // BMD Warnings (Bangladesh bulletins) — Bangladesh cities only
+                            if (FfwcRepository.isBangladesh(uiState.selectedCity)) {
+                                BmdWarningCard(
+                                    onOpenDetail = { bmdState ->
+                                        BmdWarningDataHolder.set(
+                                            state = bmdState,
+                                            weather = weather,
+                                            city = uiState.selectedCity,
+                                            language = uiState.language,
+                                            weatherAdaptiveThemeEnabled = uiState.weatherAdaptiveThemeEnabled,
+                                            themePreset = uiState.themePreset,
+                                            themeMode = uiState.themeMode
+                                        )
+                                        context.startActivity(Intent(context, BmdWarningDetailActivity::class.java))
                                     }
                                 )
                             }

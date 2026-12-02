@@ -28,6 +28,7 @@ import androidx.compose.ui.unit.sp
 import com.expressiveaether.app.data.AppLanguage
 import com.expressiveaether.app.data.City
 import com.expressiveaether.app.data.FloodState
+import com.expressiveaether.app.data.FloodStationRange
 import com.expressiveaether.app.data.FloodStation
 import com.expressiveaether.app.data.FloodStatus
 import com.expressiveaether.app.data.FloodTrend
@@ -117,13 +118,15 @@ fun FloodDetailScreen(
             is FloodState.NoStationsNearby -> {
                 FloodInfoCard {
                     Text(
-                        text = "🌊 No stations nearby",
+                        text = "🌊 No stations reporting",
                         fontSize = 16.sp,
                         fontWeight = FontWeight.Bold
                     )
                     Spacer(modifier = Modifier.height(6.dp))
                     Text(
-                        text = "There is no FFWC gauging station with recent observations within 75 km of $cityName.",
+                        text = "No FFWC gauging station has recent observations at the moment — " +
+                            "not near $cityName, and not anywhere else in Bangladesh either. " +
+                            "River levels appear here as soon as stations report again.",
                         fontSize = 13.5.sp,
                         lineHeight = 19.sp
                     )
@@ -145,10 +148,17 @@ fun FloodDetailScreen(
                     )
                     Spacer(modifier = Modifier.height(6.dp))
                     Text(
-                        text = "All ${current.stations.size} monitored stations near $cityName are below their danger levels. " +
-                            "Nearest: ${current.nearest.name} on the ${current.nearest.river} River, " +
-                            "${formatKm(current.nearest.distanceKm)} km away at ${formatMetres(current.nearest.latestLevelM)} m " +
-                            "(danger level ${formatMetres(current.nearest.dangerLevelM)} m).",
+                        text = if (current.range == FloodStationRange.FALLBACK) {
+                            "All ${current.stations.size} nearest reporting stations are below their danger levels. " +
+                                "Nearest: ${current.nearest.name} on the ${current.nearest.river} River, " +
+                                "${formatKm(current.nearest.distanceKm)} km away at ${formatMetres(current.nearest.latestLevelM)} m " +
+                                "(danger level ${formatMetres(current.nearest.dangerLevelM)} m)."
+                        } else {
+                            "All ${current.stations.size} monitored stations near $cityName are below their danger levels. " +
+                                "Nearest: ${current.nearest.name} on the ${current.nearest.river} River, " +
+                                "${formatKm(current.nearest.distanceKm)} km away at ${formatMetres(current.nearest.latestLevelM)} m " +
+                                "(danger level ${formatMetres(current.nearest.dangerLevelM)} m)."
+                        },
                         fontSize = 13.5.sp,
                         lineHeight = 19.sp
                     )
@@ -160,7 +170,7 @@ fun FloodDetailScreen(
                     )
                 }
                 Spacer(modifier = Modifier.height(14.dp))
-                StationListCard(current.stations)
+                StationSection(current.stations, current.range, cityName)
             }
 
             is FloodState.WarningPresent -> {
@@ -187,7 +197,7 @@ fun FloodDetailScreen(
                     )
                 }
                 Spacer(modifier = Modifier.height(14.dp))
-                StationListCard(current.stations)
+                StationSection(current.stations, current.range, cityName)
             }
 
             is FloodState.AboveDangerPresent -> {
@@ -214,7 +224,7 @@ fun FloodDetailScreen(
                     )
                 }
                 Spacer(modifier = Modifier.height(14.dp))
-                StationListCard(current.stations)
+                StationSection(current.stations, current.range, cityName)
             }
         }
 
@@ -224,9 +234,38 @@ fun FloodDetailScreen(
 }
 
 @Composable
-private fun StationListCard(stations: List<FloodStation>) {
+private fun StationSection(
+    stations: List<FloodStation>,
+    range: FloodStationRange,
+    cityName: String
+) {
+    if (range == FloodStationRange.FALLBACK) {
+        FloodInfoCard {
+            SectionTitle("Nearest reporting stations")
+            Text(
+                text = "No FFWC station within 75 km of $cityName is reporting right now, so the " +
+                    "closest stations with live data are shown instead. Each station's distance " +
+                    "from $cityName is listed below.",
+                fontSize = 13.sp,
+                lineHeight = 18.5.sp,
+                color = MaterialTheme.colorScheme.onSurfaceVariant
+            )
+        }
+        Spacer(modifier = Modifier.height(14.dp))
+    }
+    StationListCard(stations, range)
+}
+
+@Composable
+private fun StationListCard(stations: List<FloodStation>, range: FloodStationRange) {
     FloodInfoCard {
-        SectionTitle("Nearby stations (within 75 km)")
+        SectionTitle(
+            if (range == FloodStationRange.FALLBACK) {
+                "Nearest reporting stations"
+            } else {
+                "Nearby stations (within 75 km)"
+            }
+        )
         stations.forEachIndexed { index, station ->
             if (index > 0) {
                 HorizontalDivider(

@@ -32,6 +32,7 @@ The app contacts the following public services directly from your device to fetc
 - **MeteoAlarm** (meteoalarm.org), **WMO** (wmo.int), **GDACS** (gdacs.org) — severe-weather alerts and disaster information
 - **NDMA SACHET** (sachet.ndma.gov.in) — India disaster alerts issued by IMD and state disaster management authorities (fetched only for locations in India)
 - **FFWC** (api.ffwc.gov.bd) — Bangladesh river water levels and flood danger levels from the Flood Forecasting & Warning Centre, BWDB (fetched only for locations in Bangladesh)
+- **BMD** (bmd.gov.bd) — official weather warning bulletins from the Bangladesh Meteorological Department (fetched only for locations in Bangladesh)
 - **RainViewer** (rainviewer.com) — global radar imagery
 - **Photon by komoot** (photon.komoot.io) — city search
 - **Google Maps SDK** — the interactive map. The Maps SDK may collect diagnostics and location data under [Google's Privacy Policy](https://policies.google.com/privacy).

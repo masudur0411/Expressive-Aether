@@ -33,6 +33,7 @@ import androidx.compose.ui.unit.sp
 import com.expressiveaether.app.data.City
 import com.expressiveaether.app.data.FfwcRepository
 import com.expressiveaether.app.data.FloodState
+import com.expressiveaether.app.data.FloodStationRange
 import com.expressiveaether.app.data.FloodStation
 import com.expressiveaether.app.data.FloodTrend
 import java.text.SimpleDateFormat
@@ -50,7 +51,10 @@ import java.util.TimeZone
  *    danger level · FFWC · checked HH:mm")
  *  - Warning: amber styling, naming the station closest to danger
  *  - Above danger: red styling, naming the worst station and its margin
- *  - No stations nearby: renders nothing
+ *  - Fallback (no station within 75 km reporting): the same rows, but
+ *    naming the nearest reporting stations instead — the card always
+ *    shows real data for a Bangladesh city
+ *  - No stations reporting anywhere: a subtle "not reporting" row
  *  - Unavailable: a subtle line that retries on tap
  *
  * Tapping opens the Flood Watch detail screen via [onOpenDetail] with the
@@ -84,17 +88,36 @@ fun FloodWatchCard(
         }
 
         is FloodState.NoStationsNearby -> {
-            // No gauging station with data within range — show nothing.
-        }
-
-        is FloodState.AllNormal -> {
             SubtleFloodRow(
                 title = "🌊 Flood Watch",
-                description = "Rivers near $cityName are below danger level",
+                description = "No FFWC station is reporting river levels right now",
                 footer = "FFWC · checked ${formatLocalTime(current.checkedAtMillis)}",
                 onClick = { onOpenDetail(current) },
                 modifier = modifier
             )
+        }
+
+        is FloodState.AllNormal -> {
+            if (current.range == FloodStationRange.FALLBACK) {
+                SubtleFloodRow(
+                    title = "🌊 Flood Watch",
+                    description = "No reporting station within 75 km of $cityName — " +
+                        "showing nearest reporting stations",
+                    footer = "FFWC · nearest: ${current.nearest.name} · " +
+                        "${formatKm(current.nearest.distanceKm)} km away · " +
+                        "checked ${formatLocalTime(current.checkedAtMillis)}",
+                    onClick = { onOpenDetail(current) },
+                    modifier = modifier
+                )
+            } else {
+                SubtleFloodRow(
+                    title = "🌊 Flood Watch",
+                    description = "Rivers near $cityName are below danger level",
+                    footer = "FFWC · checked ${formatLocalTime(current.checkedAtMillis)}",
+                    onClick = { onOpenDetail(current) },
+                    modifier = modifier
+                )
+            }
         }
 
         is FloodState.WarningPresent -> {
@@ -104,7 +127,7 @@ fun FloodWatchCard(
                 colors = colors,
                 title = "🌊 Flood Watch — ${worst.name} nearing danger level",
                 description = stationSummaryLine(worst),
-                footer = "FFWC · observed ${formatBdTime(worst.latestObservedAtMillis)}",
+                footer = observedFooter(current.range, worst.latestObservedAtMillis),
                 onClick = { onOpenDetail(current) },
                 modifier = modifier
             )
@@ -117,7 +140,7 @@ fun FloodWatchCard(
                 colors = colors,
                 title = "🌊 Flood Alert — ${worst.name} above danger level",
                 description = stationSummaryLine(worst),
-                footer = "FFWC · observed ${formatBdTime(worst.latestObservedAtMillis)}",
+                footer = observedFooter(current.range, worst.latestObservedAtMillis),
                 onClick = { onOpenDetail(current) },
                 modifier = modifier
             )
@@ -144,6 +167,16 @@ internal fun stationSummaryLine(station: FloodStation): String {
 }
 
 internal fun formatMetres(value: Double): String = String.format(Locale.US, "%.2f", value)
+
+internal fun formatKm(value: Double): String = String.format(Locale.US, "%.1f", value)
+
+/** Footer for the warning rows; the fallback set is flagged as such. */
+private fun observedFooter(range: FloodStationRange, observedAtMillis: Long): String =
+    if (range == FloodStationRange.FALLBACK) {
+        "FFWC · nearest reporting stations · observed ${formatBdTime(observedAtMillis)}"
+    } else {
+        "FFWC · observed ${formatBdTime(observedAtMillis)}"
+    }
 
 private fun formatLocalTime(millis: Long): String =
     SimpleDateFormat("HH:mm", Locale.US).format(Date(millis))
