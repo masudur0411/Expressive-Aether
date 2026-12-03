@@ -48,14 +48,16 @@ object WeatherWidgetUpdater {
         val defaultTier: WidgetSizeTier,
         val providerComponent: ComponentName,
         val isShapeWidget: Boolean = false,
-        val isRadarWidget: Boolean = false
+        val isRadarWidget: Boolean = false,
+        val isClockWidget: Boolean = false
     )
 
     private data class ProviderSpec(
         val clazz: Class<*>,
         val tier: WidgetSizeTier,
         val isShape: Boolean = false,
-        val isRadar: Boolean = false
+        val isRadar: Boolean = false,
+        val isClock: Boolean = false
     )
 
     fun getActiveWidgets(context: Context): List<ActiveWidgetEntry> {
@@ -67,7 +69,8 @@ object WeatherWidgetUpdater {
             ProviderSpec(WeatherWidgetLargeProvider::class.java, WidgetSizeTier.LARGE),
             ProviderSpec(WeatherWidgetWeeklyProvider::class.java, WidgetSizeTier.WEEKLY),
             ProviderSpec(WeatherWidgetShapeProvider::class.java, WidgetSizeTier.COMPACT, isShape = true),
-            ProviderSpec(WeatherWidgetRadarProvider::class.java, WidgetSizeTier.MEDIUM, isRadar = true)
+            ProviderSpec(WeatherWidgetRadarProvider::class.java, WidgetSizeTier.MEDIUM, isRadar = true),
+            ProviderSpec(WeatherWidgetClockProvider::class.java, WidgetSizeTier.MEDIUM, isClock = true)
         )
         return buildList {
             for (spec in providers) {
@@ -84,7 +87,8 @@ object WeatherWidgetUpdater {
                             defaultTier = spec.tier,
                             providerComponent = component,
                             isShapeWidget = spec.isShape,
-                            isRadarWidget = spec.isRadar
+                            isRadarWidget = spec.isRadar,
+                            isClockWidget = spec.isClock
                         )
                     )
                 }
@@ -159,6 +163,7 @@ object WeatherWidgetUpdater {
                 val defaultTier = entry?.defaultTier ?: WidgetSizeTier.MEDIUM
                 val isShape = entry?.isShapeWidget == true
                 val isRadar = entry?.isRadarWidget == true
+                val isClock = entry?.isClockWidget == true
                 updateWidgetsFromCache(
                     appCtx,
                     listOf(
@@ -167,7 +172,8 @@ object WeatherWidgetUpdater {
                             defaultTier = defaultTier,
                             providerComponent = ComponentName(appCtx, WeatherWidgetMediumProvider::class.java),
                             isShapeWidget = isShape,
-                            isRadarWidget = isRadar
+                            isRadarWidget = isRadar,
+                            isClockWidget = isClock
                         )
                     ),
                     refreshingIds = emptySet(),
@@ -224,6 +230,7 @@ object WeatherWidgetUpdater {
         val defaultTier = entry?.defaultTier ?: WidgetSizeTier.MEDIUM
         val isShape = entry?.isShapeWidget == true
         val isRadar = entry?.isRadarWidget == true
+        val isClock = entry?.isClockWidget == true
         updateWidgetsFromCache(
             appCtx,
             listOf(
@@ -232,7 +239,8 @@ object WeatherWidgetUpdater {
                     defaultTier = defaultTier,
                     providerComponent = ComponentName(appCtx, WeatherWidgetMediumProvider::class.java),
                     isShapeWidget = isShape,
-                    isRadarWidget = isRadar
+                    isRadarWidget = isRadar,
+                    isClockWidget = isClock
                 )
             ),
             refreshingIds = emptySet(),
@@ -529,6 +537,8 @@ object WeatherWidgetUpdater {
                         appCtx, appWidgetId, resolvedTier, config, uiModel, targetCity, isSystemDark, language
                     )
                 }
+            } else if (entry.isClockWidget) {
+                buildClockRemoteViews(appCtx, appWidgetId, config, uiModel, isSystemDark)
             } else if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
                 val options = manager.getAppWidgetOptions(appWidgetId)
                 val reportedSizes = getReportedWidgetSizes(options)
@@ -601,7 +611,9 @@ object WeatherWidgetUpdater {
                 if (isBinderTooLarge && !entry.isShapeWidget) {
                     Log.w(TAG, "TransactionTooLargeException on appWidgetId=$appWidgetId; falling back to single-tier RemoteViews")
                     try {
-                        val fallbackViews = if (entry.isRadarWidget) {
+                        val fallbackViews = if (entry.isClockWidget) {
+                            buildClockRemoteViews(appCtx, appWidgetId, config, uiModel, isSystemDark)
+                        } else if (entry.isRadarWidget) {
                             buildRadarRemoteViewsForTier(
                                 appCtx, appWidgetId, WidgetSizeTier.MEDIUM, config, uiModel, targetCity, isSystemDark, language
                             )
@@ -643,6 +655,93 @@ object WeatherWidgetUpdater {
             sizePx = 384
         )
         views.setImageViewBitmap(R.id.widget_shape_bitmap, bitmap)
+        views.setContentDescription(R.id.widget_root, buildWidgetContentDescription(model))
+        views.setOnClickPendingIntent(R.id.widget_root, createOpenAppPendingIntent(context, appWidgetId, model))
+        return views
+    }
+
+    internal fun buildClockRemoteViews(
+        context: Context,
+        appWidgetId: Int,
+        config: WidgetConfig,
+        model: WidgetUiModel,
+        isSystemDark: Boolean
+    ): RemoteViews {
+        val views = RemoteViews(context.packageName, R.layout.widget_weather_clock)
+
+        with(resolveSurfaceColors(context, config, isSystemDark)) {
+            val bgBitmap = WidgetCanvasRenderer.renderBackgroundBitmap(
+                context = context,
+                sizeTier = WidgetSizeTier.MEDIUM,
+                style = config.style,
+                condition = model.condition,
+                isDay = model.isDay,
+                isSystemDark = isSystemDark,
+                myPalette = myPalette,
+                glassOpacity = glassOpacity
+            )
+            views.setViewVisibility(R.id.widget_bg_image, View.VISIBLE)
+            views.setImageViewBitmap(R.id.widget_bg_image, bgBitmap)
+
+            // Live clock: the time itself is advanced every second by the TextClock
+            // views in the layout, inside the launcher host. App code only adjusts
+            // their text colour to the surface — it never sets the time or date.
+            views.setTextColor(R.id.widget_clock_time, primaryTextColor)
+            views.setTextColor(R.id.widget_clock_date, secondaryTextColor)
+
+            views.setViewVisibility(
+                R.id.widget_location_icon,
+                if (model.showLocationIcon) View.VISIBLE else View.GONE
+            )
+            views.setInt(R.id.widget_location_icon, "setColorFilter", primaryTextColor)
+            views.setImageViewBitmap(
+                R.id.widget_city_name,
+                WidgetCanvasRenderer.renderGoogleSansTextBitmap(
+                    context = context,
+                    text = model.cityName,
+                    textSizeSp = 15f,
+                    colorArgb = primaryTextColor,
+                    fontWeight = 700,
+                    maxWidthDp = 150f,
+                    densityDpi = DisplayMetrics.DENSITY_XHIGH,
+                    softShadow = softShadow
+                )
+            )
+
+            val heroIconRes = WeatherIconHelper.getConditionDrawable(model.condition, model.isDay)
+            val heroIconTint = WidgetCanvasRenderer.getConditionIconTint(model.condition, model.isDay, isLightSurface)
+            views.setImageViewResource(R.id.widget_weather_icon, heroIconRes)
+            views.setInt(R.id.widget_weather_icon, "setColorFilter", heroIconTint)
+
+            views.setImageViewBitmap(
+                R.id.widget_current_temp,
+                WidgetCanvasRenderer.renderGoogleSansTextBitmap(
+                    context = context,
+                    text = model.currentTempText,
+                    textSizeSp = 32f,
+                    colorArgb = primaryTextColor,
+                    fontWeight = 380,
+                    letterSpacing = -0.04f,
+                    densityDpi = DisplayMetrics.DENSITY_420,
+                    softShadow = softShadow
+                )
+            )
+            val clockSub = if (model.hasData) "${model.conditionLabel}  ${model.highLowText}" else model.conditionLabel
+            views.setImageViewBitmap(
+                R.id.widget_condition_label,
+                WidgetCanvasRenderer.renderGoogleSansTextBitmap(
+                    context = context,
+                    text = clockSub,
+                    textSizeSp = 12.5f,
+                    colorArgb = secondaryTextColor,
+                    fontWeight = 500,
+                    maxWidthDp = 170f,
+                    densityDpi = DisplayMetrics.DENSITY_XHIGH,
+                    softShadow = softShadow
+                )
+            )
+        }
+
         views.setContentDescription(R.id.widget_root, buildWidgetContentDescription(model))
         views.setOnClickPendingIntent(R.id.widget_root, createOpenAppPendingIntent(context, appWidgetId, model))
         return views

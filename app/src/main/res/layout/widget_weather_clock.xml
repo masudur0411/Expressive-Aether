@@ -1,0 +1,111 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@android:id/background"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@drawable/widget_bg_mask"
+    android:clipToOutline="true">
+
+    <ImageView
+        android:id="@+id/widget_bg_image"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:importantForAccessibility="no"
+        android:scaleType="fitXY" />
+
+    <LinearLayout
+        android:id="@+id/widget_root"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:orientation="vertical"
+        android:padding="12dp">
+
+        <!-- Live clock: TextClock is ticked every second by the launcher host itself;
+             the app never sets the time. Formats follow the phone's 12/24-hour setting. -->
+        <TextClock
+            android:id="@+id/widget_clock_time"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:fontFamily="@font/google_sans_flex"
+            android:format12Hour="hh:mm:ss a"
+            android:format24Hour="HH:mm:ss"
+            android:importantForAccessibility="no"
+            android:textColor="@color/widget_my_text_primary"
+            android:textSize="32sp"
+            android:textStyle="bold" />
+
+        <TextClock
+            android:id="@+id/widget_clock_date"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="1dp"
+            android:fontFamily="@font/google_sans_flex"
+            android:format12Hour="EEEE, dd MMMM"
+            android:format24Hour="EEEE, dd MMMM"
+            android:importantForAccessibility="no"
+            android:textColor="@color/widget_my_text_secondary"
+            android:textSize="13sp" />
+
+        <!-- Weather row: City + Condition Left, Icon + Temp Right -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_marginTop="8dp"
+            android:layout_weight="1"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:orientation="vertical">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
+
+                    <ImageView
+                        android:id="@+id/widget_location_icon"
+                        android:layout_width="12dp"
+                        android:layout_height="12dp"
+                        android:layout_marginEnd="3dp"
+                        android:importantForAccessibility="no"
+                        android:src="@drawable/ic_widget_location_24" />
+
+                    <ImageView
+                        android:id="@+id/widget_city_name"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:importantForAccessibility="no"
+                        android:scaleType="fitStart" />
+                </LinearLayout>
+
+                <ImageView
+                    android:id="@+id/widget_condition_label"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="3dp"
+                    android:importantForAccessibility="no"
+                    android:scaleType="fitStart" />
+            </LinearLayout>
+
+            <ImageView
+                android:id="@+id/widget_weather_icon"
+                android:layout_width="34dp"
+                android:layout_height="34dp"
+                android:layout_marginEnd="6dp"
+                android:importantForAccessibility="no"
+                android:src="@drawable/ic_fluent_weather_sunny_24" />
+
+            <ImageView
+                android:id="@+id/widget_current_temp"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:importantForAccessibility="no"
+                android:scaleType="fitEnd" />
+        </LinearLayout>
+    </LinearLayout>
+</FrameLayout>

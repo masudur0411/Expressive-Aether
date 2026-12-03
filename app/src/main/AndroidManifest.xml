@@ -347,6 +347,25 @@
                 android:resource="@xml/widget_info_samsung_cover" />
         </receiver>
 
+        <!-- ホーム画面ウィジェット（ライブ時計＋天気 4x2） -->
+        <receiver
+            android:name=".ui.widget.WeatherWidgetClockProvider"
+            android:exported="true"
+            android:label="@string/widget_name_clock">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+                <action android:name="android.intent.action.DATE_CHANGED" />
+                <action android:name="android.intent.action.TIME_SET" />
+                <action android:name="android.intent.action.TIMEZONE_CHANGED" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_info_clock" />
+            <meta-data
+                android:name="com.samsung.android.appwidget.provider"
+                android:resource="@xml/widget_info_samsung_cover" />
+        </receiver>
+
         <!-- Wear OS コンパニオンからの更新リクエスト受信サービス -->
         <service
             android:name=".data.PhoneWearMessageListenerService"
