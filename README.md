@@ -23,9 +23,16 @@
 </p>
 
 <p align="center">
-  <img src="docs/images/01-main-london.png" width="18%" alt="Home screen">
-  <img src="docs/images/02-main-rain-tokyo.png" width="18%" alt="Rain view">
-  <img src="docs/images/03-main-rome.png" width="18%" alt="Sunny view">
+  <img src="docs/images/01-home-pakur.png" width="18%" alt="Home screen — Pakur">
+  <img src="docs/images/02-home-cards.png" width="18%" alt="Home screen cards">
+  <img src="docs/images/03-new-delhi.png" width="18%" alt="New Delhi — overcast">
+  <img src="docs/images/04-dhaka.png" width="18%" alt="Dhaka — clear sky">
+</p>
+
+<p align="center">
+  <img src="docs/images/05-weather-radar.png" width="18%" alt="Weather Radar">
+  <img src="docs/images/06-cyclone-watch.png" width="18%" alt="Cyclone Watch">
+  <img src="docs/images/07-settings.png" width="18%" alt="Settings">
 </p>
 
 ## Installation
