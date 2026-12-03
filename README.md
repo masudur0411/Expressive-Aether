@@ -23,16 +23,19 @@
 </p>
 
 <p align="center">
-  <img src="docs/images/01-home-pakur.png" width="18%" alt="Home screen — Pakur">
-  <img src="docs/images/02-home-cards.png" width="18%" alt="Home screen cards">
-  <img src="docs/images/03-new-delhi.png" width="18%" alt="New Delhi — overcast">
-  <img src="docs/images/04-dhaka.png" width="18%" alt="Dhaka — clear sky">
+  <img src="docs/images/01-home-pakur.png" width="300" alt="Home screen — Pakur">
 </p>
 
 <p align="center">
-  <img src="docs/images/05-weather-radar.png" width="18%" alt="Weather Radar">
-  <img src="docs/images/06-cyclone-watch.png" width="18%" alt="Cyclone Watch">
-  <img src="docs/images/07-settings.png" width="18%" alt="Settings">
+  <img src="docs/images/02-home-cards.png" width="32%" alt="Home screen cards">
+  <img src="docs/images/03-new-delhi.png" width="32%" alt="New Delhi — overcast">
+  <img src="docs/images/04-dhaka.png" width="32%" alt="Dhaka — clear sky">
+</p>
+
+<p align="center">
+  <img src="docs/images/05-weather-radar.png" width="32%" alt="Weather Radar">
+  <img src="docs/images/06-cyclone-watch.png" width="32%" alt="Cyclone Watch">
+  <img src="docs/images/07-settings.png" width="32%" alt="Settings">
 </p>
 
 ## Installation
