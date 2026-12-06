@@ -59,6 +59,11 @@ Requires **Android 7.0 (API 24)** or later.
 - 🎞️ **Animated weather icons** — Lottie-animated icons that move with the weather
 - 🤖 **On-device AI summary** — a short weather summary and outfit tips, generated on your phone (Gemini Nano / AICore); nothing is sent to a cloud AI
 - 📴 **Offline-friendly** — your last weather is cached on the device, and 36 South Asia cities are searchable without a connection
+- 🌅 **Morning Briefing** — a daily weather summary notification at a time you choose: current conditions, today's high/low, rain chance, and a line if a severe alert is active
+- 🔔 **Cyclone & flood alert notifications** — high-priority background alerts when a cyclone is active or forming, or a Bangladesh river nears danger level (deduped, so no repeat spam)
+- 📤 **Weather share card** — share your current weather as a branded image card straight from the home screen
+- 📅 **Last year today** — a home-screen card comparing today's forecast with the same date last year (Open-Meteo Archive)
+- 🔄 **Widget tap-to-refresh** — a refresh button on the clock, compact, medium, large and weekly widgets, on top of the automatic updates
 - 🧩 **6 home-screen widgets** — compact, medium, large, radar, weekly and shape styles
 - 🌐 **10 languages** built in
 - 🚫 **No ads, no tracking, no account**
