@@ -279,6 +279,18 @@ fun MainScreen(
 
     val uiState by viewModel.uiState.collectAsState()
 
+    // Expressive Aether: share the currently shown weather as a branded card image
+    val shareScope = androidx.compose.runtime.rememberCoroutineScope()
+    val shareCurrentWeather: (WeatherData) -> Unit = { data ->
+        shareScope.launch {
+            runCatching {
+                com.expressiveaether.app.ui.components.WeatherShare.share(
+                    context, data, uiState.temperatureUnit
+                )
+            }
+        }
+    }
+
     // 選択中都市のリージョンに応じたレーダー配信元のみ事前接続（不要な他リージョンへの接続を防止）
     LaunchedEffect(uiState.selectedCity.id, uiState.selectedCity.latitude, uiState.selectedCity.longitude) {
         val city = uiState.selectedCity
@@ -721,6 +733,7 @@ fun MainScreen(
                                                 atmosphere = atmosphere,
                                                 isSaved = isTabletCitySaved,
                                                 isDefault = isTabletCityDefault,
+                                                onShareClick = { shareCurrentWeather(weather) },
                                                 onToggleSave = {
                                                     if (isTabletCitySaved) {
                                                         viewModel.removeSavedCity(weather.city)
@@ -1427,6 +1440,7 @@ fun MainScreen(
                             hazeState = hazeState,
                             onCityClick = { viewModel.openCitySheet() },
                             onDetailClick = { /* 気温部タップによる詳細遷移はユーザー指示により廃止 */ },
+                            onShareClick = { shareCurrentWeather(weather) },
                             modifier = Modifier.align(Alignment.TopCenter)
                         )
                     }

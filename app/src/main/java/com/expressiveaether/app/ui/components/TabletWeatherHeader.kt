@@ -33,6 +33,7 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.Bookmark
 import androidx.compose.material.icons.rounded.BookmarkAdd
+import androidx.compose.material.icons.rounded.Share
 import androidx.compose.material3.Surface
 import androidx.compose.ui.draw.clip
 import com.expressiveaether.app.theme.GoogleSansFlexHeroTemp
@@ -54,6 +55,7 @@ fun TabletWeatherHeader(
     isSaved: Boolean = false,
     isDefault: Boolean = false,
     onToggleSave: (() -> Unit)? = null,
+    onShareClick: (() -> Unit)? = null,
     modifier: Modifier = Modifier
 ) {
     val language = LocalAppLanguage.current
@@ -120,6 +122,26 @@ fun TabletWeatherHeader(
                             Icon(
                                 imageVector = if (isSaved) Icons.Rounded.Bookmark else Icons.Rounded.BookmarkAdd,
                                 contentDescription = if (isSaved) strings.removeSaved else strings.addLocation,
+                                tint = Color.White,
+                                modifier = Modifier.size(19.dp)
+                            )
+                        }
+                    }
+                }
+
+                if (onShareClick != null) {
+                    Surface(
+                        shape = CircleShape,
+                        color = Color.White.copy(alpha = 0.18f),
+                        modifier = Modifier
+                            .size(34.dp)
+                            .clip(CircleShape)
+                            .clickable(onClick = onShareClick)
+                    ) {
+                        Box(contentAlignment = Alignment.Center) {
+                            Icon(
+                                imageVector = Icons.Rounded.Share,
+                                contentDescription = "Share weather",
                                 tint = Color.White,
                                 modifier = Modifier.size(19.dp)
                             )

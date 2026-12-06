@@ -15,8 +15,10 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.statusBars
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.NearMe
+import androidx.compose.material.icons.rounded.Share
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -24,6 +26,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.drawWithContent
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.BlendMode
@@ -72,6 +75,7 @@ fun MorphingWeatherHeader(
     hazeState: HazeState? = null,
     onCityClick: () -> Unit,
     onDetailClick: () -> Unit = {},
+    onShareClick: (() -> Unit)? = null,
     modifier: Modifier = Modifier
 ) {
     val language = LocalAppLanguage.current
@@ -333,6 +337,29 @@ fun MorphingWeatherHeader(
                         )
                     }
                 }
+
+                // [Index 6] シェアボタン (Share) — Expressive Aether: expanded header top-right
+                if (onShareClick != null) {
+                    Box(
+                        contentAlignment = Alignment.Center,
+                        modifier = Modifier
+                            .size(38.dp)
+                            .clip(CircleShape)
+                            .background(Color.White.copy(alpha = 0.16f))
+                            .clickable(
+                                interactionSource = remember { MutableInteractionSource() },
+                                indication = null,
+                                onClick = onShareClick
+                            )
+                    ) {
+                        Icon(
+                            imageVector = Icons.Rounded.Share,
+                            contentDescription = "Share weather",
+                            tint = Color.White,
+                            modifier = Modifier.size(19.dp)
+                        )
+                    }
+                }
             },
             modifier = Modifier.matchParentSize()
         ) { measurables, constraints ->
@@ -342,13 +369,20 @@ fun MorphingWeatherHeader(
             val rightMarginPx = 24.dp.roundToPx()
             val iconSpacingPx = 6.dp.roundToPx()
 
+            val placeableShare = if (measurables.size > 6) {
+                measurables[6].measure(constraints.copy(minWidth = 0, minHeight = 0))
+            } else {
+                null
+            }
+            val shareReservePx = if (placeableShare != null) placeableShare.width + 8.dp.roundToPx() else 0
+
             val placeableIcon = measurables[1].measure(constraints.copy(minWidth = 0, minHeight = 0))
             val placeableGiantTemp = measurables[3].measure(constraints.copy(minWidth = 0, minHeight = 0))
             val placeableCompactTemp = measurables[4].measure(constraints.copy(minWidth = 0, minHeight = 0))
             val placeableSubInfo = measurables[5].measure(constraints.copy(minWidth = 0, minHeight = 0))
 
             // 展開時（左右マージン＋矢印アイコン分を確保）かつ折りたたみ時（右端コンパクト気温と重ならない幅）に収める
-            val expandedCityMaxW = (width - leftMarginPx - rightMarginPx - (placeableIcon.width + iconSpacingPx) * 2).coerceAtLeast(100)
+            val expandedCityMaxW = (width - leftMarginPx - rightMarginPx - (placeableIcon.width + iconSpacingPx) * 2 - shareReservePx).coerceAtLeast(100)
             val collapsedCityMaxW = ((width - leftMarginPx - rightMarginPx - placeableCompactTemp.width - 12.dp.roundToPx()) / collapsedCityScale).roundToInt().coerceAtLeast(100)
             val cityMaxW = minOf(expandedCityMaxW, collapsedCityMaxW)
             val placeableCity = measurables[0].measure(
@@ -462,6 +496,18 @@ fun MorphingWeatherHeader(
                     val subInfoY = (subInfoExpandedY - (progress * 26.dp.toPx())).roundToInt()
                     placeableSubInfo.placeRelativeWithLayer(subInfoX, subInfoY) {
                         alpha = subInfoAlpha
+                    }
+                }
+
+                // 7. シェアボタン (Share Button): 展開時ヘッダー右上、スクロールでフェードアウト
+                if (placeableShare != null) {
+                    val shareAlpha = (1f - progress * 2.8f).coerceIn(0f, 1f)
+                    if (shareAlpha > 0f) {
+                        val shareX = width - rightMarginPx - placeableShare.width
+                        val shareY = (statusBarTopPx + 2.dp.toPx()).roundToInt()
+                        placeableShare.placeRelativeWithLayer(shareX, shareY) {
+                            alpha = shareAlpha
+                        }
                     }
                 }
             }

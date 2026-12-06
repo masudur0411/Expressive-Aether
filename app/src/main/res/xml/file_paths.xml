@@ -2,4 +2,6 @@
 <paths>
     <!-- Downloaded GitHub-release APKs for in-app updates -->
     <cache-path name="updates" path="updates/" />
+    <!-- Generated weather share-card images -->
+    <cache-path name="share" path="share/" />
 </paths>
