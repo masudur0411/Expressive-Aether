@@ -109,6 +109,7 @@ import com.expressiveaether.app.ui.components.ToolbarMode
 import com.expressiveaether.app.ui.components.HourlyForecastSection
 import com.expressiveaether.app.ui.components.LocalScrollInProgress
 import com.expressiveaether.app.ui.components.LocalSnowScrollOffsetProvider
+import com.expressiveaether.app.ui.components.LastYearTodayCard
 import com.expressiveaether.app.ui.components.MorphingWeatherHeader
 import com.expressiveaether.app.ui.components.RainForegroundOverlay
 import com.expressiveaether.app.ui.components.SnowForegroundOverlay
@@ -929,6 +930,13 @@ fun MainScreen(
                                                 )
                                             }
 
+                                            // Expressive Aether: "Last year today" comparison (self-hides without data)
+                                            LastYearTodayCard(
+                                                city = weather.city,
+                                                weather = weather,
+                                                temperatureUnit = uiState.temperatureUnit
+                                            )
+
                                             // Bento Grid
                                             val visibleTabletBentoOrder = remember(uiState.bentoCardOrder, uiState.hiddenBentoCards) {
                                                 uiState.bentoCardOrder.filterNot { it in uiState.hiddenBentoCards }
@@ -1362,6 +1370,12 @@ fun MainScreen(
                                 )
                             }
 
+                            // Expressive Aether: "Last year today" comparison (self-hides without data)
+                            LastYearTodayCard(
+                                city = weather.city,
+                                weather = weather,
+                                temperatureUnit = uiState.temperatureUnit
+                            )
 
                             // Panel 3 & 4: Weather Bento Grid with Material 3 Expressive Shapes & Reorderable Drag
                             val visiblePhoneBentoOrder = remember(uiState.bentoCardOrder, uiState.hiddenBentoCards) {

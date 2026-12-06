@@ -26,7 +26,7 @@ Weather summaries and outfit suggestions are generated **on your device** using 
 
 The app contacts the following public services directly from your device to fetch weather, maps, radar, and alerts. Each provider receives your IP address and the location coordinates needed for the request, and handles data under its own privacy policy:
 
-- **Open-Meteo** (open-meteo.com) — forecasts, air quality, geocoding
+- **Open-Meteo** (open-meteo.com) — forecasts, air quality, geocoding, and historical weather from its archive API (archive-api.open-meteo.com) for the "Last year today" comparison
 - **JMA** (jma.go.jp) and **GSI Japan** (gsi.go.jp) — Japan forecasts, radar and hazard maps
 - **NOAA / National Weather Service** (weather.gov) and **Iowa State IEM** (iastate.edu) — US alerts and radar
 - **MeteoAlarm** (meteoalarm.org), **WMO** (wmo.int), **GDACS** (gdacs.org) — severe-weather alerts and disaster information
