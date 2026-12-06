@@ -48,6 +48,16 @@
                     android:importantForAccessibility="no"
                     android:scaleType="fitStart" />
             </LinearLayout>
+
+            <ImageView
+                android:id="@+id/widget_btn_refresh"
+                android:layout_width="20dp"
+                android:layout_height="20dp"
+                android:layout_marginStart="6dp"
+                android:alpha="0.80"
+                android:contentDescription="@string/widget_refresh_description"
+                android:padding="2dp"
+                android:src="@drawable/ic_widget_refresh_24" />
         </LinearLayout>
 
         <!-- Hero: Large Google Sans Temp Left + Unified App Icon Right -->

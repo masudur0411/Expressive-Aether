@@ -93,6 +93,18 @@ abstract class BaseWeatherWidgetProvider(
 
     override fun onReceive(context: Context, intent: Intent) {
         super.onReceive(context, intent)
+        // Expressive Aether: in-widget refresh button — run the same
+        // network refresh path the periodic worker uses, for that widget.
+        if (intent.action == ACTION_WIDGET_REFRESH) {
+            val widgetId = intent.getIntExtra(
+                AppWidgetManager.EXTRA_APPWIDGET_ID,
+                AppWidgetManager.INVALID_APPWIDGET_ID
+            )
+            if (widgetId != AppWidgetManager.INVALID_APPWIDGET_ID) {
+                WidgetRefreshWorker.enqueueRefresh(context.applicationContext, widgetId)
+            }
+            return
+        }
         if (intent.action == Intent.ACTION_DATE_CHANGED ||
             intent.action == Intent.ACTION_TIME_CHANGED ||
             intent.action == Intent.ACTION_CONFIGURATION_CHANGED ||
@@ -120,6 +132,9 @@ abstract class BaseWeatherWidgetProvider(
 
     companion object {
         private const val TAG = "WeatherWidgetProvider"
+
+        /** Broadcast action sent by the in-widget refresh button. */
+        const val ACTION_WIDGET_REFRESH = "com.expressiveaether.app.widget.ACTION_REFRESH"
     }
 }
 

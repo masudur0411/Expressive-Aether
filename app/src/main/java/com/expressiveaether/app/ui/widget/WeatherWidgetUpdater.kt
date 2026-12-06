@@ -740,6 +740,8 @@ object WeatherWidgetUpdater {
                     softShadow = softShadow
                 )
             )
+
+            bindRefreshButton(views, context, appWidgetId, primaryTextColor)
         }
 
         views.setContentDescription(R.id.widget_root, buildWidgetContentDescription(model))
@@ -948,6 +950,7 @@ object WeatherWidgetUpdater {
                         softShadow = softShadow
                     )
                 )
+                bindRefreshButton(views, context, appWidgetId, iconControlTint)
             }
 
             WidgetSizeTier.MEDIUM -> {
@@ -978,6 +981,7 @@ object WeatherWidgetUpdater {
                         softShadow = softShadow
                     )
                 )
+                bindRefreshButton(views, context, appWidgetId, iconControlTint)
                 bindAlertBanner(
                     context = context,
                     views = views,
@@ -1046,6 +1050,7 @@ object WeatherWidgetUpdater {
 
                 views.setInt(R.id.widget_btn_settings, "setColorFilter", iconControlTint)
                 views.setOnClickPendingIntent(R.id.widget_btn_settings, createSettingsPendingIntent(context, appWidgetId))
+                bindRefreshButton(views, context, appWidgetId, iconControlTint)
 
                 bindAlertBanner(
                     context = context,
@@ -1104,6 +1109,7 @@ object WeatherWidgetUpdater {
 
                 views.setInt(R.id.widget_btn_settings, "setColorFilter", iconControlTint)
                 views.setOnClickPendingIntent(R.id.widget_btn_settings, createSettingsPendingIntent(context, appWidgetId))
+                bindRefreshButton(views, context, appWidgetId, iconControlTint)
 
                 bindAlertBanner(
                     context = context,
@@ -1681,6 +1687,30 @@ object WeatherWidgetUpdater {
         return PendingIntent.getActivity(context, REQUEST_CONFIG_BASE + appWidgetId, intent, flags)
     }
 
+    /**
+     * Expressive Aether: broadcast PendingIntent for the in-widget refresh
+     * button, addressed to the provider that owns this widget instance so
+     * its onReceive can enqueue a network refresh for exactly that widget.
+     */
+    private fun createRefreshPendingIntent(context: Context, appWidgetId: Int): PendingIntent {
+        val provider = AppWidgetManager.getInstance(context).getAppWidgetInfo(appWidgetId)?.provider
+        val intent = Intent(BaseWeatherWidgetProvider.ACTION_WIDGET_REFRESH).apply {
+            if (provider != null) {
+                component = provider
+            } else {
+                setPackage(context.packageName)
+            }
+            putExtra(AppWidgetManager.EXTRA_APPWIDGET_ID, appWidgetId)
+        }
+        val flags = PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
+        return PendingIntent.getBroadcast(context, REQUEST_REFRESH_BASE + appWidgetId, intent, flags)
+    }
+
+    private fun bindRefreshButton(views: RemoteViews, context: Context, appWidgetId: Int, tint: Int) {
+        views.setInt(R.id.widget_btn_refresh, "setColorFilter", tint)
+        views.setOnClickPendingIntent(R.id.widget_btn_refresh, createRefreshPendingIntent(context, appWidgetId))
+    }
+
     private fun createRepository(context: Context): WeatherRepository {
         val db = WeatherDatabase.getInstance(context)
         return WeatherRepository(
@@ -1698,4 +1728,5 @@ object WeatherWidgetUpdater {
     private const val REQUEST_OPEN_BASE = 20_000
     private const val REQUEST_CONFIG_BASE = 40_000
     private const val REQUEST_RADAR_BASE = 60_000
+    private const val REQUEST_REFRESH_BASE = 80_000
 }
