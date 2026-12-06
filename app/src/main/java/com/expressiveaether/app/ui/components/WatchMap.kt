@@ -68,6 +68,14 @@ internal const val STREET_STYLE_URL = "https://tiles.openfreemap.org/styles/libe
 internal const val STREET_ATTRIBUTION = "© OpenStreetMap contributors · OpenFreeMap"
 internal const val SATELLITE_ATTRIBUTION = "Esri, Maxar, Earthstar Geographics"
 
+/**
+ * Hard ceiling for every map in the app: no base or overlay tile source
+ * serves data beyond z18 (Esri World Imagery ends there and serves
+ * "Map data not yet available" placeholders past it). Set on the map
+ * itself, so it survives Street/Satellite style reloads.
+ */
+internal const val MAP_MAX_ZOOM_PREFERENCE = 18.0
+
 /** Esri World Imagery as a hand-built style; glyphs come from OpenFreeMap
  *  (same host/fonts as the street style) so point labels render here too. */
 internal val SATELLITE_STYLE_JSON = """
@@ -80,6 +88,7 @@ internal val SATELLITE_STYLE_JSON = """
       "type": "raster",
       "tiles": ["https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}"],
       "tileSize": 256,
+      "maxzoom": 18,
       "attribution": "Esri, Maxar, Earthstar Geographics"
     }
   },
@@ -199,6 +208,9 @@ fun WatchMap(
                     isScrollGesturesEnabled = false
                 }
             }
+            // Map-level cap (survives style reloads): no tile source in this
+            // app serves data past z18.
+            runCatching { map.setMaxZoomPreference(MAP_MAX_ZOOM_PREFERENCE) }
             applyWatchStyle(map, holder, mode, overlayState.value, cameraPaddingPx)
         }
     }

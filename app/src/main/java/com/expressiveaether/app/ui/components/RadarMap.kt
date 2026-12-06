@@ -76,6 +76,13 @@ private const val RADAR_OPACITY = 0.75f
 private const val RADAR_FADE_MS = 250f
 private const val INITIAL_ZOOM = 7.5
 
+/**
+ * RainViewer publishes radar tiles only up to z12; past that its server
+ * returns grey "Zoom Level Not Supported" tiles. Capping the source makes
+ * MapLibre stretch (overzoom) the z12 tiles at higher zooms instead.
+ */
+private const val RADAR_SOURCE_MAX_ZOOM = 12f
+
 /** Mutable holder so async MapLibre callbacks can share state safely. */
 private class RadarMapHolder {
     var map: MapLibreMap? = null
@@ -167,6 +174,9 @@ fun RadarMap(
                     isLogoEnabled = false
                 }
             }
+            // Map-level cap (survives style reloads): no tile source in this
+            // app serves data past z18.
+            runCatching { map.setMaxZoomPreference(MAP_MAX_ZOOM_PREFERENCE) }
             applyRadarStyle(map, holder, mode, city, cityLabel, frameUrlState.value)
         }
     }
@@ -288,10 +298,13 @@ private fun setRadarFrame(style: Style, tileUrl: String?) {
         style.removeSource(RADAR_SOURCE_ID)
     }
     if (tileUrl == null) return
+    val tileSet = TileSet("2.2.0", tileUrl).apply {
+        maxZoom = RADAR_SOURCE_MAX_ZOOM
+    }
     style.addSource(
         RasterSource(
             RADAR_SOURCE_ID,
-            TileSet("2.2.0", tileUrl),
+            tileSet,
             RadarFrameTimeline.TILE_SIZE
         )
     )
