@@ -5,8 +5,8 @@ import android.util.Log
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
 import org.json.JSONObject
-import java.time.LocalDate
-import java.time.format.DateTimeFormatter
+import java.text.SimpleDateFormat
+import java.util.Calendar
 import java.util.Locale
 import kotlin.math.abs
 import kotlin.math.roundToInt
@@ -48,8 +48,10 @@ object LastYearWeatherRepository {
     private val memoryCache = mutableMapOf<String, LastYearWeather>()
 
     suspend fun getLastYearWeather(context: Context, city: City): LastYearWeather? {
-        val lastYearDate = LocalDate.now().minusYears(1)
-        val dateStr = lastYearDate.format(DateTimeFormatter.ISO_LOCAL_DATE)
+        // Calendar/SimpleDateFormat (not java.time) — minSdk is 24.
+        val lastYearCal = Calendar.getInstance().apply { add(Calendar.YEAR, -1) }
+        val dateStr = SimpleDateFormat("yyyy-MM-dd", Locale.US).format(lastYearCal.time)
+        val dateLabel = SimpleDateFormat("d MMM yyyy", Locale.ENGLISH).format(lastYearCal.time)
         val key = KEY_PREFIX + String.format(
             Locale.US, "%.2f_%.2f_%s", city.latitude, city.longitude, dateStr
         )
@@ -57,7 +59,7 @@ object LastYearWeatherRepository {
         memoryCache[key]?.let { return it }
         val prefs = context.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE)
         prefs.getString(key, null)?.let { cached ->
-            parseCached(cached, lastYearDate)?.let { parsed ->
+            parseCached(cached, dateLabel)?.let { parsed ->
                 memoryCache[key] = parsed
                 return parsed
             }
@@ -65,7 +67,7 @@ object LastYearWeatherRepository {
 
         return mutex.withLock {
             memoryCache[key]?.let { return@withLock it }
-            val fetched = fetchFromArchive(city, dateStr, lastYearDate) ?: return@withLock null
+            val fetched = fetchFromArchive(city, dateStr, dateLabel) ?: return@withLock null
             memoryCache[key] = fetched
             prefs.edit()
                 .putString(key, "${fetched.highC},${fetched.lowC}")
@@ -74,15 +76,15 @@ object LastYearWeatherRepository {
         }
     }
 
-    private fun parseCached(raw: String, date: LocalDate): LastYearWeather? {
+    private fun parseCached(raw: String, dateLabel: String): LastYearWeather? {
         val parts = raw.split(",")
         if (parts.size != 2) return null
         val high = parts[0].trim().toIntOrNull() ?: return null
         val low = parts[1].trim().toIntOrNull() ?: return null
-        return LastYearWeather(high, low, displayLabel(date))
+        return LastYearWeather(high, low, dateLabel)
     }
 
-    private suspend fun fetchFromArchive(city: City, dateStr: String, date: LocalDate): LastYearWeather? {
+    private suspend fun fetchFromArchive(city: City, dateStr: String, dateLabel: String): LastYearWeather? {
         val url = "https://archive-api.open-meteo.com/v1/archive" +
             "?latitude=${city.latitude}&longitude=${city.longitude}" +
             "&start_date=$dateStr&end_date=$dateStr" +
@@ -97,14 +99,11 @@ object LastYearWeatherRepository {
             LastYearWeather(
                 highC = maxArr.getDouble(0).roundToInt(),
                 lowC = minArr.getDouble(0).roundToInt(),
-                dateLabel = displayLabel(date)
+                dateLabel = dateLabel
             )
         } catch (e: Exception) {
             Log.w(TAG, "Failed to parse archive response", e)
             null
         }
     }
-
-    private fun displayLabel(date: LocalDate): String =
-        date.format(DateTimeFormatter.ofPattern("d MMM yyyy", Locale.ENGLISH))
 }
