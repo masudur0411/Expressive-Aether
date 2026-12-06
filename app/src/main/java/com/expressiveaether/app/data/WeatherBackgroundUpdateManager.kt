@@ -477,6 +477,17 @@ class WeatherBackgroundUpdateManager private constructor(private val context: Co
                 Log.w(TAG, "SACHET alert check error in background: ${e.message}")
             }
 
+            // 4c. Cyclone Watch (JTWC) + Flood Watch (FFWC, Bangladesh only):
+            // notify on a new active cyclone / formation alert, or a river
+            // station rising to WARNING / ABOVE_DANGER (deduped like SACHET).
+            try {
+                WatchAlertNotifier.checkAndNotify(context, primaryCity)
+            } catch (e: CancellationException) {
+                throw e
+            } catch (e: Exception) {
+                Log.w(TAG, "Watch alert check error in background: ${e.message}")
+            }
+
             // 5. 最終更新時刻・座標・ステータスを記録
             saveUpdateSuccess(primaryCity.name, currentGpsLocation?.latitude, currentGpsLocation?.longitude)
 
