@@ -163,6 +163,7 @@ import com.expressiveaether.app.ui.screens.FloodWatchDataHolder
 import com.expressiveaether.app.ui.screens.RadarActivity
 import com.expressiveaether.app.ui.screens.RadarDataHolder
 import com.expressiveaether.app.data.FfwcRepository
+import kotlinx.coroutines.launch
 
 @OptIn(ExperimentalMaterial3Api::class, ExperimentalMaterial3ExpressiveApi::class)
 @Composable
@@ -927,7 +928,6 @@ fun MainScreen(
                                                     isColorful = uiState.isColorfulShapesEnabled
                                                 )
                                             }
-
 
                                             // Bento Grid
                                             val visibleTabletBentoOrder = remember(uiState.bentoCardOrder, uiState.hiddenBentoCards) {
