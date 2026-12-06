@@ -115,6 +115,8 @@ class SettingsActivity : ComponentActivity() {
             val isAiWeatherSummaryEnabled = remember(settingsVersion) { repo.getAiWeatherSummaryEnabled() }
             val isLiveAlertNotificationEnabled = remember(settingsVersion) { repo.isLiveAlertNotificationEnabled() }
             val alertNotificationThreshold = remember(settingsVersion) { repo.getAlertNotificationThreshold() }
+            val isMorningBriefingEnabled = remember(settingsVersion) { repo.isMorningBriefingEnabled() }
+            val morningBriefingTimeMinutes = remember(settingsVersion) { repo.getMorningBriefingTimeMinutes() }
             val isKikikuruTestEnabled = remember(settingsVersion) { repo.getKikikuruTestEnabled() }
             val isNwsTest = remember(settingsVersion) { repo.getNwsTestEnabled() }
             val isGdacsTest = remember(settingsVersion) { repo.getGdacsTestEnabled() }
@@ -154,6 +156,8 @@ class SettingsActivity : ComponentActivity() {
                 isAiWeatherSummaryEnabled = isAiWeatherSummaryEnabled,
                 isLiveAlertNotificationEnabled = isLiveAlertNotificationEnabled,
                 alertNotificationThreshold = alertNotificationThreshold,
+                isMorningBriefingEnabled = isMorningBriefingEnabled,
+                morningBriefingTimeMinutes = morningBriefingTimeMinutes,
                 isKikikuruTestEnabled = isKikikuruTestEnabled,
                 isNwsTestEnabled = isNwsTest,
                 isGdacsTestEnabled = isGdacsTest,
@@ -245,6 +249,14 @@ class SettingsActivity : ComponentActivity() {
                 onSelectAlertNotificationThreshold = {
                     repo.setAlertNotificationThreshold(it)
                     SettingsDataHolder.onSelectAlertNotificationThreshold?.invoke(it)
+                },
+                onToggleMorningBriefing = { enabled ->
+                    repo.setMorningBriefingEnabled(enabled)
+                    com.expressiveaether.app.data.MorningBriefingScheduler.reschedule(applicationContext)
+                },
+                onSelectMorningBriefingTime = { minutes ->
+                    repo.setMorningBriefingTimeMinutes(minutes)
+                    com.expressiveaether.app.data.MorningBriefingScheduler.reschedule(applicationContext)
                 },
                 onToggleKikikuruTest = {
                     repo.setKikikuruTestEnabled(it)

@@ -444,6 +444,21 @@ class WeatherRepository(
         notifySettingsChanged()
     }
 
+    fun isMorningBriefingEnabled(): Boolean = getPrefBoolean("morning_briefing_enabled", false)
+
+    fun setMorningBriefingEnabled(enabled: Boolean) {
+        putPrefBoolean("morning_briefing_enabled", enabled)
+        notifySettingsChanged()
+    }
+
+    /** Minutes after midnight (local time) for the daily morning briefing. */
+    fun getMorningBriefingTimeMinutes(): Int = getPrefInt("morning_briefing_time_minutes", 7 * 60)
+
+    fun setMorningBriefingTimeMinutes(minutes: Int) {
+        putPrefInt("morning_briefing_time_minutes", minutes.coerceIn(0, 1439))
+        notifySettingsChanged()
+    }
+
     fun getThemePreset(): ThemePreset {
         val savedId = getPrefString("theme_preset", null)
         if (savedId != null) {

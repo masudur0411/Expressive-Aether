@@ -112,6 +112,8 @@ fun SettingsScreen(
     isAiWeatherSummaryEnabled: Boolean = false,
     isLiveAlertNotificationEnabled: Boolean = true,
     alertNotificationThreshold: AlertNotificationThreshold = AlertNotificationThreshold.DEFAULT,
+    isMorningBriefingEnabled: Boolean = false,
+    morningBriefingTimeMinutes: Int = 7 * 60,
     isKikikuruTestEnabled: Boolean = false,
     isNwsTestEnabled: Boolean = false,
     isGdacsTestEnabled: Boolean = false,
@@ -145,6 +147,8 @@ fun SettingsScreen(
     onToggleAiWeatherSummary: (Boolean) -> Unit = {},
     onToggleLiveAlertNotification: (Boolean) -> Unit = {},
     onSelectAlertNotificationThreshold: (AlertNotificationThreshold) -> Unit = {},
+    onToggleMorningBriefing: (Boolean) -> Unit = {},
+    onSelectMorningBriefingTime: (Int) -> Unit = {},
     onToggleKikikuruTest: (Boolean) -> Unit = {},
     onToggleNwsTest: (Boolean) -> Unit = {},
     onToggleGdacsTest: (Boolean) -> Unit = {},
@@ -176,6 +180,15 @@ fun SettingsScreen(
     var currentShowAllJapanRadarLayers by remember(isShowAllJapanRadarLayersEnabled) { mutableStateOf(isShowAllJapanRadarLayersEnabled) }
     var currentLiveAlertNotification by remember(isLiveAlertNotificationEnabled) { mutableStateOf(isLiveAlertNotificationEnabled) }
     var currentThreshold by remember(alertNotificationThreshold) { mutableStateOf(alertNotificationThreshold) }
+    var currentMorningBriefing by remember(isMorningBriefingEnabled) { mutableStateOf(isMorningBriefingEnabled) }
+    var currentBriefingTimeMinutes by remember(morningBriefingTimeMinutes) { mutableStateOf(morningBriefingTimeMinutes) }
+    val briefingTimeLabel = remember(currentBriefingTimeMinutes) {
+        val cal = java.util.Calendar.getInstance().apply {
+            set(java.util.Calendar.HOUR_OF_DAY, currentBriefingTimeMinutes / 60)
+            set(java.util.Calendar.MINUTE, currentBriefingTimeMinutes % 60)
+        }
+        java.text.DateFormat.getTimeInstance(java.text.DateFormat.SHORT).format(cal.time)
+    }
     var currentKikikuruTest by remember(isKikikuruTestEnabled) { mutableStateOf(isKikikuruTestEnabled) }
     var currentNwsTest by remember(isNwsTestEnabled) { mutableStateOf(isNwsTestEnabled) }
     var currentGdacsTest by remember(isGdacsTestEnabled) { mutableStateOf(isGdacsTestEnabled) }
@@ -211,6 +224,7 @@ fun SettingsScreen(
     var showWindUnitDialog by rememberSaveable { mutableStateOf(false) }
     var showWeatherUpdateIntervalDialog by rememberSaveable { mutableStateOf(false) }
     var showThresholdDialog by rememberSaveable { mutableStateOf(false) }
+    var showBriefingTimePicker by rememberSaveable { mutableStateOf(false) }
     var showDataProviderDialog by rememberSaveable { mutableStateOf(false) }
     var showDataSourcesDialog by rememberSaveable { mutableStateOf(false) }
     var showLicenseDialog by rememberSaveable { mutableStateOf(false) }
@@ -1228,6 +1242,105 @@ fun SettingsScreen(
                                     )
                                 },
                                 onClick = { showThresholdDialog = true }
+                            )
+                        }
+
+                        // 8b. 朝の天気ブリーフィング (Morning Briefing)
+                        Android15SettingsCard(
+                            title = when (currentLang) {
+                                AppLanguage.JAPANESE -> "朝の天気ブリーフィング"
+                                AppLanguage.KOREAN -> "아침 날씨 브리핑"
+                                AppLanguage.SIMPLIFIED_CHINESE -> "晨间天气简报"
+                                AppLanguage.TRADITIONAL_CHINESE -> "晨間天氣簡報"
+                                AppLanguage.ENGLISH -> "Morning Briefing"
+                                AppLanguage.SPANISH -> "Resumen matutino del tiempo"
+                                AppLanguage.FRENCH -> "Briefing météo du matin"
+                                AppLanguage.PORTUGUESE -> "Resumo matinal do tempo"
+                                AppLanguage.RUSSIAN -> "Утренняя сводка погоды"
+                                AppLanguage.VIETNAMESE -> "Bản tin thời tiết buổi sáng"
+                            },
+                            subtitle = if (currentMorningBriefing) {
+                                when (currentLang) {
+                                    AppLanguage.JAPANESE -> "毎日 $briefingTimeLabel に天気のまとめを通知"
+                                    AppLanguage.KOREAN -> "매일 $briefingTimeLabel 에 날씨 요약 알림"
+                                    AppLanguage.SIMPLIFIED_CHINESE -> "每天 $briefingTimeLabel 发送天气摘要"
+                                    AppLanguage.TRADITIONAL_CHINESE -> "每天 $briefingTimeLabel 發送天氣摘要"
+                                    AppLanguage.ENGLISH -> "Daily weather summary at $briefingTimeLabel"
+                                    AppLanguage.SPANISH -> "Resumen diario a las $briefingTimeLabel"
+                                    AppLanguage.FRENCH -> "Résumé quotidien à $briefingTimeLabel"
+                                    AppLanguage.PORTUGUESE -> "Resumo diário às $briefingTimeLabel"
+                                    AppLanguage.RUSSIAN -> "Ежедневная сводка в $briefingTimeLabel"
+                                    AppLanguage.VIETNAMESE -> "Tóm tắt hàng ngày lúc $briefingTimeLabel"
+                                }
+                            } else {
+                                when (currentLang) {
+                                    AppLanguage.JAPANESE -> "通知オフ"
+                                    AppLanguage.KOREAN -> "알림 끄기"
+                                    AppLanguage.SIMPLIFIED_CHINESE -> "关闭通知"
+                                    AppLanguage.TRADITIONAL_CHINESE -> "關閉通知"
+                                    AppLanguage.ENGLISH -> "Off"
+                                    AppLanguage.SPANISH -> "Desactivado"
+                                    AppLanguage.FRENCH -> "Désactivé"
+                                    AppLanguage.PORTUGUESE -> "Desativado"
+                                    AppLanguage.RUSSIAN -> "Выкл."
+                                    AppLanguage.VIETNAMESE -> "Tắt"
+                                }
+                            },
+                            icon = Icons.Rounded.WbSunny,
+                            iconBackgroundColor = if (currentMorningBriefing) colorScheme.primaryContainer else colorScheme.surfaceContainerHighest,
+                            iconTintColor = if (currentMorningBriefing) colorScheme.onPrimaryContainer else colorScheme.onSurfaceVariant,
+                            position = if (currentMorningBriefing) ConnectedCardPosition.Top else ConnectedCardPosition.Single,
+                            trailing = {
+                                Switch(
+                                    checked = currentMorningBriefing,
+                                    onCheckedChange = { checked ->
+                                        expressHaptics.toggle(checked)
+                                        currentMorningBriefing = checked
+                                        onToggleMorningBriefing(checked)
+                                    }
+                                )
+                            },
+                            onClick = {
+                                val next = !currentMorningBriefing
+                                expressHaptics.toggle(next)
+                                currentMorningBriefing = next
+                                onToggleMorningBriefing(next)
+                            }
+                        )
+
+                        // 8c. ブリーフィング時刻 (Morning Briefing time, ON時のみ展開)
+                        AnimatedVisibility(
+                            visible = currentMorningBriefing,
+                            enter = expandChildEnter,
+                            exit = collapseChildExit
+                        ) {
+                            Android15SettingsCard(
+                                title = when (currentLang) {
+                                    AppLanguage.JAPANESE -> "ブリーフィング時刻"
+                                    AppLanguage.KOREAN -> "브리핑 시간"
+                                    AppLanguage.SIMPLIFIED_CHINESE -> "简报时间"
+                                    AppLanguage.TRADITIONAL_CHINESE -> "簡報時間"
+                                    AppLanguage.ENGLISH -> "Briefing Time"
+                                    AppLanguage.SPANISH -> "Hora del resumen"
+                                    AppLanguage.FRENCH -> "Heure du briefing"
+                                    AppLanguage.PORTUGUESE -> "Hora do resumo"
+                                    AppLanguage.RUSSIAN -> "Время сводки"
+                                    AppLanguage.VIETNAMESE -> "Giờ bản tin"
+                                },
+                                subtitle = briefingTimeLabel,
+                                icon = Icons.Rounded.Schedule,
+                                iconBackgroundColor = colorScheme.primaryContainer.copy(alpha = 0.7f),
+                                iconTintColor = colorScheme.onPrimaryContainer,
+                                position = ConnectedCardPosition.Bottom,
+                                trailing = {
+                                    Icon(
+                                        imageVector = Icons.AutoMirrored.Rounded.KeyboardArrowRight,
+                                        contentDescription = null,
+                                        tint = colorScheme.onSurfaceVariant.copy(alpha = 0.5f),
+                                        modifier = Modifier.size(20.dp)
+                                    )
+                                },
+                                onClick = { showBriefingTimePicker = true }
                             )
                         }
                     }
@@ -3884,6 +3997,32 @@ fun SettingsScreen(
                 )
             }
 
+            // 3b. 朝のブリーフィング時刻ピッカー
+            if (showBriefingTimePicker) {
+                MorningBriefingTimePickerDialog(
+                    initialMinutes = currentBriefingTimeMinutes,
+                    title = when (currentLang) {
+                        AppLanguage.JAPANESE -> "ブリーフィング時刻"
+                        AppLanguage.KOREAN -> "브리핑 시간"
+                        AppLanguage.SIMPLIFIED_CHINESE -> "简报时间"
+                        AppLanguage.TRADITIONAL_CHINESE -> "簡報時間"
+                        AppLanguage.ENGLISH -> "Briefing Time"
+                        AppLanguage.SPANISH -> "Hora del resumen"
+                        AppLanguage.FRENCH -> "Heure du briefing"
+                        AppLanguage.PORTUGUESE -> "Hora do resumo"
+                        AppLanguage.RUSSIAN -> "Время сводки"
+                        AppLanguage.VIETNAMESE -> "Giờ bản tin"
+                    },
+                    cancelText = strings.cancel,
+                    onConfirm = { minutes ->
+                        currentBriefingTimeMinutes = minutes
+                        onSelectMorningBriefingTime(minutes)
+                        showBriefingTimePicker = false
+                    },
+                    onDismiss = { showBriefingTimePicker = false }
+                )
+            }
+
             // 4. データプロバイダーダイアログ
             if (showDataProviderDialog) {
                 DataSourcesCreditsDialog(
@@ -6046,5 +6185,48 @@ fun ExperimentalFeaturesScreen(
             }
         }
     }
+}
+
+/**
+ * Expressive Aether: time picker for the Morning Briefing setting.
+ * Follows the phone's 12/24-hour setting; returns minutes after midnight.
+ */
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+private fun MorningBriefingTimePickerDialog(
+    initialMinutes: Int,
+    title: String,
+    cancelText: String,
+    onConfirm: (Int) -> Unit,
+    onDismiss: () -> Unit
+) {
+    val context = LocalContext.current
+    val timePickerState = rememberTimePickerState(
+        initialHour = (initialMinutes / 60).coerceIn(0, 23),
+        initialMinute = (initialMinutes % 60).coerceIn(0, 59),
+        is24Hour = android.text.format.DateFormat.is24HourFormat(context)
+    )
+    AlertDialog(
+        onDismissRequest = onDismiss,
+        title = { Text(title) },
+        text = {
+            Box(
+                modifier = Modifier.fillMaxWidth(),
+                contentAlignment = Alignment.Center
+            ) {
+                TimePicker(state = timePickerState)
+            }
+        },
+        confirmButton = {
+            TextButton(onClick = { onConfirm(timePickerState.hour * 60 + timePickerState.minute) }) {
+                Text("OK")
+            }
+        },
+        dismissButton = {
+            TextButton(onClick = onDismiss) {
+                Text(cancelText)
+            }
+        }
+    )
 }
 
