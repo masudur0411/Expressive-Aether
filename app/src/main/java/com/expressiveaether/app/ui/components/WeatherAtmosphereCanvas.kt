@@ -122,11 +122,19 @@ fun WeatherAtmosphereCanvas(
             )
             if (motionScale > 0f) {
                 var lastFrame = 0L
+                var pendingSec = 0f
                 while (true) {
                     withFrameNanos { now ->
                         if (lastFrame != 0L && !scrollingNow.value) {
-                            secondsState.floatValue += (((now - lastFrame) / 1_000_000_000f) / motionScale)
+                            pendingSec += (((now - lastFrame) / 1_000_000_000f) / motionScale)
                                 .coerceAtMost(0.05f)
+                            // Perf: cap sky-canvas redraws at ~30 fps. The
+                            // shimmer/particles move slowly, so the look is
+                            // unchanged while full-screen redraw work halves.
+                            if (pendingSec >= 1f / 30f) {
+                                secondsState.floatValue += pendingSec
+                                pendingSec = 0f
+                            }
                         }
                         lastFrame = now
                     }
