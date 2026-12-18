@@ -3,7 +3,7 @@ name: Build Aether Release
 # Expressive Aether: optimized (R8) release build.
 # Builds the GitHub-flavor release APK UNSIGNED; signing is done locally
 # with the owner's keystore (never stored in this repo or in CI secrets).
-# Version: 1.0.1 (code 8) — scroll-lag fix.
+# Version: 1.1.1 (code 10) — clock widget, 5 features, zoom fix, lighter build.
 
 on:
   workflow_dispatch:
@@ -43,8 +43,8 @@ jobs:
 
       - name: Build GitHub-flavor release APK (unsigned, R8 optimized)
         env:
-          VERSION_CODE: '9'
-          VERSION_NAME: '1.1.0'
+          VERSION_CODE: '10'
+          VERSION_NAME: '1.1.1'
         run: gradle :app:assembleGithubRelease --stacktrace
 
       - name: Upload unsigned release APK
