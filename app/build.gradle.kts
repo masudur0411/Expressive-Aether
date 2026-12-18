@@ -126,7 +126,9 @@ android {
             isShrinkResources = true
             ndk {
                 debugSymbolLevel = "FULL"
-                abiFilters += listOf("arm64-v8a", "armeabi-v7a")
+                // arm64-only release: drops the 32-bit MapLibre native lib
+                // (~9.6 MB). All modern phones/tablets are arm64.
+                abiFilters += listOf("arm64-v8a")
             }
             if (hasReleaseSigning) {
                 signingConfig = signingConfigs.getByName("release")
