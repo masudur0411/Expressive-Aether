@@ -55,7 +55,9 @@ class MoonPhaseCalculatorTest {
     @Test
     fun testBentoMoonPhaseTileIncludedInDefaultOrderAndLocalized() {
         assertTrue(BentoCardType.MOON_PHASE in BentoCardType.DEFAULT_ORDER)
-        assertEquals(10, BentoCardType.DEFAULT_ORDER.size)
+        assertTrue(BentoCardType.STARGAZING in BentoCardType.DEFAULT_ORDER)
+        assertTrue(BentoCardType.HEAT_STRESS in BentoCardType.DEFAULT_ORDER)
+        assertEquals(12, BentoCardType.DEFAULT_ORDER.size)
         for (lang in AppLanguage.entries) {
             val title = BentoCardType.MOON_PHASE.getLocalizedTitle(lang.strings)
             assertTrue("Expected non-blank Bento title for $lang", title.isNotBlank())
