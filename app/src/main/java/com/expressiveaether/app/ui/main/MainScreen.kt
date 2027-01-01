@@ -1408,9 +1408,7 @@ fun MainScreen(
                             }
 
                             // Panel 3 & 4: Weather Bento Grid with Material 3 Expressive Shapes & Reorderable Drag
-                            val visiblePhoneBentoOrder = remember(uiState.bentoCardOrder, uiState.hiddenBentoCards) {
-                                uiState.bentoCardOrder.filterNot { it in uiState.hiddenBentoCards }
-                            }
+                            val visiblePhoneBentoOrder = uiState.bentoCardOrder.filterNot { it in uiState.hiddenBentoCards }
                             if (visiblePhoneBentoOrder.isNotEmpty()) {
                                 item(key = "bento_grid") {
                                     WeatherBentoGrid(
