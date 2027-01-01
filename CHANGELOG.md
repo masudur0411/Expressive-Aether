@@ -4,6 +4,26 @@ All notable changes to **Expressive Weather** will be documented in this file.
 
 ## [Unreleased]
 
+## [1.2.0] - 2027-01-01
+
+### Added
+- **Personal Weather Triggers**: Configurable local threshold alerts for AQI, UV index, wind gusts, and high temperature with a 6-hour cooldown and a slider-based Settings editor (`PersonalAlertRules.kt`, `SettingsScreen.kt`).
+- **Stargazing & Heat Stress (WBGT) Bento Cards**: New on-device `OutdoorIndicesCalculator` powering `STARGAZING` (0–100 night sky quality score) and `HEAT_STRESS` (WBGT approximation) Bento grid tiles.
+- **Morning Briefing Saved-City Diff**: `MorningBriefingWorker` now appends a cached comparison line (`±°C warmer/cooler`) for your secondary saved city when available.
+- **Open-Meteo Regional NWP Routing & Batching**: Region-optimal model selection (`jma_seamless`, `icon_seamless`, `gfs_seamless`, `ecmwf_ifs025`) with automatic `best_match` fallback, plus `fetchWeatherForecastBatch()` for multi-city queries.
+- **Unit Tests**: Added `NewFeaturesTest.kt` covering `PersonalAlertEvaluator`, `OutdoorIndicesCalculator`, and `MorningBriefingText`.
+
+### Changed
+- **RainViewer Zoom Cap**: Capped RainViewer `TileSet.maxZoom` at `7f` in `RadarMap.kt` so MapLibre overzooms cleanly without requesting 404 tiles.
+- **Settings Modularization**: Extracted `AppInfoScreen.kt` and `ExperimentalFeaturesScreen.kt` from `SettingsScreen.kt`.
+- **Dead-Code & Dependency Cleanup**: Removed unused `RadarTileCacheManager.kt`, 28 dead callback fields in `SettingsDataHolder.kt`, and unused Gradle/test dependency entries in `app/build.gradle.kts` and `gradle/libs.versions.toml`.
+
+### Fixed
+- **Play Flavor Compliance**: Moved `REQUEST_INSTALL_PACKAGES` from `main` manifest to `app/src/github/AndroidManifest.xml` and gated `AppUpdateFlow` on `!BuildConfig.IS_PLAY_DISTRIBUTION`.
+- **In-App Update Popup Noise**: Made background `autoCheck` silent (no "Checking for updates" modal flash), added a per-session guard, increased throttle to 24h, skipped draft/prerelease GitHub releases, and added a 3-day cooldown when tapping "Later".
+- **APK Download Hardening**: Sanitized update filenames, enforced `https://` URLs, and switched to atomic `.tmp` downloads with cleanup on failure.
+- **Foreground Service & ANR Fixes**: Prevented `ForegroundServiceDidNotStartInTimeException` and switched `MediaPlayer.prepare()` to `prepareAsync()` in `AmbientSoundService`; guarded `startForegroundService` in `AmbientSoundManager`; fixed `PrecipitationLiveService` ticker loop when remaining time is null; added timeouts to pre-API 33 `Geocoder` calls in `CitySearchEngine`; fixed non-atomic cache read in `RainViewerRepository`.
+
 ## [0.2.0] - 2026-11-29 (Pre-release)
 
 ### Added
