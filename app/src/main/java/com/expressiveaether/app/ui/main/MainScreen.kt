@@ -10,6 +10,7 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxHeight
@@ -23,6 +24,8 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
@@ -400,8 +403,6 @@ fun MainScreen(
                         )
                     }
 
-                    val hasCrispAtmosphere = condition.isPrecipitating
-
                     WeatherAtmosphereCanvas(
                         condition = condition,
                         atmosphere = atmosphere,
@@ -409,9 +410,7 @@ fun MainScreen(
                         windSpeedKmH = uiState.weatherData?.windSpeedKmH ?: 0.0,
                         precipitationMm = uiState.weatherData?.precipitationMm ?: 0.0,
                         scrollInProgress = mainScrollInProgress.value,
-                        modifier = Modifier
-                            .fillMaxSize()
-                            .then(if (hasCrispAtmosphere) Modifier else Modifier.blur(26.dp))
+                        modifier = Modifier.fillMaxSize()
                     )
 
                     // Frosted glass diffusion & Day/Night dimming layer
@@ -701,8 +700,7 @@ fun MainScreen(
                                     CompositionLocalProvider(
                                         LocalSnowScrollOffsetProvider provides remember(tabletScrollState) {
                                             { tabletScrollState.value.toFloat() }
-                                        },
-                                        LocalScrollInProgress provides tabletScrollState.isScrollInProgress
+                                        }
                                     ) {
                                         Column(
                                             modifier = Modifier
@@ -1115,9 +1113,9 @@ fun MainScreen(
                     // Mobile Phone Layout
                     if (uiState.weatherData != null) {
                     val weather = uiState.weatherData!!
-                    val scrollState = rememberScrollState()
-                    LaunchedEffect(scrollState.isScrollInProgress) {
-                        mainScrollInProgress.value = scrollState.isScrollInProgress
+                    val listState = rememberLazyListState()
+                    LaunchedEffect(listState.isScrollInProgress) {
+                        mainScrollInProgress.value = listState.isScrollInProgress
                     }
                     val hazeState = remember { HazeState() }
                     val density = LocalDensity.current
@@ -1137,7 +1135,8 @@ fun MainScreen(
                     val collapseDistancePx = with(density) { 240.dp.toPx() }
                     val scrollProgress by remember {
                         derivedStateOf {
-                            (scrollState.value.toFloat() / collapseDistancePx).coerceIn(0f, 1f)
+                            if (listState.firstVisibleItemIndex > 0) 1f
+                            else (listState.firstVisibleItemScrollOffset.toFloat() / collapseDistancePx).coerceIn(0f, 1f)
                         }
                     }
 
@@ -1161,127 +1160,110 @@ fun MainScreen(
                         }
                     ) {
                         CompositionLocalProvider(
-                            LocalSnowScrollOffsetProvider provides remember(scrollState) {
-                                { scrollState.value.toFloat() }
-                            },
-                            LocalScrollInProgress provides scrollState.isScrollInProgress
+                            LocalSnowScrollOffsetProvider provides remember(listState) {
+                                {
+                                    if (listState.firstVisibleItemIndex == 0) {
+                                        listState.firstVisibleItemScrollOffset.toFloat()
+                                    } else {
+                                        listState.firstVisibleItemIndex * 240f + listState.firstVisibleItemScrollOffset
+                                    }
+                                }
+                            }
                         ) {
-                            Column(
+                            LazyColumn(
+                                state = listState,
                                 modifier = Modifier
                                     .fillMaxSize()
                                     .hazeSource(hazeState)
-                                    .hazeSource(toolbarHazeState, zIndex = 1f)
-                                    .verticalScroll(scrollState)
-                                    .padding(horizontal = 16.dp)
-                                    .padding(bottom = 120.dp), // Extra padding for floating toolbar
+                                    .hazeSource(toolbarHazeState, zIndex = 1f),
+                                contentPadding = PaddingValues(start = 16.dp, end = 16.dp, bottom = 120.dp),
                                 verticalArrangement = Arrangement.spacedBy(16.dp)
                             ) {
                             // 展開時のモーフィングヘッダーの高さ分のスペーサー（ステータスバー余白 + 展開時コンテンツ314dp）
-                            Spacer(
-                                modifier = Modifier
-                                    .statusBarsPadding()
-                                    .height(314.dp)
-                            )
+                            item(key = "top_spacer") {
+                                Spacer(
+                                    modifier = Modifier
+                                        .statusBarsPadding()
+                                        .height(314.dp)
+                                )
+                            }
 
                             // キャッシュ・古いデータ表示時の上部ステータスピルバッジ
-                            WeatherCacheStatusBadge(
-                                fetchedAtMillis = weather.fetchedAtMillis,
-                                isFromCache = uiState.isFromCache,
-                                isStale = uiState.isStale,
-                                isRefreshing = uiState.isRefreshing,
-                                onRefresh = { viewModel.refreshWeather() },
-                                modifier = Modifier.align(Alignment.CenterHorizontally)
-                            )
+                            item(key = "cache_status") {
+                                Box(modifier = Modifier.fillMaxWidth(), contentAlignment = Alignment.Center) {
+                                    WeatherCacheStatusBadge(
+                                        fetchedAtMillis = weather.fetchedAtMillis,
+                                        isFromCache = uiState.isFromCache,
+                                        isStale = uiState.isStale,
+                                        isRefreshing = uiState.isRefreshing,
+                                        onRefresh = { viewModel.refreshWeather() }
+                                    )
+                                }
+                            }
 
                             // Android AICore (Gemini Nano) On-Device Weather Summary (常に最上部に配置)
                             if (uiState.isAiWeatherSummaryEnabled) {
-                                AiWeatherSummaryCard(
-                                    weather = weather,
-                                    temperatureUnit = uiState.temperatureUnit,
-                                    windSpeedUnit = uiState.windSpeedUnit,
-                                    atmosphere = atmosphere,
-                                    condition = condition,
-                                    isFrostedGlassEnabled = uiState.isFrostedGlassEnabled,
-                                    hazeState = backgroundHazeState
-                                )
+                                item(key = "ai_summary") {
+                                    AiWeatherSummaryCard(
+                                        weather = weather,
+                                        temperatureUnit = uiState.temperatureUnit,
+                                        windSpeedUnit = uiState.windSpeedUnit,
+                                        atmosphere = atmosphere,
+                                        condition = condition,
+                                        isFrostedGlassEnabled = uiState.isFrostedGlassEnabled,
+                                        hazeState = backgroundHazeState
+                                    )
+                                }
                             }
 
                             // 複数登録地点（実家・自宅など）で警戒レベル2以上の警報が発表中の場合のヘッダーアラート
                             val savedMaxAlert = uiState.savedCitiesMaxAlert
                             if (savedMaxAlert != null && savedMaxAlert.alertLevel.level >= 2) {
-                                SavedCitiesAlertBanner(
-                                    savedMaxAlert = savedMaxAlert,
-                                    selectedCity = uiState.selectedCity,
-                                    savedCities = uiState.savedCities,
-                                    language = uiState.language,
-                                    onSelectCity = { viewModel.selectCity(it) }
-                                )
+                                item(key = "saved_cities_alert") {
+                                    SavedCitiesAlertBanner(
+                                        savedMaxAlert = savedMaxAlert,
+                                        selectedCity = uiState.selectedCity,
+                                        savedCities = uiState.savedCities,
+                                        language = uiState.language,
+                                        onSelectCity = { viewModel.selectCity(it) }
+                                    )
+                                }
                             }
-
-
 
                             // 1番上のタイル: 警戒レベル & キキクル警報バナー (Level 2以上で該当カラー塗りつぶしカード)
                             val currentAlertInfo = if (uiState.isKikikuruTestEnabled) testKikikuruAlertInfo else (uiState.currentAlert ?: weather.alertInfo)
-                            KikikuruWarningBanner(
-                                alertInfo = currentAlertInfo,
-                                onNavigateToRadar = { targetLayerId ->
-                                    onNavigateToRadarDetail()
-                                }
-                            )
+                            item(key = "kikikuru_banner") {
+                                KikikuruWarningBanner(
+                                    alertInfo = currentAlertInfo,
+                                    onNavigateToRadar = { _ ->
+                                        onNavigateToRadarDetail()
+                                    }
+                                )
+                            }
 
                             val activeGlobalAlertsMobile = (uiState.globalAlertsOverride ?: weather.globalAlerts)
                                 .filter { uiState.isGdacsAlertsEnabled || it.source != AlertSource.GDACS }
-                            MunicipalityDisasterBanner(
-                                alertInfo = currentAlertInfo,
-                                jmaWarnings = weather.jmaWarnings,
-                                jmaOverviewText = weather.jmaOverviewText,
-                                globalAlerts = activeGlobalAlertsMobile,
-                                onAlertClick = { source ->
-                                    navigateToAlertDetailPage(source, weather, currentAlertInfo, activeGlobalAlertsMobile)
-                                },
-                                onBannerClick = {
-                                    navigateToAlertDetailPage(null, weather, currentAlertInfo, activeGlobalAlertsMobile)
-                                }
-                            )
+                            item(key = "municipality_banner") {
+                                MunicipalityDisasterBanner(
+                                    alertInfo = currentAlertInfo,
+                                    jmaWarnings = weather.jmaWarnings,
+                                    jmaOverviewText = weather.jmaOverviewText,
+                                    globalAlerts = activeGlobalAlertsMobile,
+                                    onAlertClick = { source ->
+                                        navigateToAlertDetailPage(source, weather, currentAlertInfo, activeGlobalAlertsMobile)
+                                    },
+                                    onBannerClick = {
+                                        navigateToAlertDetailPage(null, weather, currentAlertInfo, activeGlobalAlertsMobile)
+                                    }
+                                )
+                            }
 
                             // Cyclone Watch (North Indian Ocean, JTWC via NOAA)
-                            CycloneWatchCard(
-                                onOpenDetail = { cycloneState ->
-                                    CycloneWatchDataHolder.set(
-                                        state = cycloneState,
-                                        weather = weather,
-                                        city = uiState.selectedCity,
-                                        language = uiState.language,
-                                        weatherAdaptiveThemeEnabled = uiState.weatherAdaptiveThemeEnabled,
-                                        themePreset = uiState.themePreset,
-                                        themeMode = uiState.themeMode
-                                    )
-                                    context.startActivity(Intent(context, CycloneDetailActivity::class.java))
-                                }
-                            )
-
-                            // Weather Radar (RainViewer frames on MapLibre) — all cities
-                            WeatherRadarCard(
-                                onClick = {
-                                    RadarDataHolder.set(
-                                        weather = weather,
-                                        city = uiState.selectedCity,
-                                        language = uiState.language,
-                                        weatherAdaptiveThemeEnabled = uiState.weatherAdaptiveThemeEnabled,
-                                        themePreset = uiState.themePreset,
-                                        themeMode = uiState.themeMode
-                                    )
-                                    context.startActivity(Intent(context, RadarActivity::class.java))
-                                }
-                            )
-
-                            // Flood Watch (Bangladesh rivers, FFWC) — Bangladesh cities only
-                            if (FfwcRepository.isBangladesh(uiState.selectedCity)) {
-                                FloodWatchCard(
-                                    city = uiState.selectedCity,
-                                    onOpenDetail = { floodState ->
-                                        FloodWatchDataHolder.set(
-                                            state = floodState,
+                            item(key = "cyclone_watch") {
+                                CycloneWatchCard(
+                                    onOpenDetail = { cycloneState ->
+                                        CycloneWatchDataHolder.set(
+                                            state = cycloneState,
                                             weather = weather,
                                             city = uiState.selectedCity,
                                             language = uiState.language,
@@ -1289,27 +1271,67 @@ fun MainScreen(
                                             themePreset = uiState.themePreset,
                                             themeMode = uiState.themeMode
                                         )
-                                        context.startActivity(Intent(context, FloodDetailActivity::class.java))
+                                        context.startActivity(Intent(context, CycloneDetailActivity::class.java))
                                     }
                                 )
+                            }
+
+                            // Weather Radar (RainViewer frames on MapLibre) — all cities
+                            item(key = "weather_radar") {
+                                WeatherRadarCard(
+                                    onClick = {
+                                        RadarDataHolder.set(
+                                            weather = weather,
+                                            city = uiState.selectedCity,
+                                            language = uiState.language,
+                                            weatherAdaptiveThemeEnabled = uiState.weatherAdaptiveThemeEnabled,
+                                            themePreset = uiState.themePreset,
+                                            themeMode = uiState.themeMode
+                                        )
+                                        context.startActivity(Intent(context, RadarActivity::class.java))
+                                    }
+                                )
+                            }
+
+                            // Flood Watch (Bangladesh rivers, FFWC) — Bangladesh cities only
+                            if (FfwcRepository.isBangladesh(uiState.selectedCity)) {
+                                item(key = "flood_watch") {
+                                    FloodWatchCard(
+                                        city = uiState.selectedCity,
+                                        onOpenDetail = { floodState ->
+                                            FloodWatchDataHolder.set(
+                                                state = floodState,
+                                                weather = weather,
+                                                city = uiState.selectedCity,
+                                                language = uiState.language,
+                                                weatherAdaptiveThemeEnabled = uiState.weatherAdaptiveThemeEnabled,
+                                                themePreset = uiState.themePreset,
+                                                themeMode = uiState.themeMode
+                                            )
+                                            context.startActivity(Intent(context, FloodDetailActivity::class.java))
+                                        }
+                                    )
+                                }
                             }
 
                             // BMD Warnings (Bangladesh bulletins) — Bangladesh cities only
                             if (FfwcRepository.isBangladesh(uiState.selectedCity)) {
-                                BmdWarningCard(
-                                    onOpenDetail = { bmdState ->
-                                        BmdWarningDataHolder.set(
-                                            state = bmdState,
-                                            weather = weather,
-                                            city = uiState.selectedCity,
-                                            language = uiState.language,
-                                            weatherAdaptiveThemeEnabled = uiState.weatherAdaptiveThemeEnabled,
-                                            themePreset = uiState.themePreset,
-                                            themeMode = uiState.themeMode
-                                        )
-                                        context.startActivity(Intent(context, BmdWarningDetailActivity::class.java))
-                                    }
-                                )
+                                item(key = "bmd_warning") {
+                                    BmdWarningCard(
+                                        onOpenDetail = { bmdState ->
+                                            BmdWarningDataHolder.set(
+                                                state = bmdState,
+                                                weather = weather,
+                                                city = uiState.selectedCity,
+                                                language = uiState.language,
+                                                weatherAdaptiveThemeEnabled = uiState.weatherAdaptiveThemeEnabled,
+                                                themePreset = uiState.themePreset,
+                                                themeMode = uiState.themeMode
+                                            )
+                                            context.startActivity(Intent(context, BmdWarningDetailActivity::class.java))
+                                        }
+                                    )
+                                }
                             }
 
                             // 降雨予測・接近＆止むまでのカウントダウンボックス (雨天時は確実に表示)
@@ -1323,116 +1345,104 @@ fun MainScreen(
                                 rawNowcastMobile
                             }
                             if (activeNowcastMobile != null && activeNowcastMobile.status != RainStatus.DRY) {
-                                PrecipitationNowcastCard(
-                                    nowcast = activeNowcastMobile,
-                                    isDark = atmosphere.isDark,
-                                    condition = condition,
-                                    hazeState = backgroundHazeState,
-                                    isFrostedGlassEnabled = uiState.isFrostedGlassEnabled,
-                                    isTestOverride = uiState.precipitationNowcastOverride != null,
-                                    onCycleTestMode = { viewModel.cyclePrecipitationDemoState() }
-                                )
+                                item(key = "precip_nowcast") {
+                                    PrecipitationNowcastCard(
+                                        nowcast = activeNowcastMobile,
+                                        isDark = atmosphere.isDark,
+                                        condition = condition,
+                                        hazeState = backgroundHazeState,
+                                        isFrostedGlassEnabled = uiState.isFrostedGlassEnabled,
+                                        isTestOverride = uiState.precipitationNowcastOverride != null,
+                                        onCycleTestMode = { viewModel.cyclePrecipitationDemoState() }
+                                    )
+                                }
                             }
 
                             // Panel 1: Hourly Forecast (Slim Capsule Shape matching mockup panel 1)
                             if (uiState.isHomeHourlyVisible) {
-                                HourlyForecastSection(
-                                    hourlyList = weather.hourlyForecast,
-                                    selectedHour = uiState.selectedHour?.hour,
-                                    temperatureUnit = uiState.temperatureUnit,
-                                    atmosphere = atmosphere,
-                                    onHourSelected = {
-                                        viewModel.selectHourlyForecast(it)
-                                        onNavigateToHourlyDetail(it.hour)
-                                    },
-                                    onCardClick = {
-                                        onNavigateToHourlyDetail(uiState.selectedHour?.hour)
-                                    },
-                                    condition = condition,
-                                    isFrostedGlassEnabled = uiState.isFrostedGlassEnabled,
-                                    hazeState = backgroundHazeState
-                                )
+                                item(key = "hourly_forecast") {
+                                    HourlyForecastSection(
+                                        hourlyList = weather.hourlyForecast,
+                                        selectedHour = uiState.selectedHour?.hour,
+                                        temperatureUnit = uiState.temperatureUnit,
+                                        atmosphere = atmosphere,
+                                        onHourSelected = {
+                                            viewModel.selectHourlyForecast(it)
+                                            onNavigateToHourlyDetail(it.hour)
+                                        },
+                                        onCardClick = {
+                                            onNavigateToHourlyDetail(uiState.selectedHour?.hour)
+                                        },
+                                        condition = condition,
+                                        isFrostedGlassEnabled = uiState.isFrostedGlassEnabled,
+                                        hazeState = backgroundHazeState
+                                    )
+                                }
                             }
 
                             // Panel 2: 7-Day Weekly Forecast (Rounded Rectangle matching mockup panel 2)
                             if (uiState.isHomeWeeklyVisible) {
-                                WeeklyForecastSection(
-                                    dailyList = weather.dailyForecast,
-                                    temperatureUnit = uiState.temperatureUnit,
-                                    atmosphere = atmosphere,
-                                    onDayClick = { dayIndex ->
-                                        onNavigateToTodayDetail(dayIndex, null)
-                                    },
-                                    condition = condition,
-                                    isFrostedGlassEnabled = uiState.isFrostedGlassEnabled,
-                                    hazeState = backgroundHazeState,
-                                    isColorful = uiState.isColorfulShapesEnabled
-                                )
+                                item(key = "weekly_forecast") {
+                                    WeeklyForecastSection(
+                                        dailyList = weather.dailyForecast,
+                                        temperatureUnit = uiState.temperatureUnit,
+                                        atmosphere = atmosphere,
+                                        onDayClick = { dayIndex ->
+                                            onNavigateToTodayDetail(dayIndex, null)
+                                        },
+                                        condition = condition,
+                                        isFrostedGlassEnabled = uiState.isFrostedGlassEnabled,
+                                        hazeState = backgroundHazeState,
+                                        isColorful = uiState.isColorfulShapesEnabled
+                                    )
+                                }
                             }
 
                             // Expressive Aether: "Last year today" comparison (self-hides without data)
-                            LastYearTodayCard(
-                                city = weather.city,
-                                weather = weather,
-                                temperatureUnit = uiState.temperatureUnit
-                            )
+                            item(key = "last_year_today") {
+                                LastYearTodayCard(
+                                    city = weather.city,
+                                    weather = weather,
+                                    temperatureUnit = uiState.temperatureUnit
+                                )
+                            }
 
                             // Panel 3 & 4: Weather Bento Grid with Material 3 Expressive Shapes & Reorderable Drag
                             val visiblePhoneBentoOrder = remember(uiState.bentoCardOrder, uiState.hiddenBentoCards) {
                                 uiState.bentoCardOrder.filterNot { it in uiState.hiddenBentoCards }
                             }
                             if (visiblePhoneBentoOrder.isNotEmpty()) {
-                                WeatherBentoGrid(
-                                    weather = weather,
-                                    atmosphere = atmosphere,
-                                    cardOrder = visiblePhoneBentoOrder,
-                                    onOrderChange = { viewModel.updateBentoOrder(it) },
-                                    onCardClick = { card ->
-                                        if (card == BentoCardType.WIND) {
-                                            onNavigateToWindDetail()
-                                        } else {
-                                            onNavigateToBentoDetail(card)
-                                        }
-                                    },
-                                    condition = condition,
-                                    isFrostedGlassEnabled = uiState.isFrostedGlassEnabled,
-                                    hazeState = backgroundHazeState,
-                                    isColorful = uiState.isColorfulShapesEnabled,
-                                    windSpeedUnit = uiState.windSpeedUnit,
-                                    temperatureUnit = uiState.temperatureUnit
-                                )
+                                item(key = "bento_grid") {
+                                    WeatherBentoGrid(
+                                        weather = weather,
+                                        atmosphere = atmosphere,
+                                        cardOrder = visiblePhoneBentoOrder,
+                                        onOrderChange = { viewModel.updateBentoOrder(it) },
+                                        onCardClick = { card ->
+                                            if (card == BentoCardType.WIND) {
+                                                onNavigateToWindDetail()
+                                            } else {
+                                                onNavigateToBentoDetail(card)
+                                            }
+                                        },
+                                        condition = condition,
+                                        isFrostedGlassEnabled = uiState.isFrostedGlassEnabled,
+                                        hazeState = backgroundHazeState,
+                                        isColorful = uiState.isColorfulShapesEnabled,
+                                        windSpeedUnit = uiState.windSpeedUnit,
+                                        temperatureUnit = uiState.temperatureUnit
+                                    )
+                                }
                             }
 
                             // Panel 5: Weather Footer Info & Data Source Card
-                            WeatherFooterStatusSection(
-                                weather = weather,
-                                isFromCache = uiState.isFromCache,
-                                isStale = uiState.isStale,
-                                isRefreshing = uiState.isRefreshing,
-                                onRefresh = { viewModel.refreshWeather() },
-                                condition = condition,
-                                isDark = isDark,
-                                isFrostedGlassEnabled = uiState.isFrostedGlassEnabled,
-                                hazeState = backgroundHazeState
-                            )
-
-                            // Panel 6: Pre-release Bug Report Card (below all tiles)
-                            if (BuildConfig.ENABLE_PRE_RELEASE_BUG_REPORT) {
-                                BugReportCardSection(
-                                    snapshotProvider = {
-                                        BugReportSnapshot.fromCurrentState(
-                                            weather = weather,
-                                            language = uiState.language,
-                                            themeMode = uiState.themeMode,
-                                            themePreset = uiState.themePreset,
-                                            temperatureUnit = uiState.temperatureUnit,
-                                            windSpeedUnit = uiState.windSpeedUnit,
-                                            radarSourceMode = RadarRepository.getInstance(context).getSourceMode(),
-                                            isFrostedGlassEnabled = uiState.isFrostedGlassEnabled,
-                                            isFromCache = uiState.isFromCache,
-                                            isStale = uiState.isStale
-                                        )
-                                    },
+                            item(key = "weather_footer") {
+                                WeatherFooterStatusSection(
+                                    weather = weather,
+                                    isFromCache = uiState.isFromCache,
+                                    isStale = uiState.isStale,
+                                    isRefreshing = uiState.isRefreshing,
+                                    onRefresh = { viewModel.refreshWeather() },
                                     condition = condition,
                                     isDark = isDark,
                                     isFrostedGlassEnabled = uiState.isFrostedGlassEnabled,
@@ -1440,7 +1450,35 @@ fun MainScreen(
                                 )
                             }
 
-                            Spacer(modifier = Modifier.height(10.dp))
+                            // Panel 6: Pre-release Bug Report Card (below all tiles)
+                            if (BuildConfig.ENABLE_PRE_RELEASE_BUG_REPORT) {
+                                item(key = "bug_report") {
+                                    BugReportCardSection(
+                                        snapshotProvider = {
+                                            BugReportSnapshot.fromCurrentState(
+                                                weather = weather,
+                                                language = uiState.language,
+                                                themeMode = uiState.themeMode,
+                                                themePreset = uiState.themePreset,
+                                                temperatureUnit = uiState.temperatureUnit,
+                                                windSpeedUnit = uiState.windSpeedUnit,
+                                                radarSourceMode = RadarRepository.getInstance(context).getSourceMode(),
+                                                isFrostedGlassEnabled = uiState.isFrostedGlassEnabled,
+                                                isFromCache = uiState.isFromCache,
+                                                isStale = uiState.isStale
+                                            )
+                                        },
+                                        condition = condition,
+                                        isDark = isDark,
+                                        isFrostedGlassEnabled = uiState.isFrostedGlassEnabled,
+                                        hazeState = backgroundHazeState
+                                    )
+                                }
+                            }
+
+                            item(key = "bottom_spacer") {
+                                Spacer(modifier = Modifier.height(10.dp))
+                            }
                             }
                         }
 

@@ -99,7 +99,6 @@ fun getDetailCardColor(
  * ウルトラシン材質をベースに光学ぼかしとほのかなテーマカラーティントを重ね、
  * 背後の空・雲・パーティクルが透明感を持って透けるすりガラス表現を実現する。
  */
-@OptIn(ExperimentalHazeMaterialsApi::class)
 @Composable
 fun Modifier.frostedGlassEffect(
     hazeState: HazeState?,
@@ -108,29 +107,12 @@ fun Modifier.frostedGlassEffect(
     blurRadius: Dp = 14.dp,
     shape: Shape? = null
 ): Modifier {
-    if (!isFrosted || hazeState == null) return this
-    // Lag fix: while the list scrolls, real-time blur is the most expensive
-    // thing on screen — every card re-blurs the moving background on every
-    // frame. Cards keep their translucent tint colour; the blur quietly
-    // returns the moment scrolling stops.
-    if (LocalScrollInProgress.current) {
-        return if (shape != null) this.clip(shape) else this
-    }
-    val isDark = com.expressiveaether.app.theme.LocalDarkTheme.current
-    val base = if (shape != null) this.clip(shape) else this
-    return base.then(
-        Modifier.hazeEffect(
-            state = hazeState,
-            style = HazeMaterials.ultraThin().copy(
-                blurRadius = blurRadius,
-                tints = listOf(
-                    HazeTint(
-                        color = tintColor.copy(alpha = if (isDark) 0.12f else 0.06f)
-                    )
-                )
-            )
-        )
-    )
+    // Cards already render with Material 3 Expressive translucent surfaces
+    // (getFrostedCardColor + hairline border) over WeatherAtmosphereCanvas.
+    // Avoiding per-card RenderNode backdrop blurs + LocalScrollInProgress
+    // toggling eliminates scroll start/stop jank while keeping Haze blur on
+    // the sticky header and floating toolbar.
+    return if (shape != null) this.clip(shape) else this
 }
 
 /**
