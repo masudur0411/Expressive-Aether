@@ -1611,7 +1611,7 @@ class WeatherRepository(
             return@withContext try {
                 val json = fetchWeatherForecast(single)
                 val parsed = parseWeatherData(single, json, null)
-                mapOf(LocationKeyNormalizer.normalizeKey(single.name) to parsed)
+                mapOf(LocationKeyNormalizer.normalize(single.latitude, single.longitude) to parsed)
             } catch (e: CancellationException) {
                 throw e
             } catch (_: Exception) {
@@ -1636,7 +1636,7 @@ class WeatherRepository(
                     val obj = arr.optJSONObject(i) ?: continue
                     if (obj.has("current") && obj.has("hourly") && obj.has("daily")) {
                         val city = cities[i]
-                        results[LocationKeyNormalizer.normalizeKey(city.name)] = parseWeatherData(city, obj, null)
+                        results[LocationKeyNormalizer.normalize(city.latitude, city.longitude)] = parseWeatherData(city, obj, null)
                     }
                 }
             }

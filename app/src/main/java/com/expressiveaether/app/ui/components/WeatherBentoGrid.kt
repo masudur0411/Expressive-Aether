@@ -2508,10 +2508,10 @@ private fun StargazingCard(
     val moonInfo = remember(language, weather.fetchedAtMillis) {
         MoonPhaseCalculator.calculate(language = language)
     }
-    val stargazing = remember(weather, moonInfo.illuminationPercent) {
+    val stargazing = remember(weather, moonInfo.illumination) {
         com.expressiveaether.app.data.OutdoorIndicesCalculator.calculateStargazingScore(
             weather = weather,
-            moonIlluminationPct = moonInfo.illuminationPercent
+            moonIlluminationPct = moonInfo.illumination
         )
     }
     val accentColor = when {

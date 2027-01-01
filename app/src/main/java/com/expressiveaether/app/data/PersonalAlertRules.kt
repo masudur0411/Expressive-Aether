@@ -56,15 +56,16 @@ object PersonalAlertEvaluator {
         if (!config.enabled) return emptyList()
         val matches = mutableListOf<PersonalAlertMatch>()
 
-        if (config.aqiThreshold > 0 && weather.aqi > config.aqiThreshold) {
+        val aqi = weather.airQuality.aqi
+        if (weather.airQuality.isAvailable && config.aqiThreshold > 0 && aqi > config.aqiThreshold) {
             matches += PersonalAlertMatch(
                 type = PersonalAlertRuleType.AQI,
-                title = "High Air Pollution Alert (AQI ${weather.aqi})",
-                message = "AQI reached ${weather.aqi} (your limit: ${config.aqiThreshold}). Consider wearing a mask outdoors."
+                title = "High Air Pollution Alert (AQI $aqi)",
+                message = "AQI reached $aqi (your limit: ${config.aqiThreshold}). Consider wearing a mask outdoors."
             )
         }
 
-        val currentUv = weather.uvIndex.roundToInt()
+        val currentUv = weather.uvIndex
         if (config.uvThreshold > 0 && currentUv >= config.uvThreshold) {
             matches += PersonalAlertMatch(
                 type = PersonalAlertRuleType.UV,
@@ -73,7 +74,7 @@ object PersonalAlertEvaluator {
             )
         }
 
-        val gustKmh = (weather.windGustsMs * 3.6).roundToInt()
+        val gustKmh = weather.windGustsKmH.roundToInt()
         if (config.windGustKmhThreshold > 0 && gustKmh >= config.windGustKmhThreshold) {
             matches += PersonalAlertMatch(
                 type = PersonalAlertRuleType.WIND_GUST,

@@ -4240,7 +4240,7 @@ fun SettingsScreen(
 }
 
 @Composable
-private fun SettingsSectionGroup(
+internal fun SettingsSectionGroup(
     title: String,
     modifier: Modifier = Modifier,
     content: @Composable ColumnScope.() -> Unit

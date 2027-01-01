@@ -199,7 +199,7 @@ class MorningBriefingWorker(
         val cityName = city.nameEn.ifBlank { city.name }
         val savedCitySummary = try {
             val primaryKey = com.expressiveaether.app.data.local.LocationKeyNormalizer.normalize(city.latitude, city.longitude)
-            val otherCities = db.savedCityDao().getAllSavedCities()
+            val otherCities = db.savedCityDao().getAllSavedCitiesOnce()
                 .map { it.toCity() }
                 .filter { com.expressiveaether.app.data.local.LocationKeyNormalizer.normalize(it.latitude, it.longitude) != primaryKey }
             val other = otherCities.firstOrNull()

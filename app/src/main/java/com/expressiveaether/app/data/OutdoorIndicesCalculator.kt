@@ -26,10 +26,8 @@ object OutdoorIndicesCalculator {
         moonIlluminationPct: Int = 50
     ): StargazingScore {
         val skyBase = when (weather.condition) {
-            WeatherCondition.CLEAR_DAY,
-            WeatherCondition.CLEAR_NIGHT -> 92
-            WeatherCondition.PARTLY_CLOUDY_DAY,
-            WeatherCondition.PARTLY_CLOUDY_NIGHT -> 62
+            WeatherCondition.CLEAR -> 92
+            WeatherCondition.FEW_CLOUDS -> 62
             WeatherCondition.CLOUDY -> 24
             WeatherCondition.FOG -> 14
             WeatherCondition.RAIN,
@@ -68,7 +66,8 @@ object OutdoorIndicesCalculator {
         // Magnus-Tetens water vapor pressure (hPa)
         val e = (rh / 100.0) * 6.105 * exp((17.27 * tempC) / (237.7 + tempC))
         // Australian BoM shaded WBGT approximation adjusted lightly for UV/wind
-        val windCooling = (weather.windSpeedMs * 0.35).coerceAtMost(2.5)
+        val windMs = weather.windSpeedKmH / 3.6
+        val windCooling = (windMs * 0.35).coerceAtMost(2.5)
         val sunLoad = (weather.uvIndex * 0.25).coerceAtMost(2.5)
         val wbgt = (0.567 * tempC + 0.393 * e + 3.94 - windCooling + sunLoad).roundToInt()
 

@@ -9,37 +9,56 @@ class NewFeaturesTest {
     private fun sampleWeather(
         tempC: Int = 28,
         humidity: Int = 55,
-        windMs: Double = 3.0,
-        gustMs: Double = 5.0,
-        uv: Double = 4.0,
+        windKmH: Double = 10.8,
+        gustKmH: Double = 18.0,
+        uv: Int = 4,
         aqi: Int = 45,
         visKm: Double = 16.0,
-        condition: WeatherCondition = WeatherCondition.CLEAR_NIGHT
+        condition: WeatherCondition = WeatherCondition.CLEAR,
+        isDay: Boolean = false
     ): WeatherData {
         return WeatherData(
-            city = City(id = "1", name = "New Delhi", nameEn = "New Delhi", latitude = 28.6139, longitude = 77.2090),
+            city = City(
+                id = "1",
+                name = "New Delhi",
+                nameEn = "New Delhi",
+                country = "IN",
+                latitude = 28.6139,
+                longitude = 77.2090
+            ),
             currentTempC = tempC,
             feelsLikeC = tempC,
-            condition = condition,
-            conditionName = condition.label,
-            maxTempC = tempC + 4,
             minTempC = tempC - 5,
+            maxTempC = tempC + 4,
+            condition = condition,
+            conditionSummary = condition.englishLabel,
+            conditionName = condition.label,
             humidity = humidity,
-            windSpeedMs = windMs,
-            windGustsMs = gustMs,
+            uvIndex = uv,
+            uvLabel = "Moderate",
+            windSpeedKmH = windKmH,
+            windDirection = "S",
             windDegree = 180f,
             pressureHpa = 1012,
             visibilityKm = visKm,
-            uvIndex = uv,
-            uvIndexMax = uv,
-            aqi = aqi,
-            precipitationMm = 0.0,
-            precipitationProbabilityMax = 10,
+            airQuality = AirQuality(
+                aqi = aqi,
+                levelLabel = "Good",
+                pm25 = 12.0,
+                pm10 = 20.0,
+                advice = ""
+            ),
+            sunSchedule = SunSchedule(
+                sunrise = "06:15",
+                sunset = "18:30",
+                dayProgress = 0.5f,
+                daylightHours = "12h 15m"
+            ),
             hourlyForecast = emptyList(),
             dailyForecast = emptyList(),
-            sunriseTime = "06:15",
-            sunsetTime = "18:30",
-            isDay = condition == WeatherCondition.CLEAR_DAY
+            lastUpdatedTime = "12:00",
+            isDay = isDay,
+            windGustsKmH = gustKmH
         )
     }
 
@@ -47,8 +66,8 @@ class NewFeaturesTest {
     fun personalAlertEvaluator_triggersMatchingRules() {
         val weather = sampleWeather(
             tempC = 42,
-            gustMs = 15.0, // 54 km/h
-            uv = 9.0,
+            gustKmH = 54.0,
+            uv = 9,
             aqi = 195
         )
         val config = PersonalAlertConfig(enabled = true)
@@ -63,14 +82,14 @@ class NewFeaturesTest {
 
     @Test
     fun personalAlertEvaluator_returnsEmptyWhenDisabled() {
-        val weather = sampleWeather(tempC = 45, aqi = 300, uv = 11.0, gustMs = 20.0)
+        val weather = sampleWeather(tempC = 45, aqi = 300, uv = 11, gustKmH = 72.0)
         val matches = PersonalAlertEvaluator.evaluate(weather, PersonalAlertConfig(enabled = false))
         assertTrue(matches.isEmpty())
     }
 
     @Test
     fun outdoorIndices_stargazingHigherOnClearLowHumidityNight() {
-        val clear = sampleWeather(condition = WeatherCondition.CLEAR_NIGHT, humidity = 40, visKm = 20.0)
+        val clear = sampleWeather(condition = WeatherCondition.CLEAR, humidity = 40, visKm = 20.0)
         val stormy = sampleWeather(condition = WeatherCondition.THUNDERSTORM, humidity = 92, visKm = 3.0)
 
         val clearScore = OutdoorIndicesCalculator.calculateStargazingScore(clear, moonIlluminationPct = 10)
@@ -82,8 +101,8 @@ class NewFeaturesTest {
 
     @Test
     fun outdoorIndices_heatStressReflectsHotHumidWeather() {
-        val hotHumid = sampleWeather(tempC = 38, humidity = 75, windMs = 1.0, uv = 9.0)
-        val mild = sampleWeather(tempC = 22, humidity = 45, windMs = 4.0, uv = 3.0)
+        val hotHumid = sampleWeather(tempC = 38, humidity = 75, windKmH = 3.6, uv = 9)
+        val mild = sampleWeather(tempC = 22, humidity = 45, windKmH = 14.4, uv = 3)
 
         val hotInfo = OutdoorIndicesCalculator.calculateHeatStressIndex(hotHumid)
         val mildInfo = OutdoorIndicesCalculator.calculateHeatStressIndex(mild)
