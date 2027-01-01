@@ -36,15 +36,17 @@ class RainViewerRepository {
 
     suspend fun getRadarData(forceRefresh: Boolean = false): Result<RainViewerResponse> = withContext(Dispatchers.IO) {
         val now = System.currentTimeMillis()
-        if (!forceRefresh && cachedResponse != null && (now - lastFetchTime) < CACHE_DURATION_MS) {
-            return@withContext Result.success(cachedResponse!!)
+        val fastCached = cachedResponse
+        if (!forceRefresh && fastCached != null && (now - lastFetchTime) < CACHE_DURATION_MS) {
+            return@withContext Result.success(fastCached)
         }
 
         mutex.withLock {
             // 二重チェック
             val currentNow = System.currentTimeMillis()
-            if (!forceRefresh && cachedResponse != null && (currentNow - lastFetchTime) < CACHE_DURATION_MS) {
-                return@withContext Result.success(cachedResponse!!)
+            val lockedCached = cachedResponse
+            if (!forceRefresh && lockedCached != null && (currentNow - lastFetchTime) < CACHE_DURATION_MS) {
+                return@withContext Result.success(lockedCached)
             }
 
             try {

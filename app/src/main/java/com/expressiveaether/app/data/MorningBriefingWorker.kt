@@ -69,7 +69,8 @@ internal object MorningBriefingText {
         low: Int,
         rainChancePct: Int,
         unitSymbol: String,
-        alertHeadline: String?
+        alertHeadline: String?,
+        savedCitySummary: String? = null
     ): List<String> {
         val lines = mutableListOf<String>()
         lines += "$conditionName, $currentTemp$unitSymbol (feels like $feelsLike$unitSymbol)"
@@ -77,6 +78,9 @@ internal object MorningBriefingText {
         lines += "Rain chance: $rainChancePct%"
         if (!alertHeadline.isNullOrBlank()) {
             lines += "⚠️ $alertHeadline"
+        }
+        if (!savedCitySummary.isNullOrBlank()) {
+            lines += savedCitySummary
         }
         return lines
     }
@@ -193,6 +197,29 @@ class MorningBriefingWorker(
 
         val unit = repo.getTemperatureUnit()
         val cityName = city.nameEn.ifBlank { city.name }
+        val savedCitySummary = try {
+            val primaryKey = com.expressiveaether.app.data.local.LocationKeyNormalizer.normalize(city.latitude, city.longitude)
+            val otherCities = db.savedCityDao().getAllSavedCities()
+                .map { it.toCity() }
+                .filter { com.expressiveaether.app.data.local.LocationKeyNormalizer.normalize(it.latitude, it.longitude) != primaryKey }
+            val other = otherCities.firstOrNull()
+            val otherWeather = other?.let { repo.getCachedWeatherOrNull(it) }
+            if (other != null && otherWeather != null) {
+                val otherName = other.nameEn.ifBlank { other.name }
+                val otherTemp = unit.convert(otherWeather.currentTempC)
+                val diff = otherTemp - unit.convert(weather.currentTempC)
+                val diffText = when {
+                    diff >= 3 -> " (+$diff${unit.symbol} warmer)"
+                    diff <= -3 -> " ($diff${unit.symbol} cooler)"
+                    else -> ""
+                }
+                "📍 $otherName: $otherTemp${unit.symbol} (${otherWeather.conditionName.ifBlank { otherWeather.condition.label }})$diffText"
+            } else {
+                null
+            }
+        } catch (_: Exception) {
+            null
+        }
         val lines = MorningBriefingText.bodyLines(
             conditionName = weather.conditionName.ifBlank { weather.condition.label },
             currentTemp = unit.convert(weather.currentTempC),
@@ -201,7 +228,8 @@ class MorningBriefingWorker(
             low = unit.convert(weather.minTempC),
             rainChancePct = weather.precipitationProbabilityMax.coerceIn(0, 100),
             unitSymbol = unit.symbol,
-            alertHeadline = alertHeadline
+            alertHeadline = alertHeadline,
+            savedCitySummary = savedCitySummary
         )
         val body = lines.joinToString("\n")
 

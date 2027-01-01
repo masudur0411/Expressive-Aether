@@ -410,7 +410,10 @@ class PrecipitationLiveService : Service() {
                     else -> null
                 }
 
-                if (remainingMin != null && remainingMin <= 0) {
+                if (remainingMin == null) {
+                    stopLiveService(removeNotification = false)
+                    break
+                } else if (remainingMin <= 0) {
                     val isApproaching = nowcast.status == RainStatus.RAIN_APPROACHING
                     PrecipitationLiveNotificationManager.completeLiveCountdown(
                         context = this@PrecipitationLiveService,

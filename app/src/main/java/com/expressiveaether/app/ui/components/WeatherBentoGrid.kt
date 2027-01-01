@@ -34,6 +34,9 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.rounded.NightsStay
+import androidx.compose.material.icons.rounded.Thermostat
 import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialShapes
@@ -233,7 +236,9 @@ fun WeatherBentoGrid(
                         BentoCardType.UV,
                         BentoCardType.AQI,
                         BentoCardType.SUN_CYCLE,
-                        BentoCardType.MOON_PHASE -> SnowTileShape.ROUNDED_RECT
+                        BentoCardType.MOON_PHASE,
+                        BentoCardType.STARGAZING,
+                        BentoCardType.HEAT_STRESS -> SnowTileShape.ROUNDED_RECT
                         else -> SnowTileShape.CIRCLE
                     }
 
@@ -241,7 +246,9 @@ fun WeatherBentoGrid(
                         BentoCardType.UV,
                         BentoCardType.AQI,
                         BentoCardType.SUN_CYCLE,
-                        BentoCardType.MOON_PHASE -> RoundedCornerShape(44.dp)
+                        BentoCardType.MOON_PHASE,
+                        BentoCardType.STARGAZING,
+                        BentoCardType.HEAT_STRESS -> RoundedCornerShape(44.dp)
                         else -> CircleShape
                     }
 
@@ -441,6 +448,8 @@ private fun BentoCardItem(
         BentoCardType.PRECIPITATION -> PrecipitationCard(weather = weather, tileSize = tileSize, modifier = modifier, isFrostedGlassEnabled = isFrostedGlassEnabled, isDark = isDark, isColorful = isColorful)
         BentoCardType.COMFORT -> ComfortCard(weather = weather, tileSize = tileSize, modifier = modifier, isFrostedGlassEnabled = isFrostedGlassEnabled, isDark = isDark, isColorful = isColorful, temperatureUnit = temperatureUnit)
         BentoCardType.MOON_PHASE -> MoonPhaseCard(weather = weather, tileSize = tileSize, modifier = modifier, isFrostedGlassEnabled = isFrostedGlassEnabled, isDark = isDark, isColorful = isColorful)
+        BentoCardType.STARGAZING -> StargazingCard(weather = weather, tileSize = tileSize, modifier = modifier, isFrostedGlassEnabled = isFrostedGlassEnabled, isDark = isDark, isColorful = isColorful)
+        BentoCardType.HEAT_STRESS -> HeatStressCard(weather = weather, tileSize = tileSize, modifier = modifier, isFrostedGlassEnabled = isFrostedGlassEnabled, isDark = isDark, isColorful = isColorful, temperatureUnit = temperatureUnit)
     }
 }
 
@@ -2479,3 +2488,195 @@ private fun MoonPhaseCard(
         }
     }
 }
+
+@Composable
+private fun StargazingCard(
+    weather: WeatherData,
+    tileSize: androidx.compose.ui.unit.Dp = 180.dp,
+    modifier: Modifier = Modifier,
+    isFrostedGlassEnabled: Boolean = true,
+    isDark: Boolean = false,
+    isColorful: Boolean = true
+) {
+    val strings = LocalAppStrings.current
+    val language = LocalAppLanguage.current
+    val squareShape = RoundedCornerShape(44.dp)
+    val cardColor = getFrostedCardColor(isFrostedGlassEnabled, isDark, MaterialTheme.colorScheme)
+    val cardBorder = getFrostedCardBorder(isFrostedGlassEnabled, isDark)
+    val scale = (tileSize.value / 180f).coerceIn(0.85f, 1.45f)
+
+    val moonInfo = remember(language, weather.fetchedAtMillis) {
+        MoonPhaseCalculator.calculate(language = language)
+    }
+    val stargazing = remember(weather, moonInfo.illuminationPercent) {
+        com.expressiveaether.app.data.OutdoorIndicesCalculator.calculateStargazingScore(
+            weather = weather,
+            moonIlluminationPct = moonInfo.illuminationPercent
+        )
+    }
+    val accentColor = when {
+        !isColorful -> MaterialTheme.colorScheme.primary
+        stargazing.score >= 80 -> Color(0xFF7C4DFF)
+        stargazing.score >= 60 -> Color(0xFF3F51B5)
+        stargazing.score >= 35 -> Color(0xFF5C6BC0)
+        else -> MaterialTheme.colorScheme.secondary
+    }
+
+    Surface(
+        modifier = modifier.fillMaxSize(),
+        shape = squareShape,
+        color = cardColor,
+        border = cardBorder
+    ) {
+        Column(
+            modifier = Modifier
+                .fillMaxSize()
+                .padding(horizontal = (16 * scale).dp, vertical = (14 * scale).dp),
+            verticalArrangement = Arrangement.SpaceBetween
+        ) {
+            Row(
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy((6 * scale).dp)
+            ) {
+                Icon(
+                    imageVector = Icons.Rounded.NightsStay,
+                    contentDescription = strings.stargazing,
+                    tint = accentColor,
+                    modifier = Modifier.size((18 * scale).dp)
+                )
+                Text(
+                    text = strings.stargazing,
+                    style = MaterialTheme.typography.labelLarge,
+                    fontWeight = FontWeight.SemiBold,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis
+                )
+            }
+
+            Column {
+                Text(
+                    text = "${stargazing.score}/100",
+                    style = MaterialTheme.typography.headlineMedium,
+                    fontWeight = FontWeight.Bold,
+                    color = MaterialTheme.colorScheme.onSurface,
+                    fontSize = (28 * scale).sp
+                )
+                Text(
+                    text = stargazing.detail,
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis
+                )
+            }
+
+            Surface(
+                shape = CircleShape,
+                color = accentColor.copy(alpha = 0.16f)
+            ) {
+                Text(
+                    text = stargazing.label,
+                    style = MaterialTheme.typography.labelSmall,
+                    fontWeight = FontWeight.Bold,
+                    color = accentColor,
+                    modifier = Modifier.padding(horizontal = (10 * scale).dp, vertical = (4 * scale).dp)
+                )
+            }
+        }
+    }
+}
+
+@Composable
+private fun HeatStressCard(
+    weather: WeatherData,
+    tileSize: androidx.compose.ui.unit.Dp = 180.dp,
+    modifier: Modifier = Modifier,
+    isFrostedGlassEnabled: Boolean = true,
+    isDark: Boolean = false,
+    isColorful: Boolean = true,
+    temperatureUnit: TemperatureUnit = TemperatureUnit.CELSIUS
+) {
+    val strings = LocalAppStrings.current
+    val squareShape = RoundedCornerShape(44.dp)
+    val cardColor = getFrostedCardColor(isFrostedGlassEnabled, isDark, MaterialTheme.colorScheme)
+    val cardBorder = getFrostedCardBorder(isFrostedGlassEnabled, isDark)
+    val scale = (tileSize.value / 180f).coerceIn(0.85f, 1.45f)
+
+    val heatStress = remember(weather) {
+        com.expressiveaether.app.data.OutdoorIndicesCalculator.calculateHeatStressIndex(weather)
+    }
+    val displayWbgt = temperatureUnit.convert(heatStress.wbgtApproxC)
+    val accentColor = when {
+        !isColorful -> MaterialTheme.colorScheme.primary
+        heatStress.wbgtApproxC >= 31 -> Color(0xFFD32F2F)
+        heatStress.wbgtApproxC >= 28 -> Color(0xFFF57C00)
+        heatStress.wbgtApproxC >= 25 -> Color(0xFFFBC02D)
+        else -> Color(0xFF2E7D32)
+    }
+
+    Surface(
+        modifier = modifier.fillMaxSize(),
+        shape = squareShape,
+        color = cardColor,
+        border = cardBorder
+    ) {
+        Column(
+            modifier = Modifier
+                .fillMaxSize()
+                .padding(horizontal = (16 * scale).dp, vertical = (14 * scale).dp),
+            verticalArrangement = Arrangement.SpaceBetween
+        ) {
+            Row(
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy((6 * scale).dp)
+            ) {
+                Icon(
+                    imageVector = Icons.Rounded.Thermostat,
+                    contentDescription = strings.heatStress,
+                    tint = accentColor,
+                    modifier = Modifier.size((18 * scale).dp)
+                )
+                Text(
+                    text = strings.heatStress,
+                    style = MaterialTheme.typography.labelLarge,
+                    fontWeight = FontWeight.SemiBold,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis
+                )
+            }
+
+            Column {
+                Text(
+                    text = "WBGT $displayWbgt${temperatureUnit.symbol}",
+                    style = MaterialTheme.typography.headlineMedium,
+                    fontWeight = FontWeight.Bold,
+                    color = MaterialTheme.colorScheme.onSurface,
+                    fontSize = (24 * scale).sp
+                )
+                Text(
+                    text = heatStress.advice,
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis
+                )
+            }
+
+            Surface(
+                shape = CircleShape,
+                color = accentColor.copy(alpha = 0.16f)
+            ) {
+                Text(
+                    text = heatStress.label,
+                    style = MaterialTheme.typography.labelSmall,
+                    fontWeight = FontWeight.Bold,
+                    color = accentColor,
+                    modifier = Modifier.padding(horizontal = (10 * scale).dp, vertical = (4 * scale).dp)
+                )
+            }
+        }
+    }
+}
+

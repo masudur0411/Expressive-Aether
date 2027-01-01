@@ -21,6 +21,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
+import com.expressiveaether.app.BuildConfig
 import com.expressiveaether.app.data.AppUpdateRepository
 import kotlinx.coroutines.launch
 
@@ -49,6 +50,7 @@ fun AppUpdateFlow(
     autoCheck: Boolean = false,
     manualCheckSignal: Int = 0
 ) {
+    if (BuildConfig.IS_PLAY_DISTRIBUTION) return
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
 
@@ -58,14 +60,13 @@ fun AppUpdateFlow(
 
     fun runCheck(manual: Boolean) {
         if (state is UpdateUiState.Checking || state is UpdateUiState.Downloading) return
-        state = UpdateUiState.Checking
+        if (manual) {
+            state = UpdateUiState.Checking
+        }
         scope.launch {
             when (val result = AppUpdateRepository.checkForUpdate(context, manual)) {
                 is AppUpdateRepository.CheckResult.UpdateAvailable -> {
-                    if (manual || AppUpdateRepository.shouldAutoPrompt(
-                            AppUpdateRepository.skippedVersion(context), result.info
-                        )
-                    ) {
+                    if (manual || AppUpdateRepository.shouldAutoPromptForContext(context, result.info)) {
                         state = UpdateUiState.Available(result.info)
                     } else {
                         state = UpdateUiState.Idle
@@ -170,7 +171,10 @@ fun AppUpdateFlow(
             val info = s.info
             val notes = info.notes.replace("\r", "").trim()
             AlertDialog(
-                onDismissRequest = { state = UpdateUiState.Idle },
+                onDismissRequest = {
+                    AppUpdateRepository.markVersionDeferred(context, info.version)
+                    state = UpdateUiState.Idle
+                },
                 title = { Text("Update available — v${info.version}") },
                 text = {
                     Column {
@@ -196,7 +200,12 @@ fun AppUpdateFlow(
                     TextButton(onClick = { startDownload(info) }) { Text("Update now") }
                 },
                 dismissButton = {
-                    TextButton(onClick = { state = UpdateUiState.Idle }) { Text("Later") }
+                    TextButton(
+                        onClick = {
+                            AppUpdateRepository.markVersionDeferred(context, info.version)
+                            state = UpdateUiState.Idle
+                        }
+                    ) { Text("Later") }
                 }
             )
         }

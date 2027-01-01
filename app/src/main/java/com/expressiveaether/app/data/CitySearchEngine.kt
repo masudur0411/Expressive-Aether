@@ -743,8 +743,12 @@ object CitySearchEngine {
                 }
             } ?: emptyList()
         } else {
-            @Suppress("DEPRECATION")
-            geocoder.getFromLocationName(query, maxResults) ?: emptyList()
+            withTimeoutOrNull(2500L) {
+                withContext(Dispatchers.IO) {
+                    @Suppress("DEPRECATION")
+                    geocoder.getFromLocationName(query, maxResults) ?: emptyList()
+                }
+            } ?: emptyList()
         }
     }
 
@@ -769,8 +773,12 @@ object CitySearchEngine {
                 }
             } ?: emptyList()
         } else {
-            @Suppress("DEPRECATION")
-            geocoder.getFromLocation(lat, lon, maxResults) ?: emptyList()
+            withTimeoutOrNull(2000L) {
+                withContext(Dispatchers.IO) {
+                    @Suppress("DEPRECATION")
+                    geocoder.getFromLocation(lat, lon, maxResults) ?: emptyList()
+                }
+            } ?: emptyList()
         }
     }
 

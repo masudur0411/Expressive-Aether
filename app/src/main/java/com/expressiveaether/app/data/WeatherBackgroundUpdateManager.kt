@@ -488,6 +488,20 @@ class WeatherBackgroundUpdateManager private constructor(private val context: Co
                 Log.w(TAG, "Watch alert check error in background: ${e.message}")
             }
 
+            // 4d. User-configured personal threshold triggers (AQI, UV, wind gusts, heat)
+            try {
+                PersonalAlertNotifier.checkAndNotify(
+                    context = context,
+                    city = primaryCity,
+                    weather = weatherData,
+                    unit = weatherRepository.getTemperatureUnit()
+                )
+            } catch (e: CancellationException) {
+                throw e
+            } catch (e: Exception) {
+                Log.w(TAG, "Personal alert check error in background: ${e.message}")
+            }
+
             // 5. 最終更新時刻・座標・ステータスを記録
             saveUpdateSuccess(primaryCity.name, currentGpsLocation?.latitude, currentGpsLocation?.longitude)
 

@@ -71,7 +71,6 @@ class LanguageSelectionActivity : ComponentActivity() {
                             currentLang = newLang
                             SettingsDataHolder.language = newLang
                             weatherRepo.setLanguage(newLang)
-                            SettingsDataHolder.onSelectLanguage?.invoke(newLang)
                             LocaleUtils.applyLocaleToActivity(this@LanguageSelectionActivity)
                         },
                         onBack = { finish() },

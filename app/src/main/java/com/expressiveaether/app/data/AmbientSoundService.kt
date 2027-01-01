@@ -7,11 +7,14 @@ import android.app.PendingIntent
 import android.app.Service
 import android.content.Context
 import android.content.Intent
+import android.content.pm.ServiceInfo
 import android.media.AudioAttributes
 import android.media.MediaPlayer
 import android.os.Build
 import android.os.IBinder
+import android.util.Log
 import androidx.core.app.NotificationCompat
+import androidx.core.app.ServiceCompat
 import com.expressiveaether.app.MainActivity
 import com.expressiveaether.app.R
 
@@ -24,6 +27,7 @@ class AmbientSoundService : Service() {
 
     private var player: MediaPlayer? = null
     private var currentSound: AmbientSound? = null
+    private var isForeground = false
 
     override fun onBind(intent: Intent?): IBinder? = null
 
@@ -35,16 +39,18 @@ class AmbientSoundService : Service() {
                 getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE)
                     .edit().putBoolean(KEY_ENABLED, false).apply()
                 stopPlayback()
+                ensureForegroundBeforeStop()
                 stopSelf()
                 return START_NOT_STICKY
             }
             ACTION_PLAY -> {
                 val sound = AmbientSound.fromName(intent.getStringExtra(EXTRA_SOUND))
                 if (sound == null) {
+                    ensureForegroundBeforeStop()
                     stopSelf()
                     return START_NOT_STICKY
                 }
-                startForeground(NOTIFICATION_ID, buildNotification(sound))
+                promoteForeground(sound)
                 play(sound)
             }
             else -> {
@@ -54,9 +60,10 @@ class AmbientSoundService : Service() {
                 val enabled = prefs.getBoolean(KEY_ENABLED, false)
                 val last = AmbientSound.fromName(prefs.getString(KEY_LAST_SOUND, null))
                 if (enabled && last != null) {
-                    startForeground(NOTIFICATION_ID, buildNotification(last))
+                    promoteForeground(last)
                     play(last)
                 } else {
+                    ensureForegroundBeforeStop()
                     stopSelf()
                     return START_NOT_STICKY
                 }
@@ -67,29 +74,73 @@ class AmbientSoundService : Service() {
 
     override fun onDestroy() {
         stopPlayback()
+        isForeground = false
         super.onDestroy()
     }
 
+    private fun promoteForeground(sound: AmbientSound?) {
+        val fgsType = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
+            ServiceInfo.FOREGROUND_SERVICE_TYPE_MEDIA_PLAYBACK
+        } else {
+            0
+        }
+        ServiceCompat.startForeground(this, NOTIFICATION_ID, buildNotification(sound), fgsType)
+        isForeground = true
+    }
+
+    private fun ensureForegroundBeforeStop() {
+        if (!isForeground) {
+            try {
+                promoteForeground(null)
+            } catch (_: Exception) {
+            }
+        }
+    }
+
     private fun play(sound: AmbientSound) {
-        if (currentSound == sound && player?.isPlaying == true) return
+        if (currentSound == sound && player != null) return
         stopPlayback()
         val mp = MediaPlayer()
-        mp.setAudioAttributes(
-            AudioAttributes.Builder()
-                .setUsage(AudioAttributes.USAGE_MEDIA)
-                .setContentType(AudioAttributes.CONTENT_TYPE_MUSIC)
-                .build()
-        )
-        val fd = resources.openRawResourceFd(sound.resId) ?: return
-        fd.use {
-            mp.setDataSource(it.fileDescriptor, it.startOffset, it.length)
+        try {
+            mp.setAudioAttributes(
+                AudioAttributes.Builder()
+                    .setUsage(AudioAttributes.USAGE_MEDIA)
+                    .setContentType(AudioAttributes.CONTENT_TYPE_MUSIC)
+                    .build()
+            )
+            val fd = resources.openRawResourceFd(sound.resId) ?: run {
+                mp.release()
+                return
+            }
+            fd.use {
+                mp.setDataSource(it.fileDescriptor, it.startOffset, it.length)
+            }
+            mp.isLooping = true
+            mp.setVolume(0.9f, 0.9f)
+            mp.setOnPreparedListener { readyPlayer ->
+                if (player === readyPlayer) {
+                    try {
+                        readyPlayer.start()
+                    } catch (e: IllegalStateException) {
+                        Log.w("AmbientSoundService", "MediaPlayer start failed", e)
+                        stopPlayback()
+                    }
+                }
+            }
+            mp.setOnErrorListener { _, what, extra ->
+                Log.w("AmbientSoundService", "MediaPlayer error what=$what extra=$extra")
+                stopPlayback()
+                true
+            }
+            player = mp
+            currentSound = sound
+            mp.prepareAsync()
+        } catch (e: Exception) {
+            Log.w("AmbientSoundService", "Failed to initialize MediaPlayer", e)
+            mp.release()
+            player = null
+            currentSound = null
         }
-        mp.isLooping = true
-        mp.setVolume(0.9f, 0.9f)
-        mp.prepare()
-        mp.start()
-        player = mp
-        currentSound = sound
     }
 
     private fun stopPlayback() {
@@ -102,7 +153,7 @@ class AmbientSoundService : Service() {
         currentSound = null
     }
 
-    private fun buildNotification(sound: AmbientSound): Notification {
+    private fun buildNotification(sound: AmbientSound?): Notification {
         val nm = getSystemService(NotificationManager::class.java)
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
             nm.createNotificationChannel(
@@ -128,7 +179,7 @@ class AmbientSoundService : Service() {
         return NotificationCompat.Builder(this, CHANNEL_ID)
             .setSmallIcon(R.drawable.ic_fluent_weather_rain_24)
             .setContentTitle("Expressive Aether — Weather Sounds")
-            .setContentText("Playing: ${sound.label}")
+            .setContentText(sound?.let { "Playing: ${it.label}" } ?: "Stopping…")
             .setContentIntent(openIntent)
             .addAction(0, "Stop", stopIntent)
             .setOngoing(true)

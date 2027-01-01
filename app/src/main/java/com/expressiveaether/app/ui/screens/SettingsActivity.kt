@@ -172,19 +172,15 @@ class SettingsActivity : ComponentActivity() {
                 onToggleWeatherAdaptiveTheme = {
                     val next = if (repo.getThemePreset() == ThemePreset.WEATHER) ThemePreset.SKY_OCEAN else ThemePreset.WEATHER
                     repo.setThemePreset(next)
-                    SettingsDataHolder.onToggleWeatherAdaptiveTheme?.invoke()
                 },
                 onSelectThemePreset = {
                     repo.setThemePreset(it)
-                    SettingsDataHolder.onSelectThemePreset?.invoke(it)
                 },
                 onSelectThemeMode = {
                     repo.setThemeMode(it)
-                    SettingsDataHolder.onSelectThemeMode?.invoke(it)
                 },
                 onToggleFrostedGlass = {
                     repo.setFrostedGlassEnabled(it)
-                    SettingsDataHolder.onToggleFrostedGlass?.invoke(it)
                 },
                 onChangeFrostedGlassOpacity = { opacity ->
                     repo.setFrostedGlassOpacity(opacity)
@@ -199,11 +195,9 @@ class SettingsActivity : ComponentActivity() {
                 onToggleHomeRadar = { visible -> repo.setHomeRadarVisible(visible) },
                 onSelectAccentColorMode = { mode ->
                     repo.setAccentColorMode(mode)
-                    SettingsDataHolder.onSelectAccentColorMode?.invoke(mode)
                 },
                 onToggleColorfulShapes = {
                     repo.setColorfulShapesEnabled(it)
-                    SettingsDataHolder.onToggleColorfulShapes?.invoke(it)
                 },
                 onSelectHapticIntensity = {
                     repo.setHapticIntensity(it)
@@ -213,15 +207,12 @@ class SettingsActivity : ComponentActivity() {
                 },
                 onToggleRadarDebugZoom = {
                     repo.setRadarDebugZoomEnabled(it)
-                    SettingsDataHolder.onToggleRadarDebugZoom?.invoke(it)
                 },
                 onToggleRadarDebugSource = {
                     repo.setRadarDebugSourceEnabled(it)
-                    SettingsDataHolder.onToggleRadarDebugSource?.invoke(it)
                 },
                 onToggleShowAllJapanRadarLayers = {
                     repo.setShowAllJapanRadarLayers(it)
-                    SettingsDataHolder.onToggleShowAllJapanRadarLayers?.invoke(it)
                 },
                 onToggleWindRadar = {
                     repo.setWindRadarEnabled(it)
@@ -244,11 +235,9 @@ class SettingsActivity : ComponentActivity() {
                         KikikuruNotificationManager.cancelAll(applicationContext)
                         PrecipitationLiveNotificationManager.cancel(applicationContext)
                     }
-                    SettingsDataHolder.onToggleLiveAlertNotification?.invoke(enabled)
                 },
                 onSelectAlertNotificationThreshold = {
                     repo.setAlertNotificationThreshold(it)
-                    SettingsDataHolder.onSelectAlertNotificationThreshold?.invoke(it)
                 },
                 onToggleMorningBriefing = { enabled ->
                     repo.setMorningBriefingEnabled(enabled)
@@ -261,7 +250,6 @@ class SettingsActivity : ComponentActivity() {
                 onToggleKikikuruTest = {
                     repo.setKikikuruTestEnabled(it)
                     SettingsDataHolder.isKikikuruTestEnabled = it
-                    SettingsDataHolder.onToggleKikikuruTest?.invoke(it)
                 },
                 onToggleNwsTest = { enabled ->
                     repo.setNwsTestEnabled(enabled)
@@ -269,7 +257,6 @@ class SettingsActivity : ComponentActivity() {
                     MainScreenViewModel.staticGlobalAlertsOverride.value = rebuildGlobalAlertOverrides(
                         enabled, repo.getGdacsTestEnabled(), repo.getWmoTestEnabled(), repo.getMeteoAlarmTestEnabled()
                     )
-                    SettingsDataHolder.onToggleNwsTest?.invoke(enabled)
                 },
                 onToggleGdacsTest = { enabled ->
                     repo.setGdacsTestEnabled(enabled)
@@ -277,22 +264,18 @@ class SettingsActivity : ComponentActivity() {
                     MainScreenViewModel.staticGlobalAlertsOverride.value = rebuildGlobalAlertOverrides(
                         repo.getNwsTestEnabled(), enabled, repo.getWmoTestEnabled(), repo.getMeteoAlarmTestEnabled()
                     )
-                    SettingsDataHolder.onToggleGdacsTest?.invoke(enabled)
                 },
                 onToggleGdacsAlerts = {
                     repo.setGdacsAlertsEnabled(it)
                     if (it) WeatherRepository.requestForceRefresh()
-                    SettingsDataHolder.onToggleGdacsAlerts?.invoke(it)
                 },
                 onToggleWmoAlerts = {
                     repo.setWmoAlertsEnabled(it)
                     if (it) WeatherRepository.requestForceRefresh()
-                    SettingsDataHolder.onToggleWmoAlerts?.invoke(it)
                 },
                 onToggleWmoAlways = {
                     repo.setWmoAlwaysEnabled(it)
                     WeatherRepository.requestForceRefresh()
-                    SettingsDataHolder.onToggleWmoAlways?.invoke(it)
                 },
                 onToggleWmoTest = { enabled ->
                     repo.setWmoTestEnabled(enabled)
@@ -300,12 +283,10 @@ class SettingsActivity : ComponentActivity() {
                     MainScreenViewModel.staticGlobalAlertsOverride.value = rebuildGlobalAlertOverrides(
                         repo.getNwsTestEnabled(), repo.getGdacsTestEnabled(), enabled, repo.getMeteoAlarmTestEnabled()
                     )
-                    SettingsDataHolder.onToggleWmoTest?.invoke(enabled)
                 },
                 onToggleMeteoAlarmAlerts = {
                     repo.setMeteoAlarmAlertsEnabled(it)
                     if (it) WeatherRepository.requestForceRefresh()
-                    SettingsDataHolder.onToggleMeteoAlarmAlerts?.invoke(it)
                 },
                 onToggleMeteoAlarmTest = { enabled ->
                     repo.setMeteoAlarmTestEnabled(enabled)
@@ -313,7 +294,6 @@ class SettingsActivity : ComponentActivity() {
                     MainScreenViewModel.staticGlobalAlertsOverride.value = rebuildGlobalAlertOverrides(
                         repo.getNwsTestEnabled(), repo.getGdacsTestEnabled(), repo.getWmoTestEnabled(), enabled
                     )
-                    SettingsDataHolder.onToggleMeteoAlarmTest?.invoke(enabled)
                 },
                 onCyclePrecipitationDemo = {
                     val currentOverride = MainScreenViewModel.staticNowcastOverride.value
@@ -333,7 +313,6 @@ class SettingsActivity : ComponentActivity() {
                             PrecipitationLiveNotificationManager.cancel(applicationContext)
                         }
                     }
-                    SettingsDataHolder.onCyclePrecipitationDemo?.invoke()
                 },
                 onClearPrecipitationDemo = {
                     MainScreenViewModel.staticNowcastOverride.value = null
@@ -346,26 +325,21 @@ class SettingsActivity : ComponentActivity() {
                         TemperatureUnit.CELSIUS
                     }
                     repo.setTemperatureUnit(next)
-                    SettingsDataHolder.onToggleTemperatureUnit?.invoke()
                 },
                 onSelectWindSpeedUnit = {
                     repo.setWindSpeedUnit(it)
-                    SettingsDataHolder.onSelectWindSpeedUnit?.invoke(it)
                 },
                 onSelectWeatherUpdateInterval = {
                     repo.setWeatherUpdateInterval(it)
                     WeatherBackgroundUpdateManager.getInstance(applicationContext).restart()
-                    SettingsDataHolder.onSelectWeatherUpdateInterval?.invoke(it)
                 },
                 onSelectLanguage = { newLang ->
                     currentLanguageState.value = newLang
                     SettingsDataHolder.language = newLang
                     repo.setLanguage(newLang)
-                    SettingsDataHolder.onSelectLanguage?.invoke(newLang)
                 },
                 onSelectPreviewCondition = { cond, isD ->
                     WeatherRepository.previewConditionOverride.value = cond to isD
-                    SettingsDataHolder.onSelectPreviewCondition?.invoke(cond, isD)
                 },
                 onClearCache = {
                     MainScreenViewModel.staticNowcastOverride.value = null
@@ -373,12 +347,10 @@ class SettingsActivity : ComponentActivity() {
                         repo.clearCache()
                         WeatherRepository.requestForceRefresh()
                     }
-                    SettingsDataHolder.onClearCache?.invoke()
                 },
                 onForceRefresh = {
                     MainScreenViewModel.staticNowcastOverride.value = null
                     WeatherRepository.requestForceRefresh()
-                    SettingsDataHolder.onForceRefresh?.invoke()
                 },
                 onBack = { finish() },
                 modifier = Modifier.fillMaxSize()

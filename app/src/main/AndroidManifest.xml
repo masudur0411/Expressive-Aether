@@ -17,8 +17,6 @@
     <uses-permission android:name="android.permission.POST_PROMOTED_NOTIFICATIONS" />
     <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
     <uses-permission android:name="android.permission.WAKE_LOCK" />
-    <!-- In-app self-update: lets the app hand a downloaded release APK to the installer -->
-    <uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES" />
 
     <!-- Xiaomi HyperOS SubScreen / Security Center visibility on Android 11+ -->
     <queries>

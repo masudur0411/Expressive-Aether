@@ -128,6 +128,8 @@ data class AppStrings(
     val dailyPrecipitationSum: String = "降水量",
     val todayTotalPrecip: String = "24時間合計",
     val feelsLikeCard: String,
+    val stargazing: String = "Stargazing",
+    val heatStress: String = "Heat Stress",
 
     // ベントグリッド 詳細
     val windGusts: (Double) -> String,

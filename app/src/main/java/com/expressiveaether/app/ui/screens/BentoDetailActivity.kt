@@ -136,7 +136,8 @@ class BentoDetailActivity : ComponentActivity() {
                             onBack = { finish() }
                         )
 
-                        BentoCardType.MOON_PHASE -> MoonDetailScreen(
+                        BentoCardType.MOON_PHASE,
+                        BentoCardType.STARGAZING -> MoonDetailScreen(
                             weather = weatherData,
                             city = city,
                             language = language,
@@ -176,7 +177,8 @@ class BentoDetailActivity : ComponentActivity() {
                             onBack = { finish() }
                         )
 
-                        BentoCardType.COMFORT -> FeelsLikeDetailScreen(
+                        BentoCardType.COMFORT,
+                        BentoCardType.HEAT_STRESS -> FeelsLikeDetailScreen(
                             weather = weatherData,
                             city = city,
                             language = language,

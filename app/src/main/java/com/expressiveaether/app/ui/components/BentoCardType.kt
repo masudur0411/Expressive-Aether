@@ -20,7 +20,9 @@ enum class BentoCardType(
     VISIBILITY("visibility", "視程", false),
     PRECIPITATION("precipitation", "降水情報", false),
     COMFORT("comfort", "体感温度", false),
-    MOON_PHASE("moon_phase", "月の満ち欠け", false);
+    MOON_PHASE("moon_phase", "月の満ち欠け", false),
+    STARGAZING("stargazing", "星空指数", false),
+    HEAT_STRESS("heat_stress", "暑さ指数", false);
 
     companion object {
         val DEFAULT_ORDER = listOf(
@@ -28,7 +30,8 @@ enum class BentoCardType(
             AQI, HUMIDITY,
             SUN_CYCLE, PRESSURE,
             VISIBILITY, PRECIPITATION,
-            COMFORT, MOON_PHASE
+            COMFORT, MOON_PHASE,
+            STARGAZING, HEAT_STRESS
         )
     }
 
@@ -44,6 +47,8 @@ enum class BentoCardType(
             PRECIPITATION -> strings.precipitation
             COMFORT -> strings.feelsLikeCard
             MOON_PHASE -> strings.moonPhase
+            STARGAZING -> strings.stargazing
+            HEAT_STRESS -> strings.heatStress
         }
     }
 }

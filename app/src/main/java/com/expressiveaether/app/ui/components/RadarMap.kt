@@ -298,8 +298,13 @@ private fun setRadarFrame(style: Style, tileUrl: String?) {
         style.removeSource(RADAR_SOURCE_ID)
     }
     if (tileUrl == null) return
+    val effectiveMaxZoom = if (tileUrl.contains("rainviewer.com", ignoreCase = true)) {
+        minOf(RADAR_SOURCE_MAX_ZOOM, 7f)
+    } else {
+        RADAR_SOURCE_MAX_ZOOM
+    }
     val tileSet = TileSet("2.2.0", tileUrl).apply {
-        maxZoom = RADAR_SOURCE_MAX_ZOOM
+        maxZoom = effectiveMaxZoom
     }
     style.addSource(
         RasterSource(

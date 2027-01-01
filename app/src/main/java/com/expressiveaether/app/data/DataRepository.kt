@@ -1553,16 +1553,99 @@ class WeatherRepository(
         }
     }
 
-    private suspend fun fetchWeatherForecast(city: City): JSONObject {
-        val urlStr = "https://api.open-meteo.com/v1/forecast?" +
-                "latitude=${city.latitude}&longitude=${city.longitude}" +
+    /**
+     * Selects the highest-accuracy Open-Meteo NWP model for the target region:
+     * - Japan: JMA MSM/GSM (`jma_seamless`)
+     * - Europe: DWD ICON (`icon_seamless`)
+     * - North America / US: NOAA GFS + HRRR (`gfs_seamless`)
+     * - India / Rest of World: ECMWF IFS 0.25° (`ecmwf_ifs025`)
+     */
+    internal fun preferredOpenMeteoModel(city: City): String {
+        val lat = city.latitude
+        val lon = city.longitude
+        return when {
+            lat in 24.0..46.0 && lon in 122.0..154.0 -> "jma_seamless"
+            lat in 35.0..72.0 && lon in -15.0..40.0 -> "icon_seamless"
+            lat in 24.0..50.0 && lon in -125.0..-66.0 -> "gfs_seamless"
+            else -> "ecmwf_ifs025"
+        }
+    }
+
+    private fun buildForecastUrl(latitudes: String, longitudes: String, model: String? = null): String {
+        val modelParam = if (!model.isNullOrBlank()) "&models=$model" else ""
+        return "https://api.open-meteo.com/v1/forecast?" +
+                "latitude=$latitudes&longitude=$longitudes" +
                 "&current=temperature_2m,relative_humidity_2m,apparent_temperature,is_day,precipitation,rain,showers,snowfall,weather_code,surface_pressure,wind_speed_10m,wind_direction_10m,wind_gusts_10m" +
                 "&minutely_15=precipitation,weather_code" +
                 "&hourly=temperature_2m,relative_humidity_2m,dew_point_2m,apparent_temperature,precipitation_probability,precipitation,weather_code,surface_pressure,visibility,wind_speed_10m,wind_direction_10m,wind_gusts_10m,uv_index,is_day" +
                 "&daily=weather_code,temperature_2m_max,temperature_2m_min,apparent_temperature_max,apparent_temperature_min,sunrise,sunset,daylight_duration,sunshine_duration,uv_index_max,precipitation_sum,precipitation_probability_max,wind_speed_10m_max,wind_gusts_10m_max,wind_direction_10m_dominant" +
-                "&timezone=auto&forecast_days=7&past_days=1"
+                "$modelParam&timezone=auto&forecast_days=7&past_days=1"
+    }
 
-        return httpGetJson(urlStr)
+    private suspend fun fetchWeatherForecast(city: City): JSONObject {
+        val model = preferredOpenMeteoModel(city)
+        val latStr = city.latitude.toString()
+        val lonStr = city.longitude.toString()
+        return try {
+            val primary = httpGetJson(buildForecastUrl(latStr, lonStr, model))
+            if (primary.has("current") && primary.has("hourly") && primary.has("daily")) {
+                primary
+            } else {
+                httpGetJson(buildForecastUrl(latStr, lonStr, null))
+            }
+        } catch (e: CancellationException) {
+            throw e
+        } catch (_: Exception) {
+            httpGetJson(buildForecastUrl(latStr, lonStr, null))
+        }
+    }
+
+    /**
+     * Fetches forecasts for multiple saved cities in a single Open-Meteo batch HTTP call
+     * (reduces network overhead, battery usage, and rate-limit pressure).
+     */
+    suspend fun fetchWeatherForecastBatch(cities: List<City>): Map<String, WeatherData> = withContext(Dispatchers.IO) {
+        if (cities.isEmpty()) return@withContext emptyMap()
+        if (cities.size == 1) {
+            val single = cities.first()
+            return@withContext try {
+                val json = fetchWeatherForecast(single)
+                val parsed = parseWeatherData(single, json, null)
+                mapOf(LocationKeyNormalizer.normalizeKey(single.name) to parsed)
+            } catch (e: CancellationException) {
+                throw e
+            } catch (_: Exception) {
+                emptyMap()
+            }
+        }
+        val latitudes = cities.joinToString(",") { it.latitude.toString() }
+        val longitudes = cities.joinToString(",") { it.longitude.toString() }
+        val urlStr = buildForecastUrl(latitudes, longitudes, null)
+        return@withContext try {
+            val raw = AppHttpClient.getText(
+                url = urlStr,
+                headers = mapOf("Accept" to "application/json"),
+                timeoutMs = 15_000L
+            )
+            val trimmed = raw.trim()
+            val results = mutableMapOf<String, WeatherData>()
+            if (trimmed.startsWith("[")) {
+                val arr = org.json.JSONArray(trimmed)
+                val count = minOf(arr.length(), cities.size)
+                for (i in 0 until count) {
+                    val obj = arr.optJSONObject(i) ?: continue
+                    if (obj.has("current") && obj.has("hourly") && obj.has("daily")) {
+                        val city = cities[i]
+                        results[LocationKeyNormalizer.normalizeKey(city.name)] = parseWeatherData(city, obj, null)
+                    }
+                }
+            }
+            results
+        } catch (e: CancellationException) {
+            throw e
+        } catch (_: Exception) {
+            emptyMap()
+        }
     }
 
     private suspend fun fetchAirQuality(city: City): JSONObject? {

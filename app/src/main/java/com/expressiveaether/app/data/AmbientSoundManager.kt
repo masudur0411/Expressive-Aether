@@ -2,6 +2,7 @@ package com.expressiveaether.app.data
 
 import android.content.Context
 import android.content.Intent
+import android.util.Log
 import androidx.core.content.ContextCompat
 
 /**
@@ -54,6 +55,10 @@ object AmbientSoundManager {
             action = AmbientSoundService.ACTION_PLAY
             putExtra(AmbientSoundService.EXTRA_SOUND, sound.name)
         }
-        ContextCompat.startForegroundService(appContext, intent)
+        try {
+            ContextCompat.startForegroundService(appContext, intent)
+        } catch (e: Exception) {
+            Log.w("AmbientSoundManager", "Unable to start AmbientSoundService: ${e.message}")
+        }
     }
 }

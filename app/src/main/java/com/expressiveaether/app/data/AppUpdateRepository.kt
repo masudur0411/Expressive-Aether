@@ -39,7 +39,13 @@ object AppUpdateRepository {
     private const val PREFS_NAME = "expressive_weather_prefs"
     private const val KEY_LAST_CHECK_MS = "app_update_last_check_ms"
     private const val KEY_SKIPPED_VERSION = "app_update_skipped_version"
-    private const val AUTO_CHECK_THROTTLE_MS = 12L * 60L * 60L * 1000L
+    private const val KEY_DEFERRED_VERSION = "app_update_deferred_version"
+    private const val KEY_DEFERRED_UNTIL_MS = "app_update_deferred_until_ms"
+    private const val AUTO_CHECK_THROTTLE_MS = 24L * 60L * 60L * 1000L
+    private const val DEFER_COOLDOWN_MS = 3L * 24L * 60L * 60L * 1000L
+
+    @Volatile
+    private var hasAutoCheckedThisSession: Boolean = false
 
     data class ReleaseInfo(
         val version: String,        // tag without the leading "v", e.g. "1.1.0"
@@ -86,8 +92,9 @@ object AppUpdateRepository {
     fun isNewerVersion(candidate: String, installed: String): Boolean =
         compareVersions(candidate, installed) > 0
 
-    /** Parses a GitHub "latest release" response; null when there is no usable .apk asset. */
+    /** Parses a GitHub "latest release" response; null when draft, prerelease, or no usable .apk asset. */
     fun parseRelease(json: JSONObject): ReleaseInfo? {
+        if (json.optBoolean("draft", false) || json.optBoolean("prerelease", false)) return null
         val tag = json.optNonNullString("tag_name").trim()
         if (tag.isBlank()) return null
         val version = tag.removePrefix("v").removePrefix("V")
@@ -150,21 +157,46 @@ object AppUpdateRepository {
         prefs(context).edit().putString(KEY_SKIPPED_VERSION, version).apply()
     }
 
+    fun markVersionDeferred(context: Context, version: String) {
+        prefs(context).edit()
+            .putString(KEY_DEFERRED_VERSION, version)
+            .putLong(KEY_DEFERRED_UNTIL_MS, System.currentTimeMillis() + DEFER_COOLDOWN_MS)
+            .apply()
+    }
+
+    fun shouldAutoPromptForContext(context: Context, info: ReleaseInfo): Boolean {
+        if (!shouldAutoPrompt(skippedVersion(context), info)) return false
+        val p = prefs(context)
+        val deferredVer = p.getString(KEY_DEFERRED_VERSION, null)
+        val deferredUntil = p.getLong(KEY_DEFERRED_UNTIL_MS, 0L)
+        if (!deferredVer.isNullOrBlank() &&
+            compareVersions(deferredVer, info.version) == 0 &&
+            System.currentTimeMillis() < deferredUntil
+        ) {
+            return false
+        }
+        return true
+    }
+
     /**
      * Checks GitHub for the latest release. Never throws.
-     * Manual checks always hit the network; auto checks are throttled to
-     * once per 12 hours (a throttled auto check reports [CheckResult.UpToDate],
-     * i.e. "nothing to prompt about").
+     * Manual checks always hit the network; auto checks run at most once per
+     * app session and are throttled to once per 24 hours.
      */
     suspend fun checkForUpdate(context: Context, manual: Boolean): CheckResult =
         withContext(Dispatchers.IO) {
             try {
                 val p = prefs(context)
                 if (!manual) {
-                    val last = p.getLong(KEY_LAST_CHECK_MS, 0L)
-                    if (System.currentTimeMillis() - last < AUTO_CHECK_THROTTLE_MS) {
+                    if (hasAutoCheckedThisSession) {
                         return@withContext CheckResult.UpToDate
                     }
+                    val last = p.getLong(KEY_LAST_CHECK_MS, 0L)
+                    if (System.currentTimeMillis() - last < AUTO_CHECK_THROTTLE_MS) {
+                        hasAutoCheckedThisSession = true
+                        return@withContext CheckResult.UpToDate
+                    }
+                    hasAutoCheckedThisSession = true
                 }
                 val json = AppHttpClient.getJsonOrNull(
                     url = LATEST_RELEASE_URL,
@@ -190,9 +222,12 @@ object AppUpdateRepository {
             }
         }
 
+    private fun sanitizedVersionSlug(version: String): String =
+        version.replace(Regex("[^A-Za-z0-9._-]"), "_").ifBlank { "latest" }
+
     fun updateFile(context: Context, info: ReleaseInfo): File {
         val dir = File(context.applicationContext.cacheDir, "updates")
-        return File(dir, "update-${info.version}.apk")
+        return File(dir, "update-${sanitizedVersionSlug(info.version)}.apk")
     }
 
     /** True when a complete copy of this release's APK is already downloaded. */
@@ -211,13 +246,19 @@ object AppUpdateRepository {
         info: ReleaseInfo,
         onProgress: (Float) -> Unit
     ): File? = withContext(Dispatchers.IO) {
+        if (!info.apkUrl.startsWith("https://", ignoreCase = true)) {
+            Log.w(TAG, "Rejected non-HTTPS APK URL")
+            return@withContext null
+        }
+        val target = updateFile(context, info)
+        val tempFile = File(target.parentFile, "${target.name}.tmp")
         try {
             if (isDownloadComplete(context, info)) {
                 onProgress(1f)
-                return@withContext updateFile(context, info)
+                return@withContext target
             }
-            val target = updateFile(context, info)
             target.parentFile?.mkdirs()
+            if (tempFile.exists()) tempFile.delete()
 
             val downloadClient = AppHttpClient.client.newBuilder()
                 .callTimeout(0, TimeUnit.MILLISECONDS)
@@ -229,10 +270,14 @@ object AppUpdateRepository {
                 .build()
             val call = downloadClient.newCall(request)
 
-            suspendCancellableCoroutine<File?> { cont ->
-                cont.invokeOnCancellation { call.cancel() }
+            val result = suspendCancellableCoroutine<File?> { cont ->
+                cont.invokeOnCancellation {
+                    call.cancel()
+                    tempFile.delete()
+                }
                 call.enqueue(object : Callback {
                     override fun onFailure(call: Call, e: IOException) {
+                        tempFile.delete()
                         if (cont.isActive) cont.resume(null)
                     }
 
@@ -240,6 +285,7 @@ object AppUpdateRepository {
                         try {
                             response.use { res ->
                                 if (!res.isSuccessful || res.body == null) {
+                                    tempFile.delete()
                                     if (cont.isActive) cont.resume(null)
                                     return
                                 }
@@ -247,7 +293,7 @@ object AppUpdateRepository {
                                 val total = body.contentLength()
                                 var downloaded = 0L
                                 val buffer = ByteArray(64 * 1024)
-                                FileOutputStream(target).use { out ->
+                                FileOutputStream(tempFile).use { out ->
                                     body.byteStream().use { input ->
                                         while (true) {
                                             val read = input.read(buffer)
@@ -260,18 +306,28 @@ object AppUpdateRepository {
                                         }
                                     }
                                 }
-                                val ok = info.apkSizeBytes <= 0L || target.length() == info.apkSizeBytes
-                                if (cont.isActive) cont.resume(if (ok) target else null)
+                                val ok = info.apkSizeBytes <= 0L || tempFile.length() == info.apkSizeBytes
+                                if (ok && (!target.exists() || target.delete()) && tempFile.renameTo(target)) {
+                                    if (cont.isActive) cont.resume(target)
+                                } else {
+                                    tempFile.delete()
+                                    if (cont.isActive) cont.resume(null)
+                                }
                             }
                         } catch (e: Exception) {
+                            tempFile.delete()
                             if (cont.isActive) cont.resume(null)
                         }
                     }
                 })
             }
+            if (result == null) tempFile.delete()
+            result
         } catch (e: CancellationException) {
+            tempFile.delete()
             throw e
         } catch (e: Exception) {
+            tempFile.delete()
             Log.w(TAG, "APK download failed", e)
             null
         }
