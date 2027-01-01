@@ -2,6 +2,7 @@ package com.expressiveaether.app.ui.screens
 
 import com.expressiveaether.app.data.AppLanguage
 import com.expressiveaether.app.data.WeatherData
+import com.expressiveaether.app.data.WeatherUpdateInterval
 
 /**
  * 設定画面 (SettingsActivity / LanguageSelectionActivity / ExperimentalFeaturesActivity) 間で
@@ -11,6 +12,7 @@ import com.expressiveaether.app.data.WeatherData
 object SettingsDataHolder {
     var weatherData: WeatherData? = null
     var language: AppLanguage = AppLanguage.JAPANESE
+    var weatherUpdateInterval: WeatherUpdateInterval = WeatherUpdateInterval.DEFAULT
     var isKikikuruTestEnabled: Boolean = false
     var isNwsTestEnabled: Boolean = false
     var isGdacsTestEnabled: Boolean = false
@@ -28,6 +30,7 @@ object SettingsDataHolder {
     fun clear() {
         weatherData = null
         language = AppLanguage.JAPANESE
+        weatherUpdateInterval = WeatherUpdateInterval.DEFAULT
         isKikikuruTestEnabled = false
         isNwsTestEnabled = false
         isGdacsTestEnabled = false
