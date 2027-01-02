@@ -38,11 +38,20 @@
   <img src="docs/images/07-settings.png" width="32%" alt="Settings">
 </p>
 
+## What's new in v1.2.1
+
+- 🎨 **masud-ui design system** — the app now runs on our own in-house UI library module (MasudTheme, MasudSwitch, MasudSlider), built on the AGP 9 Kotlin Multiplatform library plugin
+- 🎯 **Personal Weather Triggers** (v1.2.0) — your own threshold alerts for AQI, UV index, wind gusts and high temperature, with a 6-hour cooldown
+- 🔭 **Stargazing & Heat Stress cards** (v1.2.0) — new bento tiles: a 0–100 night-sky quality score and a WBGT heat-stress estimate, computed on-device
+- 🌍 **Smarter forecasts** (v1.2.0) — region-optimal Open-Meteo model routing (JMA / ICON / GFS / ECMWF) with automatic fallback
+
+Full history in the [CHANGELOG](CHANGELOG.md).
+
 ## Installation
 
 Requires **Android 7.0 (API 24)** or later.
 
-**[⬇️ Download the latest release APK](https://github.com/masudur0411/Expressive-Aether/releases/latest)** — open the **Releases** page, download the `.apk` from the newest release and install it. The release build is signed and optimized (about 10.5 MB). After that, you don't need to come back here for updates: the app checks GitHub Releases itself and can download and install new versions in place (**Settings → App Info → Check for updates**).
+**[⬇️ Download the latest release APK](https://github.com/masudur0411/Expressive-Aether/releases/latest)** — open the **Releases** page, download the `.apk` from the newest release and install it. The release build is signed and optimized (about 20.5 MB). After that, you don't need to come back here for updates: the app checks GitHub Releases itself and can download and install new versions in place (**Settings → App Info → Check for updates**).
 
 ## Features
 
@@ -59,12 +68,15 @@ Requires **Android 7.0 (API 24)** or later.
 - 🎞️ **Animated weather icons** — Lottie-animated icons that move with the weather
 - 🤖 **On-device AI summary** — a short weather summary and outfit tips, generated on your phone (Gemini Nano / AICore); nothing is sent to a cloud AI
 - 📴 **Offline-friendly** — your last weather is cached on the device, and 36 South Asia cities are searchable without a connection
-- 🌅 **Morning Briefing** — a daily weather summary notification at a time you choose: current conditions, today's high/low, rain chance, and a line if a severe alert is active
+- 🌅 **Morning Briefing** — a daily weather summary notification at a time you choose: current conditions, today's high/low, rain chance, a line if a severe alert is active, and how your second saved city compares
+- 🎯 **Personal Weather Triggers** — set your own alert thresholds for AQI, UV index, wind gusts and high temperature with sliders in Settings; alerts respect a 6-hour cooldown so they never spam you
+- 🔭 **Stargazing & Heat Stress bento cards** — a 0–100 night-sky quality score for stargazers and a WBGT heat-stress estimate for hot days, both computed on-device
+- 🎨 **masud-ui design system** — switches, sliders and theme come from our own in-house UI library module, designed for a smooth, expressive feel
 - 🔔 **Cyclone & flood alert notifications** — high-priority background alerts when a cyclone is active or forming, or a Bangladesh river nears danger level (deduped, so no repeat spam)
 - 📤 **Weather share card** — share your current weather as a branded image card straight from the home screen
 - 📅 **Last year today** — a home-screen card comparing today's forecast with the same date last year (Open-Meteo Archive)
 - 🔄 **Widget tap-to-refresh** — a refresh button on the clock, compact, medium, large and weekly widgets, on top of the automatic updates
-- 🧩 **6 home-screen widgets** — compact, medium, large, radar, weekly and shape styles
+- 🧩 **8 home-screen widgets** — clock & weather (with live seconds), compact, medium, large, radar, weekly, shape and Samsung cover-screen styles
 - 🌐 **10 languages** built in
 - 🚫 **No ads, no tracking, no account**
 
@@ -88,7 +100,7 @@ Expressive Aether has no backend, no ads and no analytics. Weather data is fetch
 
 Expressive Aether is built on the open-source **[Expressive Weather](https://github.com/nemy-new/Expressive-Weather)** app by **[nemy-new](https://github.com/nemy-new)**, licensed under the Apache License 2.0. Thank you for the beautiful foundation. 🙏
 
-Animated weather icons are from **[Meteocons](https://github.com/basmilius/weather-icons)** by **Bas Milius** (MIT License). Ambient sound recordings are from **Wikimedia Commons** (freely licensed). Full attributions are listed in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
+The **masud-ui** design system (theme, switches, sliders and glass effects) is developed in-house as part of this repository. Animated weather icons are from **[Meteocons](https://github.com/basmilius/weather-icons)** by **Bas Milius** (MIT License). Ambient sound recordings are from **Wikimedia Commons** (freely licensed). Full attributions are listed in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
 
 South Asia data is provided by **NDMA SACHET** (IMD / NDMA, Government of India), the **Joint Typhoon Warning Center** (US Government, public domain, via NOAA), **FFWC** (Bangladesh Water Development Board) and the **Bangladesh Meteorological Department (BMD)**. Radar data by **RainViewer**. Maps © **OpenStreetMap** contributors (via **OpenFreeMap**), satellite imagery by **Esri**, rendered with the open-source **MapLibre** SDK.
 
