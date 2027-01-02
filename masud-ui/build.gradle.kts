@@ -11,6 +11,7 @@ kotlin {
         namespace = "ui.masud"
         compileSdk = 36
         minSdk = 24
+        androidResources.enable = true
         compilerOptions {
             jvmTarget.set(org.jetbrains.kotlin.gradle.dsl.JvmTarget.JVM_17)
         }
