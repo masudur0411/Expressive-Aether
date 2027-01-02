@@ -98,3 +98,15 @@
     public static int d(...);
     public static int i(...);
 }
+
+# Masud UI (consumer rules)
+-keepnames class androidx.compose.foundation.gestures.ScrollableContainerNode
+-keepclassmembers class androidx.compose.foundation.gestures.ScrollableContainerNode {
+    public static ** TraverseKey;
+}
+-keep,allowobfuscation,allowshrinking class androidx.compose.foundation.gestures.ScrollableContainerNode$TraverseKey
+-keep,allowobfuscation,allowshrinking class * implements androidx.compose.ui.node.TraversableNode
+-dontwarn com.apprichtap.haptic.**
+-keep class com.apprichtap.haptic.** { *; }
+-dontwarn miui.view.**
+-dontwarn miui.util.**

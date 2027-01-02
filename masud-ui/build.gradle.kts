@@ -1,35 +1,24 @@
 plugins {
-    id("com.android.library")
+    id("com.android.kotlin.multiplatform.library")
     id("org.jetbrains.kotlin.multiplatform")
     id("org.jetbrains.kotlin.plugin.compose")
 }
 
-android {
-    namespace = "ui.masud"
-    compileSdk = 36
-
-    defaultConfig {
-        minSdk = 23
-        consumerProguardFiles("consumer-rules.pro")
-    }
-
-    compileOptions {
-        sourceCompatibility = JavaVersion.VERSION_17
-        targetCompatibility = JavaVersion.VERSION_17
-    }
-    buildFeatures {
-        compose = true
-    }
-}
-
 kotlin {
-    androidTarget {
-        compilerOptions.jvmTarget.set(org.jetbrains.kotlin.gradle.dsl.JvmTarget.JVM_17)
+    jvmToolchain(17)
+
+    androidLibrary {
+        namespace = "ui.masud"
+        compileSdk = 36
+        minSdk = 24
+        compilerOptions {
+            jvmTarget.set(org.jetbrains.kotlin.gradle.dsl.JvmTarget.JVM_17)
+        }
     }
 
     sourceSets {
         commonMain.dependencies {
-            api(project.dependencies.platform("androidx.compose:compose-bom:2026.02.00"))
+            api(project.dependencies.platform("androidx.compose:compose-bom:2026.03.01"))
             api("androidx.compose.runtime:runtime")
             api("androidx.compose.ui:ui")
             api("androidx.compose.ui:ui-graphics")
@@ -44,9 +33,9 @@ kotlin {
             implementation("androidx.annotation:annotation:1.9.1")
         }
         androidMain.dependencies {
-            implementation("androidx.activity:activity-compose:1.10.1")
-            implementation("androidx.core:core-ktx:1.16.0")
-            implementation("androidx.lifecycle:lifecycle-runtime-ktx:2.9.0")
+            implementation("androidx.activity:activity-compose:1.13.0")
+            implementation("androidx.core:core-ktx:1.18.0")
+            implementation("androidx.lifecycle:lifecycle-runtime-ktx:2.10.0")
         }
     }
 }
