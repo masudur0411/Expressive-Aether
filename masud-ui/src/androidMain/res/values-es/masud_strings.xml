@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Copyright 2026, masud-ui contributors. SPDX-License-Identifier: Apache-2.0 -->
+<resources>
+    <string name="masud_back">Atrás</string>
+    <string name="masud_search">Buscar</string>
+    <string name="masud_clear">Borrar</string>
+    <string name="masud_cancel">Cancelar</string>
+    <string name="masud_done">Listo</string>
+    <string name="masud_previous_field">Campo anterior</string>
+    <string name="masud_next_field">Campo siguiente</string>
+    <string name="masud_hide_password">Ocultar contraseña</string>
+    <string name="masud_show_password">Mostrar contraseña</string>
+    <string name="masud_remove_label">Quitar %1$s</string>
+    <string name="masud_more_actions">Más acciones</string>
+    <string name="masud_dismiss_tip">Cerrar sugerencia</string>
+    <string name="masud_index">Índice</string>
+    <string name="masud_page_of">Página %1$d de %2$d</string>
+    <string name="masud_hours">h</string>
+    <string name="masud_minutes">min</string>
+    <string name="masud_seconds">s</string>
+    <string name="masud_color">Color</string>
+    <string name="masud_custom_theme_color">Color de tema personalizado</string>
+    <string name="masud_custom_color">Color personalizado</string>
+    <string name="masud_theme_color">Color del tema</string>
+    <string name="masud_close">Cerrar</string>
+    <string name="masud_grid">Cuadrícula</string>
+    <string name="masud_spectrum">Espectro</string>
+    <string name="masud_sliders">Reguladores</string>
+    <string name="masud_opacity">Opacidad</string>
+    <string name="masud_hue">Matiz</string>
+    <string name="masud_saturation">Saturación</string>
+    <string name="masud_chroma">Croma</string>
+    <string name="masud_lightness">Luminosidad</string>
+    <string name="masud_red">Rojo</string>
+    <string name="masud_green">Verde</string>
+    <string name="masud_blue">Azul</string>
+    <string name="masud_recent_color">Color reciente</string>
+    <string name="masud_revert_initial_color">Restaurar color inicial</string>
+    <string name="masud_hex_color_value">Valor hexadecimal de color</string>
+    <string name="masud_previous_month">Mes anterior</string>
+    <string name="masud_next_month">Mes siguiente</string>
+    <string name="masud_dismiss_toast">Cerrar aviso</string>
+    <string name="masud_back_one_level">Volver al nivel anterior</string>
+    <string name="masud_close_radial_menu">Cerrar menú radial</string>
+    <string name="masud_back_to_parent_menu">Volver al menú anterior</string>
+    <string name="masud_close_menu">Cerrar menú</string>
+    <string name="masud_menu">Menú</string>
+    <string name="masud_submenu">Submenú</string>
+</resources>

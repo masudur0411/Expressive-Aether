@@ -40,6 +40,8 @@ import androidx.compose.material.icons.automirrored.rounded.KeyboardArrowRight
 import androidx.compose.material.icons.automirrored.rounded.OpenInNew
 import androidx.compose.material.icons.rounded.*
 import androidx.compose.material3.*
+import ui.masud.basic.MasudSlider
+import ui.masud.basic.MasudSwitch
 import androidx.compose.runtime.*
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Alignment
@@ -299,7 +301,7 @@ fun ExperimentalFeaturesScreen(
                 iconTintColor = colorScheme.onPrimaryContainer,
                 position = ConnectedCardPosition.Middle,
                 trailing = {
-                    Switch(
+                    MasudSwitch(
                         checked = isWindRadarEnabled,
                         onCheckedChange = { enabled ->
                             expressHaptics.toggle(enabled)
@@ -345,7 +347,7 @@ fun ExperimentalFeaturesScreen(
                 iconTintColor = colorScheme.onPrimaryContainer,
                 position = ConnectedCardPosition.Middle,
                 trailing = {
-                    Switch(
+                    MasudSwitch(
                         checked = isAmbientSoundEnabled,
                         onCheckedChange = { enabled ->
                             expressHaptics.toggle(enabled)
@@ -391,7 +393,7 @@ fun ExperimentalFeaturesScreen(
                 iconTintColor = colorScheme.onSecondaryContainer,
                 position = ConnectedCardPosition.Middle,
                 trailing = {
-                    Switch(
+                    MasudSwitch(
                         checked = isAqiMapEnabled,
                         onCheckedChange = { enabled ->
                             expressHaptics.toggle(enabled)
@@ -540,7 +542,7 @@ fun ExperimentalFeaturesScreen(
                             strokeWidth = 2.5.dp
                         )
                     } else {
-                        Switch(
+                        MasudSwitch(
                             checked = isAiWeatherSummaryEnabled && aiCoreSupport != AiCoreDeviceSupport.UNAVAILABLE,
                             onCheckedChange = { enabled ->
                                 handleAiSummaryToggle(enabled)

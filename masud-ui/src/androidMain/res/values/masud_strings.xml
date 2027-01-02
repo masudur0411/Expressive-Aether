@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Copyright 2026, masud-ui contributors. SPDX-License-Identifier: Apache-2.0 -->
+<resources>
+    <string name="masud_back">Back</string>
+    <string name="masud_search">Search</string>
+    <string name="masud_clear">Clear</string>
+    <string name="masud_cancel">Cancel</string>
+    <string name="masud_done">Done</string>
+    <string name="masud_previous_field">Previous field</string>
+    <string name="masud_next_field">Next field</string>
+    <string name="masud_hide_password">Hide password</string>
+    <string name="masud_show_password">Show password</string>
+    <string name="masud_remove_label">Remove %1$s</string>
+    <string name="masud_more_actions">More actions</string>
+    <string name="masud_dismiss_tip">Dismiss tip</string>
+    <string name="masud_index">Index</string>
+    <string name="masud_page_of">Page %1$d of %2$d</string>
+    <string name="masud_hours">hr</string>
+    <string name="masud_minutes">min</string>
+    <string name="masud_seconds">sec</string>
+    <string name="masud_color">Color</string>
+    <string name="masud_custom_theme_color">Custom theme color</string>
+    <string name="masud_custom_color">Custom color</string>
+    <string name="masud_theme_color">Theme color</string>
+    <string name="masud_close">Close</string>
+    <string name="masud_grid">Grid</string>
+    <string name="masud_spectrum">Spectrum</string>
+    <string name="masud_sliders">Sliders</string>
+    <string name="masud_opacity">Opacity</string>
+    <string name="masud_hue">Hue</string>
+    <string name="masud_saturation">Saturation</string>
+    <string name="masud_chroma">Chroma</string>
+    <string name="masud_lightness">Lightness</string>
+    <string name="masud_red">Red</string>
+    <string name="masud_green">Green</string>
+    <string name="masud_blue">Blue</string>
+    <string name="masud_recent_color">Recently used color</string>
+    <string name="masud_revert_initial_color">Revert to initial color</string>
+    <string name="masud_hex_color_value">Hex color value</string>
+    <string name="masud_previous_month">Previous month</string>
+    <string name="masud_next_month">Next month</string>
+    <string name="masud_dismiss_toast">Dismiss notification</string>
+    <string name="masud_back_one_level">Back one level</string>
+    <string name="masud_close_radial_menu">Close radial menu</string>
+    <string name="masud_back_to_parent_menu">Back to previous menu</string>
+    <string name="masud_close_menu">Close menu</string>
+    <string name="masud_menu">Menu</string>
+    <string name="masud_submenu">Submenu</string>
+</resources>

@@ -180,6 +180,14 @@ fun ExpressiveWeatherTheme(
         )
     }
 
+    val masudColors = remember(colorScheme.primary, darkTheme) {
+        if (darkTheme) {
+            ui.masud.theme.darkColorScheme(keyColor = colorScheme.primary)
+        } else {
+            ui.masud.theme.lightColorScheme(keyColor = colorScheme.primary)
+        }
+    }
+
     CompositionLocalProvider(
         LocalDarkTheme provides darkTheme,
         LocalAccentColorMode provides accentColorMode,
@@ -193,16 +201,21 @@ fun ExpressiveWeatherTheme(
             localeList = composeLocaleList
         )
     ) {
-        MaterialExpressiveTheme(
-            colorScheme = colorScheme,
-            motionScheme = MotionScheme.expressive(),
-            shapes = ExpressiveShapes,
-            typography = localizedTypography
+        ui.masud.theme.MasudTheme(
+            colors = masudColors,
+            systemBarAppearance = false
         ) {
-            CompositionLocalProvider(
-                LocalTextStyle provides localizedTypography.bodyMedium
+            MaterialExpressiveTheme(
+                colorScheme = colorScheme,
+                motionScheme = MotionScheme.expressive(),
+                shapes = ExpressiveShapes,
+                typography = localizedTypography
             ) {
-                content()
+                CompositionLocalProvider(
+                    LocalTextStyle provides localizedTypography.bodyMedium
+                ) {
+                    content()
+                }
             }
         }
     }

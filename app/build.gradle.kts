@@ -238,6 +238,9 @@ dependencies {
   // Android AICore / Gemini Nano (ML Kit GenAI Prompt API for on-device weather summary)
   implementation(libs.mlkit.genai.prompt)
 
+  // Masud UI (Liquid Glass & elastic physics Compose components)
+  implementation(project(":masud-ui"))
+
   // Wear OS Companion Sync (Shared payload contract + Wearable Data Layer API)
   implementation(project(":wear-sync"))
   implementation(libs.play.services.wearable)

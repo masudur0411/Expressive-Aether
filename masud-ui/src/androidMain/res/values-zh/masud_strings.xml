@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Copyright 2026, masud-ui contributors. SPDX-License-Identifier: Apache-2.0 -->
+<resources>
+    <string name="masud_back">返回</string>
+    <string name="masud_search">搜索</string>
+    <string name="masud_clear">清除</string>
+    <string name="masud_cancel">取消</string>
+    <string name="masud_done">完成</string>
+    <string name="masud_previous_field">上一项</string>
+    <string name="masud_next_field">下一项</string>
+    <string name="masud_hide_password">隐藏密码</string>
+    <string name="masud_show_password">显示密码</string>
+    <string name="masud_remove_label">移除 %1$s</string>
+    <string name="masud_more_actions">更多操作</string>
+    <string name="masud_dismiss_tip">关闭提示</string>
+    <string name="masud_index">索引</string>
+    <string name="masud_page_of">第 %1$d 页，共 %2$d 页</string>
+    <string name="masud_hours">小时</string>
+    <string name="masud_minutes">分钟</string>
+    <string name="masud_seconds">秒</string>
+    <string name="masud_color">颜色</string>
+    <string name="masud_custom_theme_color">自定义主题色</string>
+    <string name="masud_custom_color">自定义颜色</string>
+    <string name="masud_theme_color">主题色</string>
+    <string name="masud_close">关闭</string>
+    <string name="masud_grid">网格</string>
+    <string name="masud_spectrum">色谱</string>
+    <string name="masud_sliders">滑块</string>
+    <string name="masud_opacity">不透明度</string>
+    <string name="masud_hue">色相</string>
+    <string name="masud_saturation">饱和度</string>
+    <string name="masud_chroma">彩度</string>
+    <string name="masud_lightness">明度</string>
+    <string name="masud_red">红</string>
+    <string name="masud_green">绿</string>
+    <string name="masud_blue">蓝</string>
+    <string name="masud_recent_color">最近使用颜色</string>
+    <string name="masud_revert_initial_color">还原初始颜色</string>
+    <string name="masud_hex_color_value">十六进制色值</string>
+    <string name="masud_previous_month">上个月</string>
+    <string name="masud_next_month">下个月</string>
+    <string name="masud_dismiss_toast">关闭提示</string>
+    <string name="masud_back_one_level">返回上一级</string>
+    <string name="masud_close_radial_menu">关闭轮盘菜单</string>
+    <string name="masud_back_to_parent_menu">返回上一级菜单</string>
+    <string name="masud_close_menu">关闭菜单</string>
+    <string name="masud_menu">菜单</string>
+    <string name="masud_submenu">子菜单</string>
+</resources>

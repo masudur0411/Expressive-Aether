@@ -32,6 +32,7 @@ plugins {
 rootProject.name = "ExpressiveWeather"
 include(":app")
 include(":wear-sync")
+include(":masud-ui")
 if (file("wear/build.gradle.kts").exists()) {
     include(":wear")
 }

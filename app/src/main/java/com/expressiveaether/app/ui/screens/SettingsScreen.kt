@@ -40,6 +40,8 @@ import androidx.compose.material.icons.automirrored.rounded.KeyboardArrowRight
 import androidx.compose.material.icons.automirrored.rounded.OpenInNew
 import androidx.compose.material.icons.rounded.*
 import androidx.compose.material3.*
+import ui.masud.basic.MasudSlider
+import ui.masud.basic.MasudSwitch
 import androidx.compose.runtime.*
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Alignment
@@ -453,7 +455,7 @@ fun SettingsScreen(
                                     iconTintColor = if (currentPreset == ThemePreset.SYSTEM) colorScheme.onPrimaryContainer else colorScheme.onSurfaceVariant,
                                     position = ConnectedCardPosition.Top,
                                     trailing = {
-                                        Switch(
+                                        MasudSwitch(
                                             checked = currentPreset == ThemePreset.SYSTEM,
                                             onCheckedChange = { checked ->
                                                 expressHaptics.toggle(checked)
@@ -543,7 +545,7 @@ fun SettingsScreen(
                                     iconTintColor = if (currentPreset == ThemePreset.WEATHER) colorScheme.onPrimaryContainer else colorScheme.onSurfaceVariant,
                                     position = ConnectedCardPosition.Bottom,
                                     trailing = {
-                                        Switch(
+                                        MasudSwitch(
                                             checked = currentPreset == ThemePreset.WEATHER,
                                             onCheckedChange = { checked ->
                                                 expressHaptics.toggle(checked)
@@ -1135,7 +1137,7 @@ fun SettingsScreen(
                             iconTintColor = if (currentLiveAlertNotification) colorScheme.onErrorContainer else colorScheme.onSurfaceVariant,
                             position = if (currentLiveAlertNotification) ConnectedCardPosition.Top else ConnectedCardPosition.Single,
                             trailing = {
-                                Switch(
+                                MasudSwitch(
                                     checked = currentLiveAlertNotification,
                                     onCheckedChange = { checked ->
                                         expressHaptics.toggle(checked)
@@ -1291,7 +1293,7 @@ fun SettingsScreen(
                             iconTintColor = if (currentMorningBriefing) colorScheme.onPrimaryContainer else colorScheme.onSurfaceVariant,
                             position = if (currentMorningBriefing) ConnectedCardPosition.Top else ConnectedCardPosition.Single,
                             trailing = {
-                                Switch(
+                                MasudSwitch(
                                     checked = currentMorningBriefing,
                                     onCheckedChange = { checked ->
                                         expressHaptics.toggle(checked)
@@ -1367,7 +1369,7 @@ fun SettingsScreen(
                             iconTintColor = colorScheme.onTertiaryContainer,
                             position = ConnectedCardPosition.Bottom,
                             trailing = {
-                                Switch(
+                                MasudSwitch(
                                     checked = personalAlertsEnabled,
                                     onCheckedChange = { checked ->
                                         expressHaptics.toggle(checked)
@@ -1391,25 +1393,25 @@ fun SettingsScreen(
                                 text = {
                                     Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                                         Text("AQI > ${aqiSlider.toInt()}", style = MaterialTheme.typography.labelLarge)
-                                        Slider(
+                                        MasudSlider(
                                             value = aqiSlider,
                                             onValueChange = { aqiSlider = it },
                                             valueRange = 50f..400f
                                         )
                                         Text("UV Index ≥ ${uvSlider.toInt()}", style = MaterialTheme.typography.labelLarge)
-                                        Slider(
+                                        MasudSlider(
                                             value = uvSlider,
                                             onValueChange = { uvSlider = it },
                                             valueRange = 2f..12f
                                         )
                                         Text("Wind Gust ≥ ${gustSlider.toInt()} km/h", style = MaterialTheme.typography.labelLarge)
-                                        Slider(
+                                        MasudSlider(
                                             value = gustSlider,
                                             onValueChange = { gustSlider = it },
                                             valueRange = 20f..120f
                                         )
                                         Text("High Temp ≥ ${tempSlider.toInt()}°C", style = MaterialTheme.typography.labelLarge)
-                                        Slider(
+                                        MasudSlider(
                                             value = tempSlider,
                                             onValueChange = { tempSlider = it },
                                             valueRange = 25f..50f
@@ -1523,7 +1525,7 @@ fun SettingsScreen(
                                 iconTintColor = if (currentWeatherHaptics) colorScheme.onSecondaryContainer else colorScheme.onSurfaceVariant,
                                 position = ConnectedCardPosition.Middle,
                                 trailing = {
-                                    Switch(
+                                    MasudSwitch(
                                         checked = currentWeatherHaptics,
                                         onCheckedChange = { checked ->
                                             currentWeatherHaptics = checked
@@ -1975,7 +1977,7 @@ fun SettingsScreen(
                             iconTintColor = if (currentMeteoAlarmAlerts) colorScheme.onSecondaryContainer else colorScheme.onSurfaceVariant,
                             position = ConnectedCardPosition.Top,
                             trailing = {
-                                Switch(
+                                MasudSwitch(
                                     checked = currentMeteoAlarmAlerts,
                                     onCheckedChange = { checked ->
                                         expressHaptics.toggle(checked)
@@ -2023,7 +2025,7 @@ fun SettingsScreen(
                             iconTintColor = if (currentWmoAlerts) colorScheme.onPrimaryContainer else colorScheme.onSurfaceVariant,
                             position = ConnectedCardPosition.Middle,
                             trailing = {
-                                Switch(
+                                MasudSwitch(
                                     checked = currentWmoAlerts,
                                     onCheckedChange = { checked ->
                                         expressHaptics.toggle(checked)
@@ -2076,7 +2078,7 @@ fun SettingsScreen(
                                 iconTintColor = if (currentWmoAlways) colorScheme.onSecondaryContainer else colorScheme.onSurfaceVariant,
                                 position = ConnectedCardPosition.Middle,
                                 trailing = {
-                                    Switch(
+                                    MasudSwitch(
                                         checked = currentWmoAlways,
                                         onCheckedChange = { checked ->
                                             expressHaptics.toggle(checked)
@@ -2125,7 +2127,7 @@ fun SettingsScreen(
                             iconTintColor = if (currentGdacsAlerts) colorScheme.onTertiaryContainer else colorScheme.onSurfaceVariant,
                             position = ConnectedCardPosition.Bottom,
                             trailing = {
-                                Switch(
+                                MasudSwitch(
                                     checked = currentGdacsAlerts,
                                     onCheckedChange = { checked ->
                                         expressHaptics.toggle(checked)
@@ -2286,7 +2288,7 @@ fun SettingsScreen(
                             iconTintColor = colorScheme.onTertiaryContainer,
                             position = ConnectedCardPosition.Single,
                             trailing = {
-                                Switch(
+                                MasudSwitch(
                                     checked = isDebugUnlocked,
                                     onCheckedChange = { checked ->
                                         expressHaptics.toggle(checked)
@@ -2551,7 +2553,7 @@ fun SettingsScreen(
                             iconTintColor = colorScheme.onSecondaryContainer,
                             position = ConnectedCardPosition.Top,
                             trailing = {
-                                Switch(
+                                MasudSwitch(
                                     checked = currentRadarDebugZoom,
                                     onCheckedChange = { checked ->
                                         expressHaptics.toggle(checked)
@@ -2599,7 +2601,7 @@ fun SettingsScreen(
                             iconTintColor = colorScheme.onPrimaryContainer,
                             position = ConnectedCardPosition.Middle,
                             trailing = {
-                                Switch(
+                                MasudSwitch(
                                     checked = currentRadarDebugSource,
                                     onCheckedChange = { checked ->
                                         expressHaptics.toggle(checked)
@@ -2647,7 +2649,7 @@ fun SettingsScreen(
                             iconTintColor = colorScheme.onTertiaryContainer,
                             position = ConnectedCardPosition.Bottom,
                             trailing = {
-                                Switch(
+                                MasudSwitch(
                                     checked = currentShowAllJapanRadarLayers,
                                     onCheckedChange = { checked ->
                                         expressHaptics.toggle(checked)
@@ -2711,7 +2713,7 @@ fun SettingsScreen(
                                 iconTintColor = colorScheme.onErrorContainer,
                                 position = ConnectedCardPosition.Top,
                                 trailing = {
-                                    Switch(
+                                    MasudSwitch(
                                         checked = currentKikikuruTest,
                                         onCheckedChange = null
                                     )
@@ -2792,7 +2794,7 @@ fun SettingsScreen(
                                 iconTintColor = colorScheme.onErrorContainer,
                                 position = ConnectedCardPosition.Middle,
                                 trailing = {
-                                    Switch(
+                                    MasudSwitch(
                                         checked = currentNwsTest,
                                         onCheckedChange = null
                                     )
@@ -2852,7 +2854,7 @@ fun SettingsScreen(
                                 iconTintColor = colorScheme.onTertiaryContainer,
                                 position = ConnectedCardPosition.Middle,
                                 trailing = {
-                                    Switch(
+                                    MasudSwitch(
                                         checked = currentGdacsTest,
                                         onCheckedChange = null
                                     )
@@ -2912,7 +2914,7 @@ fun SettingsScreen(
                                 iconTintColor = colorScheme.onPrimaryContainer,
                                 position = ConnectedCardPosition.Middle,
                                 trailing = {
-                                    Switch(
+                                    MasudSwitch(
                                         checked = currentWmoTest,
                                         onCheckedChange = null
                                     )
@@ -2972,7 +2974,7 @@ fun SettingsScreen(
                                 iconTintColor = colorScheme.onSecondaryContainer,
                                 position = ConnectedCardPosition.Middle,
                                 trailing = {
-                                    Switch(
+                                    MasudSwitch(
                                         checked = currentMeteoAlarmTest,
                                         onCheckedChange = null
                                     )
@@ -3082,7 +3084,7 @@ fun SettingsScreen(
                                 iconTintColor = colorScheme.onPrimaryContainer,
                                 position = ConnectedCardPosition.Bottom,
                                 trailing = {
-                                    Switch(
+                                    MasudSwitch(
                                         checked = precipitationDemoStatus != null,
                                         onCheckedChange = { checked ->
                                             expressHaptics.toggle(checked)
@@ -4389,7 +4391,7 @@ private fun DarkModeToggleSection(
                 iconTintColor = colorScheme.onPrimaryContainer,
                 position = ConnectedCardPosition.Top,
                 trailing = {
-                    Switch(
+                    MasudSwitch(
                         checked = currentThemeMode == ThemeMode.WEATHER,
                         onCheckedChange = { checked ->
                             expressHaptics.toggle(checked)
@@ -4437,7 +4439,7 @@ private fun DarkModeToggleSection(
                 iconTintColor = colorScheme.onSecondaryContainer,
                 position = ConnectedCardPosition.Middle,
                 trailing = {
-                    Switch(
+                    MasudSwitch(
                         checked = currentThemeMode == ThemeMode.SYSTEM,
                         onCheckedChange = { checked ->
                             expressHaptics.toggle(checked)
@@ -4485,7 +4487,7 @@ private fun DarkModeToggleSection(
                 iconTintColor = colorScheme.onTertiaryContainer,
                 position = ConnectedCardPosition.Bottom,
                 trailing = {
-                    Switch(
+                    MasudSwitch(
                         checked = currentThemeMode == ThemeMode.DARK,
                         onCheckedChange = { checked ->
                             expressHaptics.toggle(checked)
@@ -4580,7 +4582,7 @@ private fun VisualEffectsSettingsSection(
                     iconTintColor = colorScheme.onPrimaryContainer,
                     position = if (isFrostedGlassEnabled) ConnectedCardPosition.Top else ConnectedCardPosition.Single,
                     trailing = {
-                        Switch(
+                        MasudSwitch(
                             checked = isFrostedGlassEnabled,
                             onCheckedChange = { checked ->
                                 expressHaptics.toggle(checked)
@@ -4650,7 +4652,7 @@ private fun VisualEffectsSettingsSection(
                                 }
                             }
 
-                            Slider(
+                            MasudSlider(
                                 value = sliderValue,
                                 onValueChange = { v ->
                                     sliderValue = v
