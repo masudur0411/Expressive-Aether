@@ -4,6 +4,11 @@ All notable changes to **Expressive Weather** will be documented in this file.
 
 ## [Unreleased]
 
+## [1.2.1] - 2027-01-02
+
+### Changed
+- **masud-ui Integration**: The app now uses the in-house masud-ui library module (MasudTheme, MasudSwitch, MasudSlider), migrated to the AGP 9 Kotlin Multiplatform library plugin.
+
 ## [1.2.0] - 2027-01-01
 
 ### Added
